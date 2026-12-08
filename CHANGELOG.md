@@ -1,5 +1,9 @@
 # Le Donjon oublié — Historique
 
+## V1.3.4 — La légende des cinq sceaux
+- Trois tableaux narratifs illustrés avant le prologue : histoire du royaume, menace et mission du héros.
+- Récit consultable depuis le menu sans effacer la sauvegarde ; navigation tactile et clavier.
+
 ## V1.3.3 — La nuit des cendres
 - Interlude après la Forge, Vaelorn transformé, retour obligatoire au premier donjon et quatre salles retravaillées ou inédites.
 - Grappin et cœur de braise nécessaires, mini-boss à deux phases, Œil d’Astral et souvenirs cachés.
