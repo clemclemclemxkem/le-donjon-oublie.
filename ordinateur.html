@@ -36,7 +36,7 @@ const names=['Le vestibule des cendres','La chambre des échos','Le sanctuaire d
 const themes=[['#252831','#30343d','#414652'],['#292639','#343047','#4b4258'],['#24322f','#2d4039','#496056'],['#302b2d','#413439','#59444b'],['#2c2538','#3c304a','#594668']];
 const runes=['☼','≋','☾','✦'], runeNames=['Soleil','Onde','Lune','Étoile'],runeColors=['#eeb65e','#7edac9','#a3b5fb','#eeb2ef'];
 const sequence=[0,1,2,3,2];
-const keysHeld=new Set(); let mode='menu', room=0, player, hp=5, found=0,potions=0,elapsed=0,gameTime=0,world,overlayText='',msgTime=0, particles=[],shake=0, flash=0, last=0, audioOn=true, ac=null, master=null,musicTick=0,musicIndex=0, hudCache='',floorCanvas=null;
+const keysHeld=new Set(); let mode='menu', room=0, player, hp=5, found=0,potions=0,elapsed=0,gameTime=0,world,overlayText='',msgTime=0, particles=[],shake=0, flash=0, last=0, audioOn=true, ac=null, master=null, hudCache='',floorCanvas=null;
 const stats={kills:0,deaths:0};
 const monsterIntros={
  slime:{title:'Le Blob des cendres',body:'Une créature gélatineuse née dans les fissures du donjon. Lente, mais déterminée : elle rampe vers toi et te blesse au contact.',icon:'◆'},
@@ -95,7 +95,7 @@ function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.cl
 function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);modal('Le Donjon oublié','Cinq salles scellent la sortie. Réveille les runes, maîtrise les pierres anciennes et terrasse le gardien des profondeurs.',[['Entrer dans le donjon',start,true]],'Aventure solo · une courte exploration · Son généré','✧');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Recommencer',start,false]],'Échap pour reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
-function finish(win){$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();tone(win?660:95,win?.55:.6,'triangle',.10);modal(win?'La lumière retrouvée':'Les ténèbres t’ont saisi',win?'Le Veilleur de nuit est vaincu. Tu as brisé le sceau du donjon et retrouvé le chemin de la surface.':'Ton dernier cœur s’est éteint. Retente l’aventure : prends le temps d’esquiver et utilise les soins.',[['Recommencer',start,true]],'Temps : '+fmt(elapsed)+'  ·  Créatures vaincues : '+stats.kills+'  ·  Clés : '+found+'/4',win?'♛':'◇');updateHUD(true);}
+function finish(win){$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();modal(win?'La lumière retrouvée':'Les ténèbres t’ont saisi',win?'Le Veilleur de nuit est vaincu. Tu as brisé le sceau du donjon et retrouvé le chemin de la surface.':'Ton dernier cœur s’est éteint. Retente l’aventure : prends le temps d’esquiver et utilise les soins.',[['Recommencer',start,true]],'Temps : '+fmt(elapsed)+'  ·  Créatures vaincues : '+stats.kills+'  ·  Clés : '+found+'/4',win?'♛':'◇');updateHUD(true);}
 function readTablet(o){
  world.clue=true;mode='reading';keysHeld.clear();$('pause').disabled=true;
  tone(330,.18,'sine',.06);modal('Stèle ancienne',o.text,[['Fermer la stèle',resume,true]],'Le temps est suspendu · E ou Échap pour fermer','◇');
@@ -141,7 +141,95 @@ function sfx(k){
  case 'transformEnd':noise(.5,2400,130,.14,.8);note(85,.52,'sine',.17,36);note(440,.48,'triangle',.055,165);break;
  }
 }
-function music(dt){musicTick-=dt;if(musicTick>0)return;musicTick=room===4&&world.boss.phase===2?.32:.44;if(room===4&&world.boss.state==='shift')return;const notes=room===4?[110,130.81,164.81,146.83,110,98,130.81,164.81]:[146.83,0,220,196,174.61,0,130.81,164.81,146.83,0,220,261.63,196,0,164.81,130.81];let n=notes[musicIndex++%notes.length];if(n)tone(n,.4,'sine',.035);if(musicIndex%4===0){tone(room===4?55:73.42,1.1,'triangle',.026);if(room===4&&world.boss.phase===2){note(70,.18,'sine',.075,38);noise(.065,1600,600,.025,1.2);}}if(room===4&&world.boss.phase===2&&musicIndex%4===2)note(95,.15,'triangle',.045,45);}
+// Bande originale procédurale : thèmes composés pour Le Donjon oublié.
+// Les bruitages gardent leur propre gain. La musique change de thème avec un fondu.
+const scores={
+ puzzle:{bpm:72,chords:[[50,57,65,69],[46,53,60,65],[48,55,62,67],[45,52,60,64]],melody:[
+  74,0,0,69,0,72,0,0, 65,0,0,69,0,77,0,0,
+  72,0,0,67,0,74,0,0, 69,0,64,0,0,67,0,0]},
+ combat:{bpm:132,chords:[[50,57,65],[48,55,64],[46,53,62],[45,52,61]],melody:[
+  74,74,77,0,76,74,69,0, 72,72,76,0,74,72,67,0,
+  70,74,77,74,70,0,69,0, 69,73,76,73,81,0,76,0]},
+ boss:{bpm:116,chords:[[50,57,65],[46,53,62],[43,50,58],[45,52,61]],melody:[
+  62,0,69,0,74,76,77,0, 77,0,74,0,70,69,65,0,
+  67,0,70,0,74,77,79,0, 76,0,73,0,69,73,81,0]},
+ fury:{bpm:156,chords:[[50,57,65],[46,53,62],[48,55,63],[45,52,61]],melody:[
+  74,74,81,77,76,74,81,0, 82,81,77,74,77,74,70,0,
+  79,79,84,79,77,75,72,0, 81,76,73,76,81,85,88,0]},
+ victory:{bpm:100,chords:[[62,66,69],[59,66,74],[55,62,71],[57,64,73],[62,66,69]],melody:[
+  74,0,78,0,81,0,86,0, 83,0,81,0,78,0,74,0,
+  79,0,83,0,86,0,83,0, 81,0,85,0,88,0,85,0,
+  86,0,0,0,0,0,0,0],once:true},
+ defeat:{bpm:60,chords:[[50,57,65],[46,53,62],[45,52,60],[50,57,65]],melody:[
+  69,0,0,65,0,0,62,0, 65,0,0,62,0,0,58,0,
+  60,0,0,57,0,0,55,0, 50,0,0,0,0,0,0,0],once:true}
+};
+let scoreName='',scoreBus=null,scoreStep=0,scoreNext=0,scoreFinished=false;
+const pitch=n=>440*Math.pow(2,(n-69)/12);
+function scoreVoice(bus,t,n,d,v,type='sine',attack=.015,cutoff=0){
+ if(!n||!bus)return;
+ const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=pitch(n);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(attack,d*.3));
+ g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);if(cutoff){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cutoff;g.connect(f);f.connect(bus);}else g.connect(bus);
+ o.start(t);o.stop(t+d+.02);
+}
+function scoreDrum(bus,t,strong){
+ const o=ac.createOscillator(),g=ac.createGain(),d=strong?.23:.11;
+ o.type='sine';o.frequency.setValueAtTime(strong?130:210,t);o.frequency.exponentialRampToValueAtTime(strong?40:82,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(strong?.24:.10,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.02);
+}
+function scoreBeat(name,bus,t,i){
+ const s=scores[name],q=30/s.bpm,j=i%8,ch=s.chords[Math.floor(i/8)%s.chords.length],n=s.melody[i%s.melody.length];
+ const quiet=name==='puzzle'||name==='defeat',epic=name==='boss'||name==='fury',final=s.once;
+ if(j===0){
+  for(const c of ch)scoreVoice(bus,t,c,quiet?q*7.8:q*7.5,quiet?.05:.052,'triangle',quiet?.32:.11,epic?850:1200);
+  scoreVoice(bus,t,ch[0]-12,q*7.6,quiet?.07:.085,'sine',.12);
+ }
+ if(n){
+  const length=final?(j===0&&i>=s.melody.length-8?q*7.5:q*2.6):quiet?q*3.1:q*1.55;
+  scoreVoice(bus,t,n,length,quiet?.11:.115,quiet?'sine':'triangle',quiet?.045:.012,quiet?0:epic?2300:2800);
+  if(quiet)scoreVoice(bus,t+.035,n+12,q*1.9,.024,'sine',.035);
+  if(epic||name==='victory')scoreVoice(bus,t,n-12,length,.045,'sawtooth',.045,1200);
+ }
+ if(name==='puzzle'&&j%2===0)scoreVoice(bus,t,ch[(j/2)%ch.length]+12,q*2.8,.035,'sine',.05);
+ if(name==='combat'||epic){
+  const bassNote=ch[j===3||j===6?1:0]-12;
+  if(epic||j%2===0)scoreVoice(bus,t,bassNote,q*.86,epic?.15:.11,'triangle',.008,780);
+  if(j===0||j===4||(name==='fury'&&j===6))scoreDrum(bus,t,true);
+  else if(j===2||j===6||(name==='fury'&&j===7))scoreDrum(bus,t,false);
+  if(epic&&j%2===0)scoreVoice(bus,t,ch[(j/2)%ch.length]+12,q*.83,.052,'sawtooth',.02,1900);
+ }
+ if(name==='victory'&&j===0)scoreDrum(bus,t,true);
+}
+function desiredScore(){
+ if(document.hidden||mode==='paused'||mode==='menu'||!world)return '';
+ if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';
+ if(mode==='reading')return 'puzzle';
+ if(room===4&&world.boss?.hp>0)return world.boss.state==='shift'?'':world.boss.phase===2?'fury':'boss';
+ if(world.enemies.some(e=>e.hp>0)|| (room<4&&!world.cleared))return 'combat';
+ return 'puzzle';
+}
+function changeScore(name){
+ const now=ac.currentTime;
+ if(scoreBus){const old=scoreBus;old.gain.cancelScheduledValues(now);old.gain.setTargetAtTime(0,now,.09);setTimeout(()=>{try{old.disconnect();}catch{}},450);}
+ scoreName=name;scoreBus=null;scoreStep=0;scoreNext=now+.035;scoreFinished=false;
+ if(name){scoreBus=ac.createGain();scoreBus.gain.setValueAtTime(.0001,now);scoreBus.gain.setTargetAtTime(.80,now,.12);scoreBus.connect(master);}
+}
+function music(){
+ if(!ac||ac.state!=='running')return;
+ const name=audioOn?desiredScore():'';
+ if(name!==scoreName)changeScore(name);
+ if(!name||scoreFinished)return;
+ const s=scores[name],step=30/s.bpm,now=ac.currentTime;
+ if(scoreNext<now-.12)scoreNext=now+.035;
+ // Très courte anticipation : les changements d'état restent instantanés.
+ while(scoreNext<now+.09){
+  if(s.once&&scoreStep>=s.melody.length){scoreFinished=true;break;}
+  scoreBeat(name,scoreBus,scoreNext,scoreStep);scoreStep++;scoreNext+=step;
+ }
+}
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'♫ Son':'♪ Muet';$('sound').setAttribute('aria-pressed',String(audioOn));if(audioOn){initAudio();if(master)master.gain.value=.30;}else if(master)master.gain.value=0;};$('pause').onclick=pause;
 function down(e){let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='Space')attack();}}
 function up(e){keysHeld.delete(e.code);keysHeld.delete(e.key.toLowerCase());}
@@ -198,7 +286,7 @@ function updateBoss(dt){const b=world.boss;if(!b||b.hp<=0)return;b.hit=Math.max(
  }
  if(dist(b,player)<b.r+player.r-2&&b.state!=='recover'&&b.state!=='shift')hurt(b);
 }
-function update(dt){if(mode!=='playing')return;elapsed+=dt;gameTime+=dt;music(dt);world.banner=Math.max(0,world.banner-dt);msgTime=Math.max(0,msgTime-dt);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);player.inv=Math.max(0,player.inv-dt);player.cd=Math.max(0,player.cd-dt);player.attack=Math.max(0,player.attack-dt);
+function update(dt){if(mode!=='playing')return;elapsed+=dt;gameTime+=dt;world.banner=Math.max(0,world.banner-dt);msgTime=Math.max(0,msgTime-dt);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);player.inv=Math.max(0,player.inv-dt);player.cd=Math.max(0,player.cd-dt);player.attack=Math.max(0,player.attack-dt);
  const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a')),dy=Number(has('ArrowDown','arrowdown','KeyS','s'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w'));if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*105*dt,dy*105*dt);player.walk+=dt*12;}else player.walk=0;
  if(has('Space',' '))attack();
  for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
@@ -277,7 +365,7 @@ function render(){if(!world)return;ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)
  if(room===4&&world.boss.hp>0){const b=world.boss;rect(126,255,228,23,'#15121fef');label('LE VEILLEUR DE NUIT · '+b.phase+'/2',240,264,'#dec0df',8);rect(138,269,204,5,'#4e304a');rect(138,269,204*b.hp/b.max,5,b.phase===2?'#c08be3':'#dc869b');}
  if(world.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,world.banner*2);rect(62,111,356,46,'#151522e8');rect(62,111,356,1,'#af8a59');rect(62,156,356,1,'#af8a59');label('SALLE '+(room+1)+' / 5',240,126,'#e2ba79',9);label(names[room],240,144,'#f0e5cd',14);ctx.globalAlpha=1;}
 }
-function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;render();requestAnimationFrame(loop);}
+function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;music();render();requestAnimationFrame(loop);}
 menu();requestAnimationFrame(loop);
 </script>
 </body>
