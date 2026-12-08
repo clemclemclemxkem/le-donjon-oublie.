@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V1.3.2 — Identité sonore
+- 21 thèmes originaux et 38 variations, instruments et rythmes différenciés.
+- 8 ambiances régionales procédurales : gouttes, oiseaux, vent, eau, crépitements et métal.
+- Thèmes spécifiques à la forêt, Cendralis, aux ruines et à la phase finale de chaque boss ; fondus, pause et son muet.
+
 ## V1.3.1 — Prologue : Le réveil dans les ruines
 - Début narratif obligatoire pour toute nouvelle partie : réveil blessé, soins, recherche de la lame et premier combat.
 - Deux nouvelles zones, musique originale, journal et sauvegarde des étapes ; anciennes parties inchangées.

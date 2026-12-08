@@ -52,7 +52,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.3.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.3.2</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -127,7 +127,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Les cendres de Vaelorn. Trois donjons, des quêtes et un royaume à explorer.',buttons,'V1.3.1 · Sauvegarde locale par salle · Aventure solo','✧');}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Les cendres de Vaelorn. Trois donjons, des quêtes et un royaume à explorer.',buttons,'V1.3.2 · Sauvegarde locale par salle · Aventure solo','✧');}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',start,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -179,7 +179,15 @@ function sfx(k){
 }
 // Bande originale procédurale : thèmes composés pour Le Donjon oublié.
 // Les bruitages gardent leur propre gain. La musique change de thème avec un fondu.
-const scores={
+const scores={ 
+ forest:{bpm:86,chords:[[57,64,69],[55,62,67],[53,60,65],[55,62,71]],melody:[81,0,84,86,84,81,79,0,79,82,84,0,82,79,74,0,77,0,81,84,81,77,76,0,79,0,83,86,83,79,74,0]},
+ cinder:{bpm:69,chords:[[45,52,60],[42,49,57],[41,48,57],[40,47,56]],melody:[69,0,0,72,0,0,67,0,66,0,0,69,0,0,73,0,65,0,0,69,0,0,72,0,68,0,0,64,0,0,59,0]},
+ ruins:{bpm:58,chords:[[48,55,63],[44,51,60],[46,53,61],[43,50,59]],melody:[72,0,0,0,75,0,0,67,68,0,0,0,72,0,0,63,70,0,0,0,73,0,0,65,67,0,0,0,71,0,0,62]},
+ cinderFight:{bpm:124,chords:[[45,52,60],[42,49,57],[41,48,57],[40,47,56]],melody:[69,69,72,0,76,72,69,0,66,66,69,0,73,69,66,0,65,65,69,0,72,69,65,0,68,71,76,0,80,76,71,0]},
+ prologueFight:{bpm:108,chords:[[45,52,60],[41,48,57],[43,50,59],[40,47,55]],melody:[69,72,69,0,76,0,72,0,65,69,65,0,72,0,69,0,67,71,67,0,74,0,71,0,64,67,71,0,76,0,67,0]},
+ waterFury:{bpm:164,chords:[[45,52,60],[43,50,58],[41,48,57],[40,47,56]],melody:[81,76,72,69,76,81,84,0,79,74,70,67,74,79,82,0,77,72,69,65,72,77,81,0,76,71,68,64,80,83,88,0]},
+ forgeFury:{bpm:168,chords:[[43,50,58],[39,46,55],[41,48,56],[38,45,54]],melody:[67,67,70,74,79,74,70,0,63,63,67,70,75,70,67,0,65,65,68,72,77,72,68,0,66,69,74,78,81,78,74,0]},
+
  prologue:{bpm:64,chords:[[45,52,60],[41,48,57],[43,50,59],[40,47,55]],melody:[69,0,0,0,72,0,67,0,65,0,0,0,69,0,64,0,67,0,0,0,71,0,69,0,64,0,0,0,67,0,0,0]},
  
  forge:{bpm:76,chords:[[45,52,60],[41,48,53],[43,50,58],[40,47,56]],melody:[69,0,0,65,0,64,0,0,65,0,69,0,0,72,0,0,70,0,67,0,0,65,0,0,68,0,71,0,64,0,0,0]},
@@ -253,8 +261,8 @@ function scoreBeat(name,bus,t,i){
 }
 function desiredScore(){
  if(document.hidden||mode==='paused'||mode==='menu'||!world)return '';
- if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'combat':'prologue';
- if(room>=15){if(world.forgeBoss?.hp>0)return world.forgeBoss.state==='shift'?'':world.forgeBoss.phase===3?'fury':'forgeBoss';return world.enemies.some(e=>e.hp>0)?'forgeFight':'forge';}if(room>=7){if(mode==='reading')return 'water';if(world.waterBoss?.hp>0)return world.waterBoss.state==='shift'?'':world.waterBoss.phase===3?'fury':'leviathan';return world.enemies.some(e=>e.hp>0)?'waterFight':'water';}if(room>=5)return 'village';if(mode==='reading')return 'puzzle';
+ if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'prologueFight':'prologue';
+ if(room===15||room===16)return world.enemies.some(e=>e.hp>0)?'cinderFight':room===15?'cinder':'ruins';if(room>=17){if(world.forgeBoss?.hp>0)return world.forgeBoss.state==='shift'?'':world.forgeBoss.phase===3?'forgeFury':'forgeBoss';return mode==='reading'?'forge':world.enemies.some(e=>e.hp>0)?'forgeFight':'forge';}if(room>=7){if(mode==='reading')return 'water';if(world.waterBoss?.hp>0)return world.waterBoss.state==='shift'?'':world.waterBoss.phase===3?'waterFury':'leviathan';return world.enemies.some(e=>e.hp>0)?'waterFight':'water';}if(room===6)return 'forest';if(room===5)return 'village';if(mode==='reading')return 'puzzle';
  if(room===4&&world.boss?.hp>0)return world.boss.state==='shift'?'':world.boss.phase===2?'fury':'boss';
  if(world.enemies.some(e=>e.hp>0)|| (room<4&&!world.cleared))return 'combat';
  return 'puzzle';
@@ -267,6 +275,7 @@ function changeScore(name){
 }
 function music(){
  if(!ac||ac.state!=='running')return;
+ ambientTick();
  const theme=audioOn?desiredScore():'';
  const current=scoreName.replace(/Alt[12]$/,'');
  if(theme!==current){const v=theme?(scoreVisits[theme]||0)%3:0;if(theme)scoreVisits[theme]=(scoreVisits[theme]||0)+1;changeScore(theme&&v&&scores[theme+'Alt'+v]?theme+'Alt'+v:theme);}
@@ -278,7 +287,7 @@ function music(){
  // Très courte anticipation : les changements d'état restent instantanés.
  while(scoreNext<now+.09){
   if(s.once&&scoreStep>=s.melody.length){scoreFinished=true;break;}
-  scoreBeat(name,scoreBus,scoreNext,scoreStep);scoreStep++;scoreNext+=step;
+  regionalBeat(name,scoreBus,scoreNext,scoreStep);scoreStep++;scoreNext+=step;
  }
 }
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'♫ Son':'♪ Muet';$('sound').setAttribute('aria-pressed',String(audioOn));if(audioOn){initAudio();if(master)master.gain.value=.30;}else if(master)master.gain.value=0;};$('pause').onclick=pause;
@@ -967,6 +976,107 @@ function proRender(){
  const o=proNearby();if(o&&mode==='playing'){let t={bed:'Examiner',bandage:'Se soigner',memory:'Examiner',passage:'Passer',sword:'Prendre',inscription:'Lire',exit:'Entrer'}[o.kind],x=clamp(o.x,45,435),y=clamp(o.y-21,45,265);rect(x-42,y-10,84,14,'#1c252be8');label('E · '+t,x,y,'#ffeac9',8);}
  if(w.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,w.banner*2);rect(75,117,330,38,'#20282deb');label('PROLOGUE · '+(refuge?'I':'II'),240,130,'#cddccf',9);label(refuge?'Le réveil':'Les ruines du seuil',240,147,'#f2dfbd',14);ctx.globalAlpha=1;}
  if(flash>0)rect(0,0,W,H,'#ff52651f');
+}
+
+// V1.3.2 — Soundscape: procedural atmospheres, separate from music and effects.
+const ambientProfiles={
+ refuge:{filter:380,gain:.047,event:[3,7]},
+ dungeon:{filter:220,gain:.035,event:[2,6]},
+ village:{filter:900,gain:.012,event:[6,12]},
+ forest:{filter:1150,gain:.040,event:[2,5]},
+ water:{filter:260,gain:.072,event:[1.6,4]},
+ cinder:{filter:520,gain:.055,event:[3,6]},
+ ruins:{filter:310,gain:.042,event:[3,6]},
+ forge:{filter:580,gain:.065,event:[1.5,4]}
+};
+let ambient=null,ambientNext=0;
+function ambientZone(){
+ if(!audioOn||!world||document.hidden||['menu','paused','won','lost'].includes(mode))return '';
+ if(inPrologue())return 'refuge';if(room<5)return 'dungeon';if(room===5)return 'village';if(room===6)return 'forest';if(room<=14)return 'water';if(room===15)return 'cinder';if(room===16)return 'ruins';return 'forge';
+}
+function ambientBuffer(){
+ if(!noiseBuffer){const len=Math.ceil(ac.sampleRate*2);noiseBuffer=ac.createBuffer(1,len,ac.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;}return noiseBuffer;
+}
+function stopAmbient(){
+ if(!ambient)return;const old=ambient,t=ac.currentTime;ambient=null;
+ old.bus.gain.cancelScheduledValues(t);old.bus.gain.setTargetAtTime(.0001,t,.15);
+ try{old.src.stop(t+.8);}catch{}setTimeout(()=>{try{old.src.disconnect();old.filter.disconnect();old.bus.disconnect();}catch{}},900);
+}
+function startAmbient(zone){
+ stopAmbient();if(!zone)return;const profile=ambientProfiles[zone],t=ac.currentTime;
+ const bus=ac.createGain(),src=ac.createBufferSource(),filter=ac.createBiquadFilter(),level=ac.createGain();
+ bus.gain.setValueAtTime(.0001,t);bus.gain.setTargetAtTime(.70,t,.35);bus.connect(master);
+ src.buffer=ambientBuffer();src.loop=true;filter.type='lowpass';filter.frequency.value=profile.filter;filter.Q.value=.7;
+ level.gain.value=profile.gain;src.connect(filter);filter.connect(level);level.connect(bus);src.start(t);
+ ambient={zone,bus,src,filter,level};ambientNext=t+.2;
+}
+function ambienceTone(a,t,f,d,v,end=f,type='sine'){
+ const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,end),t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.025,d*.2));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.bus);o.start(t);o.stop(t+d+.03);
+}
+function ambienceNoise(a,t,d,f,end,v,q=.8){
+ const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();src.buffer=ambientBuffer();src.loop=true;filter.type='bandpass';filter.Q.value=q;
+ filter.frequency.setValueAtTime(f,t);filter.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.2,d*.25));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ src.connect(filter);filter.connect(g);g.connect(a.bus);src.start(t);src.stop(t+d+.02);
+}
+function ambientTick(){
+ const zone=ambientZone();if(zone!==(ambient?.zone||''))startAmbient(zone);if(!ambient)return;
+ const t=ac.currentTime;if(t<ambientNext)return;const a=ambient,range=ambientProfiles[zone].event;ambientNext=t+rnd(range[0],range[1]);
+ switch(zone){
+ case 'refuge':case 'dungeon':{const f=rnd(620,1140);ambienceTone(a,t,f,.18,.065,f*.52);ambienceTone(a,t+.16,f*.68,.48,.012,f*.63);if(zone==='dungeon')ambienceNoise(a,t,.32,2500,1200,.032);break;}
+ case 'village':if(Math.random()<.45){ambienceTone(a,t,392,1.3,.018);ambienceTone(a,t,783,.8,.009);}else{ambienceTone(a,t,1450,.13,.025,1920);ambienceTone(a,t+.18,1900,.14,.020,1420);}break;
+ case 'forest':if(Math.random()<.72){const f=rnd(1350,2350);for(let i=0;i<3;i++)ambienceTone(a,t+i*.17,f+i*105,.13,.041,f*.72+i*210);}else ambienceNoise(a,t,1.65,780,1450,.068,.65);break;
+ case 'water':for(let i=0;i<3;i++){let f=rnd(135,410);ambienceTone(a,t+i*.12,f,.28,.053,f*2.2); }ambienceNoise(a,t,.85,360,760,.040,1.1);break;
+ case 'cinder':case 'ruins':ambienceNoise(a,t,1.45,470,890,.066,.7);if(zone==='ruins')ambienceTone(a,t,98,.85,.025,78,'triangle');break;
+ case 'forge':{const f=rnd(450,700);ambienceTone(a,t,f,.76,.038,f*.97,'triangle');ambienceTone(a,t,f*2.67,.43,.026,f*2.60);ambienceTone(a,t+.025,f*4.1,.19,.012);ambienceNoise(a,t,.25,2900,750,.052,1.3);break;}
+ }
+}
+// Instruments : des signatures différentes plutôt qu'un seul synthétiseur.
+const soundPalettes={
+ prologue:{lead:'sine',pad:'triangle',cut:900,attack:.12,echo:.06,pluck:false},
+ prologueFight:{lead:'triangle',pad:'triangle',cut:1650,attack:.024,drums:true},
+ village:{lead:'triangle',pad:'sine',cut:1550,attack:.014,pluck:true},
+ forest:{lead:'sine',pad:'sine',cut:1700,attack:.07,flute:true,pluck:true},
+ puzzle:{lead:'sine',pad:'triangle',cut:870,attack:.09,echo:.035},
+ combat:{lead:'triangle',pad:'triangle',cut:2100,attack:.012,drums:true},
+ boss:{lead:'sawtooth',pad:'triangle',cut:1500,attack:.03,drums:true,brass:true},
+ fury:{lead:'sawtooth',pad:'triangle',cut:2100,attack:.018,drums:true,brass:true},
+ water:{lead:'sine',pad:'sine',cut:800,attack:.10,echo:.09,bell:true},
+ waterFight:{lead:'triangle',pad:'sine',cut:1350,attack:.025,drums:true,bell:true},
+ leviathan:{lead:'triangle',pad:'sawtooth',cut:930,attack:.04,drums:true,brass:true,bell:true},
+ waterFury:{lead:'sawtooth',pad:'triangle',cut:1200,attack:.028,drums:true,brass:true,bell:true},
+ cinder:{lead:'triangle',pad:'sine',cut:1050,attack:.12,echo:.055},
+ ruins:{lead:'sine',pad:'triangle',cut:740,attack:.15,echo:.08,bell:true},
+ cinderFight:{lead:'square',pad:'triangle',cut:1300,attack:.015,drums:true},
+ forge:{lead:'triangle',pad:'sawtooth',cut:780,attack:.045,metal:true},
+ forgeFight:{lead:'sawtooth',pad:'triangle',cut:1800,attack:.018,metal:true,drums:true},
+ forgeBoss:{lead:'sawtooth',pad:'sawtooth',cut:1250,attack:.035,metal:true,drums:true,brass:true},
+ forgeFury:{lead:'square',pad:'sawtooth',cut:1850,attack:.014,metal:true,drums:true,brass:true},
+ victory:{lead:'triangle',pad:'triangle',cut:2500,attack:.016,brass:true},
+ defeat:{lead:'sine',pad:'sine',cut:650,attack:.20,echo:.08}
+};
+function regionalBeat(name,bus,t,i){
+ const s=scores[name],theme=name.replace(/Alt[12]$/,''),p=soundPalettes[theme],q=30/s.bpm,j=i%8,ch=s.chords[Math.floor(i/8)%s.chords.length],n=s.melody[i%s.melody.length],fast=!!p.drums,epic=!!p.brass;
+ if(j===0){
+  for(const c of ch)scoreVoice(bus,t,c,q*7.7,p.pad==='sawtooth'?.021:.045,p.pad,fast?.10:.30,p.cut*.65);
+  scoreVoice(bus,t,ch[0]-12,q*7.7,fast?.09:.055,'sine',.10);
+ }
+ if(n){
+  const length=s.once?(j===0&&i>=s.melody.length-8?q*7.5:q*2.6):fast?q*1.35:p.pluck?q*1.9:q*3.25;
+  scoreVoice(bus,t,n,length,p.lead==='sawtooth'||p.lead==='square'?.070:.104,p.lead,p.attack,p.cut);
+  if(p.flute)scoreVoice(bus,t,n+12,length*.7,.019,'sine',.09);
+  if(p.echo)scoreVoice(bus,t+.15,n,length*.9,p.echo*.25,'sine',.06);
+  if(p.bell)scoreVoice(bus,t+.012,n+19,Math.min(length,.44),.019,'sine',.008);
+  if(epic)scoreVoice(bus,t,n-12,length,.037,'sawtooth',.045,850);
+ }
+ if(p.pluck&&j%2===0)scoreVoice(bus,t,ch[(j/2)%ch.length]+12,q*1.3,.036,'triangle',.012,1600);
+ if(p.metal&&j%4===2){scoreVoice(bus,t,ch[0]+24,q*1.35,.025,'sine',.006);scoreVoice(bus,t,ch[0]+31,q*.65,.014,'sine',.006);}
+ if(fast){
+  if(epic||j%2===0)scoreVoice(bus,t,ch[j===3||j===6?1:0]-12,q*.86,epic?.13:.10,'triangle',.008,750);
+  if(j===0||j===4||(theme.endsWith('Fury')&&j===6))scoreDrum(bus,t,true);else if(j===2||j===6)scoreDrum(bus,t,false);
+  if(epic&&j%2===0)scoreVoice(bus,t,ch[(j/2)%ch.length]+12,q*.78,.040,'sawtooth',.025,1400);
+ }
+ if(theme==='victory'&&j===0)scoreDrum(bus,t,true);
 }
 
 menu();requestAnimationFrame(loop);
