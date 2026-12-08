@@ -80,7 +80,7 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
 </head>
 <body class="mobile">
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.6</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.7</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0</div></div>
 </section>
@@ -155,14 +155,14 @@ function makeRoom(i){
 }
 function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};if(i>0){hp=Math.min(5,hp+1);if(i===4){hp=5;potions=Math.max(potions,1);}}
  particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();if(mode!=='menu')saveCheckpoint();}
-function start(){nightStage=0;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
+function start(){analyticsStart(false);nightStage=0;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){joyPointer=null;clearJoy();const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.6 · Sauvegarde locale par salle · Aventure solo','✧');}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.7 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
-function finish(win){$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();if(win){hp=5;saveCheckpoint(5);modal('Premier sceau libéré','Le Veilleur de nuit est vaincu. La lumière du jour révèle un chemin vers Vaelorn… ton aventure ne fait que commencer.',[['Découvrir le village',()=>enterOutside(5),true]],'Temps : '+fmt(elapsed)+' · Premier donjon terminé','♛');}else{modal('Les ténèbres t’ont saisi','Ton dernier cœur s’est éteint. Reprends au début de ta dernière salle sauvegardée.',[['Réessayer',continueGame,true],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills,'◇');}updateHUD(true);}
+function finish(win){analyticsEnd(win);$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();if(win){hp=5;saveCheckpoint(5);modal('Premier sceau libéré','Le Veilleur de nuit est vaincu. La lumière du jour révèle un chemin vers Vaelorn… ton aventure ne fait que commencer.',[['Découvrir le village',()=>enterOutside(5),true]],'Temps : '+fmt(elapsed)+' · Premier donjon terminé','♛');}else{modal('Les ténèbres t’ont saisi','Ton dernier cœur s’est éteint. Reprends au début de ta dernière salle sauvegardée.',[['Réessayer',continueGame,true],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills,'◇');}updateHUD(true);}
 function readTablet(o){
  world.clue=true;mode='reading';keysHeld.clear();$('pause').disabled=true;
  tone(330,.18,'sine',.06);modal('Stèle ancienne',o.text,[['Fermer la stèle',resume,true]],'Le temps est suspendu pendant la lecture','◇');
@@ -404,7 +404,7 @@ function updateBoss(dt){const b=world.boss;if(!b||b.hp<=0)return;b.hit=Math.max(
  }
  if(dist(b,player)<b.r+player.r-2&&b.state!=='recover'&&b.state!=='shift')hurt(b);
 }
-function update(dt){if(mode!=='playing')return;elapsed+=dt;gameTime+=dt;world.banner=Math.max(0,world.banner-dt);msgTime=Math.max(0,msgTime-dt);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);player.inv=Math.max(0,player.inv-dt);player.cd=Math.max(0,player.cd-dt);player.attack=Math.max(0,player.attack-dt);
+function update(dt){if(mode!=='playing')return;analyticsTick(dt);elapsed+=dt;gameTime+=dt;world.banner=Math.max(0,world.banner-dt);msgTime=Math.max(0,msgTime-dt);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);player.inv=Math.max(0,player.inv-dt);player.cd=Math.max(0,player.cd-dt);player.attack=Math.max(0,player.attack-dt);
  const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d','JoyRight'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a','JoyLeft')),dy=Number(has('ArrowDown','arrowdown','KeyS','s','JoyDown'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w','JoyUp'));if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*(room===PROLOGUE&&!proBandage?72:105)*dt,dy*(room===PROLOGUE&&!proBandage?72:105)*dt);player.walk+=dt*12;}else player.walk=0;
  if(has('Space',' ','MouseAttack'))attack();
  if(inNight())nightTick(dt);else if(room>=15&&!inPrologue())cinderTick(dt);else if(room>=7&&!inPrologue())waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
@@ -489,7 +489,7 @@ const SAVE_KEY='donjon-oublie-v11';
 let quest=0,herbs=[],coins=0;
 function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=32&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
 function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,proBandage,proSword,nightStage,kills:stats.kills}));return true;}catch{return false;}}
-function continueGame(){const s=getSave();if(!s){start();return;}nightStage=s.nightStage||0;proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=29)enterNight(s.room,true);else if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
+function continueGame(){const s=getSave();if(!s){start();return;}analyticsStart(true);nightStage=s.nightStage||0;proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=29)enterNight(s.room,true);else if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
 function outsideDialog(title,body,icon='✧',buttons=[['Continuer',resume,true]]){mode='reading';keysHeld.clear();$('pause').disabled=true;modal(title,body,buttons,'Le temps est suspendu · E ou Échap pour fermer',icon);$('overlay').classList.add('tablet-reading');}
 function enterOutside(i,from=0){
  room=i;world=makeRoom(0);Object.assign(world,{walls:[],enemies:[],objects:[],items:[],torches:[],cleared:true,solved:true,opened:true,banner:0});
@@ -743,7 +743,7 @@ function waterInteract(target=null){
   grappleLine={x:s.x,y:s.y,t:.35};s.x=nx;s.y=ny;sfx('push');waterProgress();break;}
  case'anchor':if(Math.abs(o.y-player.y)<35){say('Vise l’anneau de l’autre rive.',2);break;}grappleLine={x:o.x,y:o.y,t:.4};waterMoveTo(o.dest.x,o.dest.y);break;
  case'bossGeyser':waterMoveTo(o.x,o.y);w.elevated=5;waterFX=.9;player.inv=Math.max(player.inv,.35);sfx('ring');say('Tu t’élèves au-dessus des vagues !',2);break;
- case'waterSeal':if(!w.solved)return;waterSeal=true;coins+=50;hp=5;saveCheckpoint(5);mode='won';keysHeld.clear();$('pause').disabled=true;modal('Deuxième sceau libéré !','Néréos se dissipe dans l’eau. Tu as obtenu le grappin et le sceau des marées. Une chaleur étrange monte du sud du royaume : la Forge maudite sera le prochain chapitre.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'2 / 5 sceaux · +50 pièces · Chapitre II terminé','♛');break;
+ case'waterSeal':if(!w.solved)return;if(!waterSeal)analyticsSend('victoire-donjon-2','Deuxième boss vaincu');waterSeal=true;coins+=50;hp=5;saveCheckpoint(5);mode='won';keysHeld.clear();$('pause').disabled=true;modal('Deuxième sceau libéré !','Néréos se dissipe dans l’eau. Tu as obtenu le grappin et le sceau des marées. Une chaleur étrange monte du sud du royaume : la Forge maudite sera le prochain chapitre.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'2 / 5 sceaux · +50 pièces · Chapitre II terminé','♛');break;
  }
 }
 let hookReady=0;
@@ -916,7 +916,7 @@ function cinderInteract(){const o=cinderNearby(),w=world;if(!o){say('Approche d�
  case'conduit':say('Le métal est froid au toucher.',2);break;
  case'chest':w.chest=true;w.key=true;sfx('good');if(w.large){ember=true;saveCheckpoint();outsideDialog('CŒUR DE BRAISE','Un fragment incandescent flotte au-dessus du coffre. Appuie sur G (ou Braise sur téléphone) pour projeter une impulsion de chaleur. Elle active les conduits et fissure les minerais.','✦');$('overlay').classList.add('treasure-reveal');}else{say('Petite clé obtenue.',2);if(w.stage%3===0)potions++;}break;
  case'door':if(!w.opened){if(!w.key){sfx('bad');say('La serrure attend sa clé.',2);return;}w.key=false;w.opened=true;sfx('good');say('Porte déverrouillée.',2);return;}enterCinder(room+1);break;
- case'seal':if(!w.solved)return;thirdSeal=true;chapter=5;coins+=70;hp=5;saveCheckpoint(5);mode='won';$('pause').disabled=true;modal('Troisième sceau libéré','Varkhan s’effondre. Une silhouette masquée surgit et emporte un fragment inconnu. Au loin, les cloches de Vaelorn sonnent. Le royaume vient de changer.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'3 / 5 sceaux · Chapitre III terminé · +70 pièces','♛');break;
+ case'seal':if(!w.solved)return;if(!thirdSeal)analyticsSend('victoire-donjon-3','Troisième boss vaincu');thirdSeal=true;chapter=5;coins+=70;hp=5;saveCheckpoint(5);mode='won';$('pause').disabled=true;modal('Troisième sceau libéré','Varkhan s’effondre. Une silhouette masquée surgit et emporte un fragment inconnu. Au loin, les cloches de Vaelorn sonnent. Le royaume vient de changer.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'3 / 5 sceaux · Chapitre III terminé · +70 pièces','♛');break;
  }}
 function cinderHook(){const w=world;if(!w.bridge){say('Aucun anneau à portée.',1);return;}const target=w.objects.filter(o=>o.kind==='anchor'&&Math.abs(o.y-player.y)>50&&dist(o,player)<175).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(!target){say('Approche d’un anneau.',1);return;}if(gameTime<hookReady)return;hookReady=gameTime+1;grappleLine={x:target.x,y:target.y,t:.45};player.x=target.x;player.y=target.y;player.inv=1;sfx('push');burst(player.x,player.y,'#ffd59b',15);}
 function useEmber(){if(mode!=='playing'||!ember)return;if(inNight()){nightEmber();return;}if(room<15){say('Le cœur de braise reste silencieux ici.',1.5);return;}if(gameTime<forgeCooldown)return;forgeCooldown=gameTime+1.2;world.fx=.45; sfx('slam');burst(player.x,player.y,'#ffb761',20);
@@ -1037,7 +1037,7 @@ function proRender(){
  if(flash>0)rect(0,0,W,H,'#ff52651f');
 }
 
-// V1.3.6 — Soundscape: procedural atmospheres, separate from music and effects.
+// V1.3.7 — Soundscape: procedural atmospheres, separate from music and effects.
 const ambientProfiles={
  refuge:{filter:380,gain:.047,event:[3,7]},
  dungeon:{filter:220,gain:.035,event:[2,6]},
@@ -1163,7 +1163,7 @@ function nightTalk(id){
 }
 function nightOutside(o){
  if(o.kind==='nightGate'){if(nightStage===1){say('Elyra doit encore t’expliquer ce qui se passe.',3);return true;}if(nightStage===4){outsideDialog('L’ancien donjon','L’Œil a révélé les secrets de cette aile. Elle est désormais scellée.','◇');return true;}if(nightStage===3){say('Ramène l’Œil au puits avant de repartir.',2);return true;}enterNight(29);return true;}
- if(o.kind==='nightWell'){if(nightStage!==3){say('Une ombre épaisse recouvre le puits.',2);return true;}nightStage=4;coins+=40;hp=5;enterOutside(5);sfx('good');burst(240,150,'#c6e7ff',45);
+ if(o.kind==='nightWell'){if(nightStage!==3){say('Une ombre épaisse recouvre le puits.',2);return true;}analyticsSend('fin-version','Aventure actuelle terminée');nightStage=4;coins+=40;hp=5;enterOutside(5);sfx('good');burst(240,150,'#c6e7ff',45);
  outsideDialog('Le jour renaît','L’Œil projette une image : une silhouette tient la main du héros devant une porte aux cinq sceaux. La vision se brise. La lumière revient ; Lyss et Soren réapparaissent sur la place. Les habitants sont saufs, mais le passé du héros demeure un mystère.','✦',[['Continuer',resume,true]]);return true;}
  if(nightActive()&&['trail','cinderTrail'].includes(o.kind)){say('Une barrière d’ombre bloque la route. Il faut lever la malédiction.',3);sfx('bad');return true;}return false;
 }
@@ -1230,6 +1230,60 @@ function showOpening(){
  const overlay=$('overlay');overlay.classList.add('opening-story','opening-'+openingIndex);
 }
 
+// Configuration à compléter avec le nom public du compte GoatCounter.
+const analyticsAccount='le-donjon-oublie';
+const analyticsVersion='mobile';
+const analyticsPref='donjon-statistiques-v1';
+let analyticsMemoryChoice=null,analyticsAllowed=false,analyticsLoaded=false,analyticsLoading=false,analyticsVisit=false,analyticsQueue=[],analyticsPlaying=false,analyticsSeconds=0,analyticsMinutes=0,analyticsZones=new Set();
+function analyticsChoice(){if(analyticsMemoryChoice!==null)return analyticsMemoryChoice;try{return localStorage.getItem(analyticsPref);}catch{return null;}}
+function analyticsSend(path,title,event=true){
+ if(!analyticsAllowed||!analyticsAccount)return;
+ const payload={path,title,event,referrer:'',no_session:event};
+ if(analyticsLoaded){try{window.goatcounter.count(payload);}catch{}}
+ else if(analyticsQueue.length<100)analyticsQueue.push(payload);
+}
+function analyticsEnable(){
+ if(!analyticsAccount)return;
+ analyticsAllowed=true;
+ if(!analyticsLoaded&&!analyticsLoading){
+  analyticsLoading=true;
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.referrerPolicy='no-referrer';
+  s.setAttribute('data-goatcounter','https://'+analyticsAccount+'.goatcounter.com/count');
+  s.setAttribute('data-goatcounter-settings',JSON.stringify({no_onload:true,no_events:true,referrer:''}));
+  s.onload=()=>{analyticsLoading=false;analyticsLoaded=!!window.goatcounter?.count;if(analyticsLoaded&&analyticsAllowed){const q=analyticsQueue.splice(0);for(const p of q){try{window.goatcounter.count(p);}catch{}}}};
+  s.onerror=()=>{analyticsLoading=false;analyticsQueue=[];};document.head.append(s);
+ }
+ if(!analyticsVisit){analyticsVisit=true;analyticsSend('/'+analyticsVersion,'Le Donjon oublié — '+analyticsVersion,false);}
+}
+function analyticsSet(allowed){
+ analyticsMemoryChoice=allowed?'oui':'non';
+ try{localStorage.setItem(analyticsPref,allowed?'oui':'non');}catch{}
+ if(allowed)analyticsEnable();else{analyticsAllowed=false;analyticsQueue=[];}
+ menu();
+}
+function analyticsSettings(){
+ modal('Statistiques facultatives','Autorises-tu l’envoi à GoatCounter de statistiques de visite et de jeu (parties, durée, progression et défaites) ? Aucun nom, dialogue ou sauvegarde n’est envoyé. Le jeu fonctionne aussi sans ces statistiques.',[['Autoriser',()=>analyticsSet(true),true],['Refuser',()=>analyticsSet(false),false]],'Tu peux modifier ce choix à tout moment depuis le menu.','◇');
+}
+function analyticsStart(resumed){
+ if(!analyticsAllowed)return;
+ if(resumed&&analyticsPlaying)return;
+ analyticsPlaying=true;analyticsSeconds=0;analyticsMinutes=0;analyticsZones.clear();
+ analyticsSend((resumed?'reprise':'nouvelle-partie')+'-'+analyticsVersion,resumed?'Aventure reprise':'Nouvelle partie');
+}
+function analyticsTick(dt){
+ if(!analyticsAllowed||!analyticsPlaying||document.hidden)return;
+ analyticsSeconds+=dt;
+ const minutes=Math.floor(analyticsSeconds/60);
+ if(minutes>analyticsMinutes){analyticsMinutes=minutes;analyticsSend('minute-active','Minute de jeu active');}
+ const zone=room<5?'donjon-1':room>=7&&room<=14?'temple-2':room>=17&&room<=26?'temple-3':room>=29?'retour-donjon':null;
+ if(zone&&!analyticsZones.has(zone)){analyticsZones.add(zone);analyticsSend('zone-'+zone,'Zone atteinte : '+zone);}
+}
+function analyticsEnd(win){
+ if(win)analyticsSend('victoire-donjon-1','Premier boss vaincu');
+ else{const boss=({4:'veilleur',14:'nereos',26:'varkhan',31:'morthen'})[room];analyticsSend(boss?'defaite-'+boss:'defaite-hors-boss',boss?'Défaite : '+boss:'Défaite hors boss');}
+}
+
+if(analyticsAccount&&analyticsChoice()==='oui')analyticsEnable();
 menu();requestAnimationFrame(loop);
 </script>
 </body>
