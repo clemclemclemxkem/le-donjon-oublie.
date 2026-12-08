@@ -1,5 +1,8 @@
 # Le Donjon oublié — Historique
 
+## V1.3.5 — Attaque souris
+- Clic gauche sur le terrain pour attaquer, maintien pour enchaîner les coups. Espace et écran tactile inchangés.
+
 ## V1.3.4 — La légende des cinq sceaux
 - Trois tableaux narratifs illustrés avant le prologue : histoire du royaume, menace et mission du héros.
 - Récit consultable depuis le menu sans effacer la sauvegarde ; navigation tactile et clavier.

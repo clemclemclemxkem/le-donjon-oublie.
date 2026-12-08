@@ -80,7 +80,7 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
 </head>
 <body class="mobile">
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.4</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.5</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0</div></div>
 </section>
@@ -90,7 +90,7 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
  <div class="joy-zone"><div id="joystick" class="joystick" role="group" aria-label="Joystick de déplacement"><span class="joy-arrow up">▲</span><span class="joy-arrow down">▼</span><span class="joy-arrow left">◀</span><span class="joy-arrow right">▶</span><span id="joyThumb" class="joy-thumb"></span></div><span class="touch-label">DÉPLACER</span></div>
  <div class="touchact"><button data-action="heal" class="potion-btn">♥<span>Potion</span></button><button data-action="interact" class="use-btn">◇<span>Interagir</span></button><button data-action="hook" class="use-btn" style="display:none">↗<span>Grappin</span></button><button data-action="ember" class="use-btn" style="display:none">✦<span>Braise</span></button><button data-hold="Space" class="atk">⚔<span>Attaquer</span></button></div>
  </div>
-<div class="controls"><span><kbd>ZQSD</kbd><kbd>↑ ← ↓ →</kbd> Déplacer</span><span><kbd>Espace</kbd> Attaquer</span><span><kbd>E</kbd> Interagir</span><span><kbd>R</kbd> Boire une potion</span><span><kbd>F</kbd> Grappin</span><span><kbd>G</kbd> Braise</span><span><kbd>J</kbd> Journal</span><span><kbd>Échap</kbd> Pause</span></div>
+<div class="controls"><span><kbd>ZQSD</kbd><kbd>↑ ← ↓ →</kbd> Déplacer</span><span><kbd>Espace</kbd><kbd>Clic gauche</kbd> Attaquer</span><span><kbd>E</kbd> Interagir</span><span><kbd>R</kbd> Boire une potion</span><span><kbd>F</kbd> Grappin</span><span><kbd>G</kbd> Braise</span><span><kbd>J</kbd> Journal</span><span><kbd>Échap</kbd> Pause</span></div>
 <div class="footer"><span>CHRONIQUES DES PROFONDEURS</span><span>JEU AUTONOME · HORS LIGNE</span></div>
 </main>
 <script>
@@ -158,7 +158,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){nightStage=0;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){joyPointer=null;clearJoy();const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);modal('Le Donjon oublié','Les Cinq Sceaux · Les cendres de Vaelorn. Trois donjons, des quêtes et un royaume à explorer.',buttons,'V1.3.4 · Sauvegarde locale par salle · Aventure solo','✧');}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);modal('Le Donjon oublié','Les Cinq Sceaux · Les cendres de Vaelorn. Trois donjons, des quêtes et un royaume à explorer.',buttons,'V1.3.5 · Sauvegarde locale par salle · Aventure solo','✧');}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -324,6 +324,15 @@ function music(){
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'♫ Son':'♪ Muet';$('sound').setAttribute('aria-pressed',String(audioOn));if(audioOn){initAudio();if(master)master.gain.value=.30;}else if(master)master.gain.value=0;};$('pause').onclick=pause;
 function down(e){if(mode==='opening'){if(!e.repeat){const key=e.key.toLowerCase();if(['enter',' ','e','arrowright'].includes(key)){e.preventDefault();openingNext();}else if(key==='arrowleft'){e.preventDefault();openingBack();}else if(key==='escape'){e.preventDefault();menu();}}return;}if(mode==='dialogue'){talkKey(e);return;}let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='KeyF'||k.toLowerCase()==='f')useHook();if(code==='KeyG'||k.toLowerCase()==='g')useEmber();if(code==='KeyJ'||k.toLowerCase()==='j')journal();if(code==='Space')attack();}}
 function up(e){keysHeld.delete(e.code);keysHeld.delete(e.key.toLowerCase());}
+// Clic gauche sur le terrain : même attaque et même délai que la barre espace.
+C.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||e.button!==0||mode!=='playing')return;
+ e.preventDefault();C.focus();keysHeld.add('MouseAttack');if(C.setPointerCapture)C.setPointerCapture(e.pointerId);attack();
+});
+function releaseMouseAttack(e){if(e.pointerType==='mouse'&&(e.type!=='pointerup'||e.button===0))keysHeld.delete('MouseAttack');}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])C.addEventListener(ev,releaseMouseAttack);
+window.addEventListener('pointerup',releaseMouseAttack);
+window.addEventListener('pointercancel',releaseMouseAttack);
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',()=>{keysHeld.clear();if(mode==='playing')pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause();});
 document.querySelectorAll('[data-hold]').forEach(b=>{const key=b.dataset.hold;b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='playing')return;b.setPointerCapture(e.pointerId);keysHeld.add(key);if(key==='Space')attack();});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keysHeld.delete(key));});document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>b.dataset.action==='heal'?heal():b.dataset.action==='hook'?useHook():b.dataset.action==='ember'?useEmber():interact());
 
@@ -397,7 +406,7 @@ function updateBoss(dt){const b=world.boss;if(!b||b.hp<=0)return;b.hit=Math.max(
 }
 function update(dt){if(mode!=='playing')return;elapsed+=dt;gameTime+=dt;world.banner=Math.max(0,world.banner-dt);msgTime=Math.max(0,msgTime-dt);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);player.inv=Math.max(0,player.inv-dt);player.cd=Math.max(0,player.cd-dt);player.attack=Math.max(0,player.attack-dt);
  const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d','JoyRight'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a','JoyLeft')),dy=Number(has('ArrowDown','arrowdown','KeyS','s','JoyDown'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w','JoyUp'));if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*(room===PROLOGUE&&!proBandage?72:105)*dt,dy*(room===PROLOGUE&&!proBandage?72:105)*dt);player.walk+=dt*12;}else player.walk=0;
- if(has('Space',' '))attack();
+ if(has('Space',' ','MouseAttack'))attack();
  if(inNight())nightTick(dt);else if(room>=15&&!inPrologue())cinderTick(dt);else if(room>=7&&!inPrologue())waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
  if(room<5)waveCheck();if(mode!=='playing')return;updateBoss(dt);if(mode!=='playing')return;
  for(const b of world.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(blocked(b.x,b.y,b.r)||b.life<=0)b.life=0;else if(dist(b,player)<b.r+player.r){hurt(b);b.life=0;}}
@@ -1024,7 +1033,7 @@ function proRender(){
  if(flash>0)rect(0,0,W,H,'#ff52651f');
 }
 
-// V1.3.4 — Soundscape: procedural atmospheres, separate from music and effects.
+// V1.3.5 — Soundscape: procedural atmospheres, separate from music and effects.
 const ambientProfiles={
  refuge:{filter:380,gain:.047,event:[3,7]},
  dungeon:{filter:220,gain:.035,event:[2,6]},
