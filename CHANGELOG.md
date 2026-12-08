@@ -1,5 +1,8 @@
 # Le Donjon oublié — Historique
 
+## V1.2.4 — Benjos rejoint Vaelorn
+- Quatrième habitant, explorateur avec afro en pixel art, dialogues à choix et voix originale, conseils adaptés aux sceaux, repère B sur la carte.
+
 ## V1.2.3 — Noms fantasy
 - Elyra, Lyss et Kael vivent désormais à Vaelorn. Dialogues, objectifs et mini-carte mis à jour ; sauvegardes compatibles.
 

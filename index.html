@@ -53,7 +53,7 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
 #villageMapCanvas{width:100%;height:auto;aspect-ratio:5/3;border:1px solid #62806c;border-radius:3px;image-rendering:auto;touch-action:auto}
 .village-map-legend{margin-top:4px;display:flex;gap:2px 7px;flex-wrap:wrap;color:#e3e4d6;font:500 10px/1.2 system-ui,sans-serif}
 .village-map-legend span{white-space:nowrap}.village-map-legend b{font-size:10px;font-weight:800}
-.village-map-legend .you{color:#fff}.village-map-legend .nora{color:#ffc76f}.village-map-legend .elder{color:#bda6ef}.village-map-legend .smith{color:#dace9a}
+.village-map-legend .you{color:#fff}.village-map-legend .nora{color:#ffc76f}.village-map-legend .elder{color:#bda6ef}.village-map-legend .smith{color:#dace9a}.village-map-legend .benjos{color:#72d9cf}
 .status>div:first-child{min-width:0}
 @media(max-width:600px){.village-map{width:154px;flex-basis:154px}.village-map-legend{font-size:9px;gap:2px 5px}.village-map-legend b{font-size:9px}.status:has(.village-map:not([hidden])){gap:7px;padding:7px 8px;align-items:flex-start}}
 @media(orientation:landscape) and (max-height:540px){.village-map{width:132px;flex-basis:132px}.village-map-legend{font-size:8px}.village-map-head{font-size:9px}}
@@ -62,12 +62,12 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
 </head>
 <body class="mobile">
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.2.3</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.2.4</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0</div></div>
 </section>
 <section class="arena"><div class="canvas-wrap"><canvas id="game" width="480" height="288" tabindex="0" aria-label="Donjon en vue du dessus"></canvas><div id="overlay" class="overlay"></div></div></section>
-<section class="status"><div><div id="objective" class="objective">Prêt à explorer ?</div><div id="hint" class="hint">Les inscriptions anciennes guideront ton chemin.</div></div><div id="steps" class="steps" aria-label="Progression"></div><aside id="villageMap" class="village-map" aria-label="Mini-carte du village" hidden><div class="village-map-head"><span>VAELORN</span><span>→ Forêt</span></div><canvas id="villageMapCanvas" width="240" height="144" aria-label="Plan du village : position du héros, habitants et sortie est"></canvas><div class="village-map-legend"><span><b class="you">●</b> Toi</span><span><b class="elder">E</b> Elyra</span><span><b class="nora">L</b> Lyss</span><span><b class="smith">K</b> Kael</span></div></aside></section>
+<section class="status"><div><div id="objective" class="objective">Prêt à explorer ?</div><div id="hint" class="hint">Les inscriptions anciennes guideront ton chemin.</div></div><div id="steps" class="steps" aria-label="Progression"></div><aside id="villageMap" class="village-map" aria-label="Mini-carte du village" hidden><div class="village-map-head"><span>VAELORN</span><span>→ Forêt</span></div><canvas id="villageMapCanvas" width="240" height="144" aria-label="Plan du village : position du héros, habitants et sortie est"></canvas><div class="village-map-legend"><span><b class="you">●</b> Toi</span><span><b class="elder">E</b> Elyra</span><span><b class="nora">L</b> Lyss</span><span><b class="smith">K</b> Kael</span><span><b class="benjos">B</b> Benjos</span></div></aside></section>
 <div class="touch" aria-label="Commandes tactiles">
  <div class="joy-zone"><div id="joystick" class="joystick" role="group" aria-label="Joystick de déplacement"><span class="joy-arrow up">▲</span><span class="joy-arrow down">▼</span><span class="joy-arrow left">◀</span><span class="joy-arrow right">▶</span><span id="joyThumb" class="joy-thumb"></span></div><span class="touch-label">DÉPLACER</span></div>
  <div class="touchact"><button data-action="heal" class="potion-btn">♥<span>Potion</span></button><button data-action="interact" class="use-btn">◇<span>Interagir</span></button><button data-hold="Space" class="atk">⚔<span>Attaquer</span></button></div>
@@ -140,7 +140,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');beginRoom(0);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){joyPointer=null;clearJoy();const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Le Sanctuaire englouti. Deux donjons, un village, une forêt et de nouveaux mystères attendent ton épée.',buttons,'V1.2.3 · Sauvegarde locale par salle · Aventure solo','✧');}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Le Sanctuaire englouti. Deux donjons, un village, une forêt et de nouveaux mystères attendent ton épée.',buttons,'V1.2.4 · Sauvegarde locale par salle · Aventure solo','✧');}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',start,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -455,6 +455,7 @@ function enterOutside(i,from=0){
   add('npc',152,126,{id:'elder',name:'Elyra',color:'#9586c1'});
   add('npc',318,128,{id:'healer',name:'Lyss',color:'#c97b72'});
   add('npc',150,216,{id:'smith',name:'Kael',color:'#b5a26f'});
+  add('npc',330,216,{id:'benjos',name:'Benjos',color:'#37958f'});
   add('trail',432,150,{name:'Sentier des brumes'});
   add('sign',240,196,{name:'Panneau du village'});
   player={x:from===6?400:240,y:from===6?150:244,r:7,fx:0,fy:-1,attack:0,cd:0,inv:0,walk:0};
@@ -473,8 +474,8 @@ function enterOutside(i,from=0){
 }
 // V1.2.1 — conversations interactives et voix synthétiques originales.
 let npcTalk=null;
-const npcVoices={elder:205,smith:105,healer:330};
-const npcTitles={elder:'Elyra · Gardienne des récits',smith:'Kael · Forgeron',healer:'Lyss · Herboriste'};
+const npcVoices={elder:205,smith:105,healer:330,benjos:156};
+const npcTitles={elder:'Elyra · Gardienne des récits',smith:'Kael · Forgeron',healer:'Lyss · Herboriste',benjos:'Benjos · Explorateur'};
 function closeTalk(){npcTalk=null;$('overlay').classList.remove('npc-talk');resume();}
 function showTalk(id,words,choices){
  if(!choices.length)choices=[['À bientôt !',closeTalk]];
@@ -537,6 +538,10 @@ function speakToNpc(id){
   page('Approche, aventurier. Ton épée a déjà traversé bien des épreuves.',[
    ['Améliorer mon épée ?',()=>page(waterSeal?'Le prochain chapitre nous permettra de reforger cette lame. Garde-la précieusement !':'Rapporte le deuxième sceau. Nous parlerons alors de reforger la lame.',[back,bye])],
    ['Un conseil de combat ?',()=>page('Observe les attaques, esquive, puis frappe quand ton adversaire est vulnérable.',[back,bye])],bye]);
+ }else if(id==='benjos'){
+  page(waterSeal?'Bravo ! Deux sceaux déjà. Tu commences à te faire un nom dans le royaume.':'Salut ! Moi, c’est Benjos. J’explore les ruines et je dessine les chemins du royaume.',[
+   ['Tu connais les environs ?',()=>page('Vaelorn est un bon refuge. À l’est, le sentier traverse la forêt jusqu’au Sanctuaire englouti.',[back,bye])],
+   ['Un conseil d’explorateur ?',()=>page(waterSeal?'Garde bien ton grappin. Les anciennes constructions cachent parfois des passages hors de portée.':'Dans le sanctuaire, observe les bulles et les fissures du sol. Les geysers peuvent te propulser sur des plateformes.',[back,bye])],bye]);
  }else if(id==='healer'){
   if(quest===0)page('J’ai besoin de trois lueurs des bois. Tu les trouveras dans le sentier à l’est.',[
    ['Je vais t’aider !',()=>{quest=1;saveCheckpoint();updateHUD(true);page('Merci ! Rapporte-les-moi et je te donnerai une récompense.',[bye]);}],
@@ -556,14 +561,14 @@ function outsideInteract(){
  if(o.kind==='trail'){enterOutside(6,5);return;}if(o.kind==='village'){enterOutside(5,6);return;}
  if(o.kind==='herb'){if(quest===0){say('Lyss, au village, saurait sûrement reconnaître cette plante.',3);return;}herbs.push(o.id);world.objects=world.objects.filter(a=>a!==o.ref);sfx('good');burst(o.x,o.y,'#cdf6a0',15);say('Lueur des bois : '+herbs.length+'/3',3);saveCheckpoint();return;}
  if(o.kind==='gate'){if(waterSeal){outsideDialog('Le Sanctuaire pacifié','Néréos repose désormais en paix. Le prochain chemin conduira vers la Forge maudite.','≋');return;}outsideDialog('Le Sanctuaire englouti','La porte s’ouvre sous l’effet du premier sceau. Le royaume des marées t’attend !','≋',[['Entrer dans le sanctuaire',()=>enterWater(0),true],['Plus tard',resume,false]]);return;}
- if(o.kind==='sign'){outsideDialog(o.name,room===5?'À l’est : le Sentier des brumes. Au centre : le puits d’Vaelorn. Parle aux habitants pour apprendre ce qui se passe dans le royaume.':'À l’ouest : Vaelorn. À l’est : le Sanctuaire englouti. Trois lueurs des bois poussent dans les clairières.','◇');return;}
+ if(o.kind==='sign'){outsideDialog(o.name,room===5?'À l’est : le Sentier des brumes. Au centre : le puits de Vaelorn. Parle aux habitants pour apprendre ce qui se passe dans le royaume.':'À l’ouest : Vaelorn. À l’est : le Sanctuaire englouti. Trois lueurs des bois poussent dans les clairières.','◇');return;}
  if(o.kind==='npc'){speakToNpc(o.id);return;}
 }
 function outsideHUD(force){const objective=quest===0?'Parle à Lyss, l’herboriste':quest===1?(herbs.length<3?'Lueurs des bois : '+herbs.length+'/3':'Rapporte les plantes à Lyss'):'Explore le monde · Quête terminée ✓';const hint=msgTime>0?overlayText:'Pièces : '+coins+' · '+(room===5?'Sentier à l’est':'Village à l’ouest · Sanctuaire à l’est')+' · Sauvegarde automatique';
  const state=[room,hp,potions,objective,hint,fmt(elapsed)].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart full"></span>').join('');$('hearts').setAttribute('aria-label','5 cœurs sur 5');$('keys').textContent=(waterSeal?'2':'1')+' / 5 sceaux';$('clock').textContent=fmt(elapsed);$('potions').textContent=String(potions);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map(()=>'<span class="step done">✓</span>').join('');}
 function drawTree(x,y,w,h){ellipse(x+w/2,y+h-4,w*.53,8,'#1d332b');rect(x+w/2-4,y+h-18,8,16,'#634838');for(const [dx,dy,ww,hh,c] of [[3,10,w-6,h-20,'#24513e'],[9,3,w-18,h-14,'#30654a'],[5,7,w-13,9,'#417e52']])rect(x+dx,y+dy,ww,hh,c);rect(x+11,y+6,6,4,'#6d9a60');}
 function drawHouse(h){let {x,y,w,h:hh,c}=h;rect(x+4,y+6,w,hh,'#203328');rect(x,y+15,w,hh-15,'#c6a67b');rect(x-3,y,w+6,26,'#43352f');rect(x,y,w,22,c);for(let yy=y+3;yy<y+22;yy+=5)rect(x+1,yy,w-2,1,'#d3a37640');rect(x+w/2-8,y+hh-23,16,23,'#493831');rect(x+w/2-6,y+hh-20,12,19,'#6d4a35');rect(x+12,y+30,10,11,'#493831');rect(x+14,y+32,6,7,'#ffdf96');rect(x+w-22,y+30,10,11,'#493831');rect(x+w-20,y+32,6,7,'#ffdf96');}
-// V1.2.3 — mini-carte d'Vaelorn, dérivée des coordonnées réelles du village.
+// V1.2.4 — mini-carte d'Vaelorn, dérivée des coordonnées réelles du village.
 const villageMap=$('villageMap'),villageMapCanvas=$('villageMapCanvas'),villageMapCtx=villageMapCanvas.getContext('2d');
 let villageMapVisible=false,villageMapCache='';
 function updateVillageMap(){
@@ -581,7 +586,7 @@ function updateVillageMap(){
  for(const h of world.houses||[]){fill(h.x,h.y,h.w,h.h,'#2a3328');fill(h.x+3,h.y+3,h.w-6,h.h-6,h.c);fill(h.x+3,h.y+3,h.w-6,8,'#c09873');}
  fill(214,100,52,42,'#738678');mark(240,121,9,'#8bd2d6');
  for(const o of world.objects){
-  if(o.kind==='npc'){mark(o.x,o.y,8,'#17232b');mark(o.x,o.y,6.5,o.id==='healer'?'#ffc76f':o.id==='elder'?'#bda6ef':'#dace9a');label(o.id==='healer'?'L':o.id==='elder'?'E':'K',o.x,o.y,'#22202a',10);
+  if(o.kind==='npc'){mark(o.x,o.y,8,'#17232b');mark(o.x,o.y,6.5,o.id==='healer'?'#ffc76f':o.id==='elder'?'#bda6ef':o.id==='benjos'?'#72d9cf':'#dace9a');label(o.id==='healer'?'L':o.id==='elder'?'E':o.id==='benjos'?'B':'K',o.x,o.y,'#22202a',10);
    if(o.id==='healer'&&(quest===0||(quest===1&&herbs.length===3)))label('!',o.x+21,o.y-15,'#ffe48d',13);
   }
   if(o.kind==='trail'){fill(o.x-12,o.y-12,24,24,'#24382d');label('→',o.x,o.y,'#a0f4c4',15);}
@@ -598,7 +603,16 @@ function renderOutside(){
  for(let x=0;x<480;x+=24){drawTree(x,-12,25,35);drawTree(x,263,25,39);}
  for(let y=20;y<269;y+=30){if(y<120||y>173){drawTree(-7,y,28,34);drawTree(459,y,28,34);}}
  for(const o of world.objects){const {x,y}=o;
-  if(o.kind==='npc'){ellipse(x,y+7,8,3,'#26362a');rect(x-6,y-2,12,13,o.color);rect(x-5,y-10,10,9,'#d7b48a');rect(x-6,y-12,12,5,'#4b3a2f');rect(x-3,y-5,2,1,'#33272b');rect(x+2,y-5,2,1,'#33272b');label(o.name,x,y-16,'#fff3d4',8);if(mode==='dialogue'&&npcTalk?.id===o.id){rect(x-10,y-34,20,12,'#f0dfba');rect(x-2,y-22,4,3,'#f0dfba');label('…',x,y-25,'#352c35',10);}if(o.id==='healer'&&(quest===0||quest===1&&herbs.length===3))label('!',x,y-25,'#ffdf7d',12);}
+  if(o.kind==='npc'){ellipse(x,y+7,8,3,'#26362a');rect(x-6,y-2,12,13,o.color);if(o.id==='benjos'){
+   // Afro en pixel art, silhouette bouclée et carnation brune.
+   rect(x-7,y-3,14,10,'#23726f');rect(x-5,y-2,10,10,o.color);rect(x-2,y+1,2,8,'#d5b16d');
+   rect(x-8,y-4,3,7,'#ad7956');rect(x+5,y-4,3,7,'#ad7956');
+   rect(x-8,y-16,16,10,'#282122');rect(x-10,y-13,20,7,'#282122');rect(x-5,y-19,10,4,'#282122');
+   rect(x-7,y-16,4,3,'#423238');rect(x-2,y-18,5,3,'#463238');rect(x+4,y-14,4,3,'#423238');
+   rect(x-5,y-10,10,9,'#ad7956');rect(x-6,y-7,2,4,'#985f43');rect(x+4,y-7,2,4,'#985f43');
+   rect(x-4,y-9,8,2,'#bc8a65');rect(x-3,y-6,2,1,'#241b25');rect(x+2,y-6,2,1,'#241b25');rect(x-1,y-3,3,1,'#744735');
+   label(o.name,x,y-24,'#fff3d4',8);
+  }else{rect(x-5,y-10,10,9,'#d7b48a');rect(x-6,y-12,12,5,'#4b3a2f');rect(x-3,y-5,2,1,'#33272b');rect(x+2,y-5,2,1,'#33272b');label(o.name,x,y-16,'#fff3d4',8);}if(mode==='dialogue'&&npcTalk?.id===o.id){const lift=o.id==='benjos'?9:0;rect(x-10,y-34-lift,20,12,'#f0dfba');rect(x-2,y-22-lift,4,3,'#f0dfba');label('…',x,y-25-lift,'#352c35',10);}if(o.id==='healer'&&(quest===0||quest===1&&herbs.length===3))label('!',x,y-25,'#ffdf7d',12);}
   else if(o.kind==='herb'){const bob=Math.sin(gameTime*3+o.id)*2;rect(x-1,y-1,2,8,'#c8dc85');rect(x-5,y-3+bob,5,4,'#b4e69c');rect(x+1,y-5+bob,5,4,'#e0f8b9');label('✦',x,y-10+bob,'#ddffc2',9);}
   else if(o.kind==='gate'){rect(x-17,y-29,34,47,'#53666b');rect(x-11,y-23,22,36,'#193c46');rect(x-9,y+6,18,3,'#699d9f');label('≋',x,y-11,'#b1e5d9',17);}
   else if(o.kind==='sign'){rect(x-2,y-2,4,13,'#4b392e');rect(x-10,y-9,20,11,'#946e45');rect(x-7,y-6,14,1,'#e0be86');}
