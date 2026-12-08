@@ -1,5 +1,13 @@
 # Le Donjon oublié — Historique
 
+## V2.2 — Le palais immobile
+- Huit nouvelles salles du Palais de Nivareth, scènes gelées et dialogues avec Aethron.
+- Solarys : choisir la chaleur ou le froid, activer les mécanismes thermiques et combattre.
+- Dalles glissantes, bornes rétractables, passage gelé et retour obligatoire dans la galerie.
+- Deux nouvelles créatures, mini-boss Orvyss et Vaelkris en trois phases avec des attaques différentes et des transformations animées.
+- Huit thèmes musicaux, sons thermiques, quatrième sceau et retour à Vaelorn.
+- Compatibilité des sauvegardes et commandes PC/mobile.
+
 ## V2.1 — Nivareth, la neige sans fin
 - Nouvelle région enneigée de six zones, reliée à Vaelorn après la Nuit des cendres.
 - Village de Veyr, quatre PNJ, expédition disparue, enquête, sauvetage et quête des fleurs d’hiver.
