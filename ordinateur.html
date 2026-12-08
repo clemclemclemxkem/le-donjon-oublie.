@@ -65,7 +65,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.3.12</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.3.13</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -140,7 +140,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){analyticsStart(false);nightStage=0;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.12 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.13 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){pendingStrike=null;mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){pendingStrike=null;$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -1178,7 +1178,7 @@ function proRender(){
  if(flash>0)rect(0,0,W,H,'#ff52651f');
 }
 
-// V1.3.12 — Soundscape: procedural atmospheres, separate from music and effects.
+// V1.3.13 — Soundscape: procedural atmospheres, separate from music and effects.
 const ambientProfiles={
  refuge:{filter:380,gain:.047,event:[3,7]},
  dungeon:{filter:220,gain:.035,event:[2,6]},
@@ -1313,7 +1313,7 @@ function enterNight(n,restoring=false){
  const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra}),wall=(...a)=>world.walls.push(box(...a)),mob=(type,x,y)=>world.enemies.push(enemy(type,x,y));
  if(s===0){wall(4,3,2,2);wall(14,3,2,2);wall(4,7,2,1);wall(14,7,2,1);mob('guard',9,4);mob('bat',5,2);mob('bat',14,8);add('tablet',240,238,{text:'Le vestibule porte encore les traces de ton premier passage. La nuit a rappelé ses gardiens.'});add('door',240,24);}
  if(s===1){world.walls.push({x:24,y:114,w:432,h:34});world.bridge=1;add('anchor',240,85);add('anchor',240,177);world.cracked=[{x:240,y:43,hp:1}];add('tablet',100,235,{text:'Au-delà de la fissure, la pierre porte une marque de chaleur ancienne. Les anneaux se souviennent des voyageurs.'});add('door',240,24);}
- if(s===2){wall(3,3);wall(16,3);wall(3,8);wall(16,8);world.nightBoss={x:240,y:89,r:19,hp:84,max:84,phase:1,state:'idle',timer:.65,attack:0,hit:0,emberHeat:0,trail:[],echoes:[],sample:0,replayTime:0};add('tablet',80,240,{text:'Le gardien conserve la trace de chaque pas et lie les voyageurs à leur propre passé. Les souvenirs deviennent plus fragiles à la lueur de la braise.'});add('eye',240,61);add('door',240,24);}
+ if(s===2){wall(3,3);wall(16,3);wall(3,8);wall(16,8);world.nightBoss={x:240,y:89,r:19,hp:54,max:54,phase:1,state:'idle',timer:.65,attack:0,hit:0,emberHeat:0,trail:[],echoes:[],sample:0,replayTime:0};add('tablet',80,240,{text:'Le gardien conserve la trace de chaque pas et lie les voyageurs à leur propre passé. Les souvenirs deviennent plus fragiles à la lueur de la braise.'});add('eye',240,61);add('door',240,24);}
  if(s===3){add('memory',132,102);add('memory',348,102);add('return',240,24);world.memories=0;}
  player={x:240,y:218,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.2,walk:0};particles=[];shake=flash=0;msgTime=0;grappleLine=null;hookReady=forgeCooldown=0;mode='playing';keysHeld.clear();$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';
  if(!restoring){hp=s===2?5:Math.min(5,hp+1);if(s===2)potions=Math.max(potions,1);}if(s===2&&nightStage>=3){world.nightBoss.hp=0;world.solved=true;}if(s===3&&nightStage<3)nightStage=3;
@@ -1338,7 +1338,7 @@ function nightAttack(){player.cd=.42;player.attack=.21;sfx('attack');for(const e
   const damage=b.state==='shift'?1:(b.state==='recover'?2:1)+(b.emberHeat>0?1:0);
   b.hp=Math.max(0,b.hp-damage);b.hit=.18;sfx(damage>1?'guardHit':'hit');burst(b.x,b.y,'#c2bbf5',damage>1?18:8);
   if(!b.hp){stats.kills++;world.bullets=[];b.trail=[];b.echoes=[];sfx('good');}
-  else if(b.hp<=b.max/2&&b.phase===1){b.phase=2;b.state='shift';b.timer=3.4;b.emberHeat=0;b.trail=[];b.echoes=[];b.shiftBurst=false;world.bullets=[];sfx('transform');say('Les souvenirs de Morthen se déchirent…',3.4);}
+  else if(b.hp<=b.max/2&&b.phase===1){b.phase=2;b.state='shift';b.timer=2.4;b.emberHeat=0;b.trail=[];b.echoes=[];b.shiftBurst=false;world.bullets=[];sfx('transform');say('Les souvenirs de Morthen se déchirent…',2.4);}
  }nightProgress();}
 function morthenRecover(b){b.state='recover';b.timer=b.phase===1?1.45:1.1;b.trail=[];b.echoes=[];sfx('ring');}
 function morthenTrace(b){
@@ -1364,7 +1364,7 @@ function nightTick(dt){
   b.timer-=dt;b.hit=Math.max(0,b.hit-dt);b.emberHeat=Math.max(0,b.emberHeat-dt);
   const d=dist(b,player),a=Math.atan2(player.y-b.y,player.x-b.x);
   if(b.state==='shift'){
-   if(b.timer<1.6&&!b.shiftBurst){b.shiftBurst=true;burst(b.x,b.y,'#d7c3ff',56);sfx('transformEnd');shake=5;}
+   if(b.timer<1.1&&!b.shiftBurst){b.shiftBurst=true;burst(b.x,b.y,'#d7c3ff',56);sfx('transformEnd');shake=5;}
    if(b.timer<=0){b.state='idle';b.timer=.45;}
   }else if(b.state==='idle'){
    if(d>45)move(b,Math.cos(a)*(b.phase===1?55:70)*dt,Math.sin(a)*(b.phase===1?55:70)*dt);
@@ -1383,7 +1383,7 @@ function nightTick(dt){
    if(b.timer<=0){b.trail=[];b.echoes=[];if(b.phase===2&&dist(b,player)<=108)morthenBind(b);else morthenRecover(b);}
   }else if(b.state==='bind'){
    if(d>108){burst(player.x,player.y,'#a8defa',12);say('Lien brisé !',1.2);morthenRecover(b);}
-   else if(b.timer<=0){hurt(b,b.phase===2?2:1);burst(player.x,player.y,'#eb9ee8',20);sfx('slam');morthenRecover(b);}
+   else if(b.timer<=0){hurt(b);burst(player.x,player.y,'#eb9ee8',20);sfx('slam');morthenRecover(b);}
   }else if(b.state==='recover'&&b.timer<=0){if(b.phase===2)morthenTeleport(b);else{b.state='idle';b.timer=.45;}}
   else if(b.state==='vanish'&&b.timer<=0){burst(b.x,b.y,'#b3a5ed',20);b.x=b.target.x;b.y=b.target.y;burst(b.x,b.y,'#b3a5ed',20);b.state='idle';b.timer=.45;}
  }nightProgress();}
@@ -1393,7 +1393,7 @@ function drawMorthenEcho(e,alpha=1){
  rect(-9,6,6,5,'#5d4b8c');rect(3,6,6,5,'#5d4b8c');rect(10,-10,3,16,'#e2cbff');ctx.restore();
 }
 function drawMorthen(b){
- if(!b||!b.hp)return;const x=b.x,y=b.y,shifting=b.state==='shift',p=shifting?clamp(1-b.timer/3.4,0,1):1,form=shifting&&p<.52?1:b.phase;
+ if(!b||!b.hp)return;const x=b.x,y=b.y,shifting=b.state==='shift',p=shifting?clamp(1-b.timer/2.4,0,1):1,form=shifting&&p<.52?1:b.phase;
  if(['trace','preview','replay'].includes(b.state)){
   ctx.save();ctx.strokeStyle=b.state==='trace'?'#ad9cf688':'#f2a7f3b0';ctx.lineWidth=2;ctx.beginPath();
   b.trail.forEach((v,i)=>{if(i===0)ctx.moveTo(v.x,v.y);else ctx.lineTo(v.x,v.y);});ctx.stroke();ctx.restore();

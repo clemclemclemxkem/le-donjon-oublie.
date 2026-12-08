@@ -1,5 +1,9 @@
 # Le Donjon oublié — Historique
 
+## V1.3.13 — Morthen, équilibrage du mini-boss
+- Vie réduite à 54 PV, métamorphose de 2,4 secondes et lien spectral limité à un cœur de dégâts.
+- Les deux phases, les échos et le combat libre restent disponibles.
+
 ## V1.3.12 — Morthen, le miroir brisé
 - Combat libre : 84 PV, dégâts à tout moment, récupération et braise comme bonus facultatifs.
 - Les échos rejouent les déplacements du héros ; le lien spectral doit être brisé en prenant ses distances.
