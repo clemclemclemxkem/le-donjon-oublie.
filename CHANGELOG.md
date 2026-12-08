@@ -1,5 +1,12 @@
 # Le Donjon oublié — Historique
 
+## V2.1 — Nivareth, la neige sans fin
+- Nouvelle région enneigée de six zones, reliée à Vaelorn après la Nuit des cendres.
+- Village de Veyr, quatre PNJ, expédition disparue, enquête, sauvetage et quête des fleurs d’hiver.
+- Glace glissante, loups du nord, araignées cristallines et Kryos, guetteur du col : lignes et couronnes de cristaux.
+- Six thèmes musicaux originaux et paysages sonores, neige animée et parvis monumental du palais.
+- Sauvegardes compatibles ; intérieur du palais et région céleste réservés aux prochaines étapes.
+
 ## V2.0 — Refonte graphique
 - Décors pixel art détaillés, éclairage, textures et ornements distincts pour les zones, village retravaillé.
 - Héros animé, traînée d’épée, nouveaux sprites de PNJ, portraits de dialogue, monstres et boss redessinés.
