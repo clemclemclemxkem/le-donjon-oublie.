@@ -1,5 +1,14 @@
 # Le Donjon oublié — Historique
 
+## V1.3 — Les cendres de Vaelorn
+- Chapitre narratif : incident à Vaelorn, enquête avec Benjos, route de Cendralis, sauvetage et conséquences du troisième sceau.
+- Forge maudite : dix salles, nouveaux ennemis, mini-boss, cœur de braise, mécanismes et boss à trois phases.
+- Journal de voyage, inventaire, marchand et quête secondaire de minerai.
+- Boss précédents plus exigeants, indices de stèles reformulés et solutions retirées du HUD.
+- Commandes tactiles compactes : attaque, interaction, potion, grappin et braise accessibles en deux rangées.
+- Nouveaux décors, effets de braise et thèmes musicaux originaux. Sauvegardes compatibles.
+- Archive de la V1.2 dans v1-2/.
+
 ## V1.2.4 — Benjos rejoint Vaelorn
 - Quatrième habitant, explorateur avec afro en pixel art, dialogues à choix et voix originale, conseils adaptés aux sceaux, repère B sur la carte.
 
