@@ -80,7 +80,7 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
 </head>
 <body class="mobile">
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.7</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.8</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0</div></div>
 </section>
@@ -158,7 +158,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){analyticsStart(false);nightStage=0;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){joyPointer=null;clearJoy();const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.7 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.8 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -680,7 +680,7 @@ const waterClues=[
  'Le grand requin garde le trésor. Évite sa charge, puis frappe lorsqu’il est étourdi. Le grand coffre contient un nouvel objet.',
  'Le grappin attire les statues vers toi. Les dalles d’or attendent le poids de leurs gardiens. Utilise le levier pour recommencer au besoin.',
  'Les anneaux dorés permettent au grappin de franchir le gouffre. Interagis avec un anneau depuis l’autre rive. La porte est au-delà des sentinelles.',
- 'Néréos règne ici. Esquive les attaques, frappe quand ses écailles brillent en vert. Les jets d’eau protègent du raz-de-marée pendant la dernière phase.'
+ 'Sous les eaux, même la pierre se brise. Les bulles annoncent la fureur. Quand la carapace s’entrouvre, le métal peut en saisir le cœur. Deux sources défient la gravité.'
 ];
 const waterTypes={eel:{name:'Serpent des abysses',hp:3,speed:34,r:10,body:'Il plonge sous les dalles puis surgit derrière toi. Une couronne de bulles indique le danger : déplace-toi !'},puffer:{name:'Poisson épineux',hp:3,speed:25,r:12,body:'Lorsqu’il gonfle, ses épines repoussent la lame. Attends qu’il se dégonfle pour frapper.'},shark:{name:'Requin des profondeurs',hp:4,speed:42,r:13,body:'Il annonce sa charge par une ligne rouge. Esquive-la : il devient vulnérable après son élan.'},elite:{name:'Squalor, gardien du trésor',hp:16,speed:40,r:18,body:'Ce requin cuirassé ne craint que les contre-attaques. Attends qu’il se heurte à une paroi.'}};
 let grapple=false,waterSeal=false,waterKeys=0,waterSeen=new Set(),waterIntro=[],waterFX=0,grappleLine=null;
@@ -700,12 +700,12 @@ function enterWater(i,restoring=false){
  if(i===4){wall(70,82,30,54);wall(380,82,30,54);enemy('elite',240,92);world.large=true;}
  if(i===5){world.statues=[{x:144,y:111,ox:144,oy:111},{x:336,y:111,ox:336,oy:111}];world.plates=[{x:144,y:183},{x:336,y:183}];reset();}
  if(i===6){wall(24,116,432,33);add('anchor',240,90,{dest:{x:240,y:90}});add('anchor',240,175,{dest:{x:240,y:175}});enemy('eel',116,69);enemy('puffer',360,69);enemy('shark',115,205);enemy('shark',365,205);world.chestPos={x:395,y:61};}
- if(i===7){world.waterBoss={x:240,y:87,r:24,hp:72,max:72,phase:1,state:'idle',timer:1.1,angle:0,attack:0,hit:0};world.geysers=[{x:88,y:190,color:'#74dbea'},{x:392,y:190,color:'#74dbea'}];world.chestPos={x:240,y:62};}
+ if(i===7){world.waterBoss={x:240,y:87,r:24,hp:72,max:72,phase:1,state:'idle',timer:1.1,angle:0,attack:0,hit:0,marks:[],wave:null,vortex:false};world.geysers=[{x:88,y:190,color:'#74dbea'},{x:392,y:190,color:'#74dbea'}];world.chestPos={x:240,y:62};}
  player={x:240,y:216,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};particles=[];shake=flash=0;msgTime=0;waterFX=0;grappleLine=null;waterKeys=0;hookReady=0;
  if(!restoring){hp=i===0||i===7?5:Math.min(5,hp+1);if(i===7)potions=Math.max(1,potions);}
  mode='playing';keysHeld.clear();$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';saveCheckpoint();waterProgress();updateHUD(true);C.focus();
  waterIntro=[...new Set(world.enemies.map(e=>e.type))].filter(t=>!waterSeen.has(t));if(waterIntro.length)nextWaterIntro();
- else if(i===7)outsideDialog('Néréos · Le Léviathan des abysses','Le deuxième gardien surgit dans un tourbillon. Trois phases t’attendent. Observe les signes avant de contre-attaquer.','≋');
+ else if(i===7)outsideDialog('Néréos · Le Léviathan des abysses','Au fond du bassin, les eaux se soulèvent. Néréos ouvre les yeux : les courants obéissent à sa volonté. Chaque métamorphose change les règles du combat.','≋');
 }
 function nextWaterIntro(){if(!waterIntro.length){resume();return;}const type=waterIntro.shift();waterSeen.add(type);const t=waterTypes[type];mode='intro';keysHeld.clear();$('pause').disabled=true;modal(t.name,t.body,[['Continuer',nextWaterIntro,true]],'Nouvelle créature · Interagir pour continuer','≋');}
 function waterReset(){const i=world.stage;if(i===1){world.enemies=[waterEnemy('puffer',110,105),waterEnemy('eel',240,89),waterEnemy('shark',370,105)];world.orderIndex=0;world.failed=false;}if(i===3){world.valves[0].dir=0;world.valves[1].dir=2;}if(i===5)world.statues.forEach(s=>{s.x=s.ox;s.y=s.oy;});world.solved=false;sfx('push');say('Le mécanisme est réinitialisé.',2);}
@@ -742,12 +742,12 @@ function waterInteract(target=null){
   if(Math.hypot(nx-player.x,ny-player.y)<16||blocked(nx,ny,10)||w.statues.some(a=>a!==s&&Math.hypot(nx-a.x,ny-a.y)<23)){say('Éloigne-toi légèrement ou change de côté.',2);break;}
   grappleLine={x:s.x,y:s.y,t:.35};s.x=nx;s.y=ny;sfx('push');waterProgress();break;}
  case'anchor':if(Math.abs(o.y-player.y)<35){say('Vise l’anneau de l’autre rive.',2);break;}grappleLine={x:o.x,y:o.y,t:.4};waterMoveTo(o.dest.x,o.dest.y);break;
- case'bossGeyser':waterMoveTo(o.x,o.y);w.elevated=5;waterFX=.9;player.inv=Math.max(player.inv,.35);sfx('ring');say('Tu t’élèves au-dessus des vagues !',2);break;
+ case'bossGeyser':waterMoveTo(o.x,o.y);w.elevated=2.8;waterFX=.9;player.inv=Math.max(player.inv,.35);sfx('ring');say('Tu t’élèves au-dessus des vagues !',2);break;
  case'waterSeal':if(!w.solved)return;if(!waterSeal)analyticsSend('victoire-donjon-2','Deuxième boss vaincu');waterSeal=true;coins+=50;hp=5;saveCheckpoint(5);mode='won';keysHeld.clear();$('pause').disabled=true;modal('Deuxième sceau libéré !','Néréos se dissipe dans l’eau. Tu as obtenu le grappin et le sceau des marées. Une chaleur étrange monte du sud du royaume : la Forge maudite sera le prochain chapitre.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'2 / 5 sceaux · +50 pièces · Chapitre II terminé','♛');break;
  }
 }
 let hookReady=0;
-function useHook(){if(mode!=='playing'||room<7||!grapple)return;if(inNight()){nightHook();return;}if(room>=15){cinderHook();return;}if(gameTime<hookReady){say('Grappin en recharge.',1);return;}const w=world,b=w.waterBoss;if(b&&b.hp>0&&b.phase>=2&&b.state==='recover'&&dist(b,player)<170){hookReady=gameTime+1.5;b.hooked=true;b.timer=1.9;grappleLine={x:b.x,y:b.y,t:.5};sfx('push');say('Protection arrachée ! Attaque !',2);return;}const o=waterNearby();if(o&&(o.kind==='statue'||o.kind==='anchor')){hookReady=gameTime+1.5;waterInteract(o);}else say('Aucune cible de grappin à portée.',1.5);}
+function useHook(){if(mode!=='playing'||room<7||!grapple)return;if(inNight()){nightHook();return;}if(room>=15){cinderHook();return;}if(gameTime<hookReady){say('Grappin en recharge.',1);return;}const w=world,b=w.waterBoss;if(b&&b.hp>0&&b.phase>=2&&b.state==='recover'&&!b.hooked&&dist(b,player)<170){hookReady=gameTime+1.5;b.hooked=true;b.timer=3.15;grappleLine={x:b.x,y:b.y,t:.5};sfx('push');burst(b.x,b.y,'#ffe3a3',24);say('Carapace arrachée !',2);return;}const o=waterNearby();if(o&&(o.kind==='statue'||o.kind==='anchor')){hookReady=gameTime+1.5;waterInteract(o);}else say('Aucune cible de grappin à portée.',1.5);}
 function waterAttack(){
  player.cd=.43;player.attack=.21;sfx('attack');const w=world;
  for(const b of w.cracked){if(b.hp>0&&strikeTarget({...b,r:13})){b.hp--;sfx('hit');burst(b.x,b.y,'#a9e0db',12);}}
@@ -756,7 +756,7 @@ function waterAttack(){
   e.hp--;e.hit=.17;sfx('hit');burst(e.x,e.y,'#98f4e9',9);
   if(e.hp===0){stats.kills++;if(w.stage===1){if(e.type!==waterOrder[w.orderIndex]){w.failed=true;say('Mauvais ordre ! Utilise le levier au sud-ouest.',4);sfx('bad');}else{w.orderIndex++;say('Ordre correct : '+w.orderIndex+'/3',2);}}else if(stats.kills%4===0)drop(e.x,e.y,'heart');}
  }
- const b=w.waterBoss;if(b&&b.hp>0&&strikeTarget(b)){if(b.state==='recover'&&(b.phase===1||b.hooked)){b.hp=Math.max(0,b.hp-2);b.hit=.3;burst(b.x,b.y,'#c3fff7',16);sfx('guardHit');if(!b.hp){stats.kills++;w.bullets=[];w.hazards=[];sfx('good');}else if(b.phase<3&&b.hp<=(b.phase===1?48:24)){b.phase++;b.hooked=false;if(b.phase===3){for(const rubble of [{x:49,y:75,w:45,h:30},{x:386,y:75,w:45,h:30}])if(!circleRect(player.x,player.y,player.r+3,rubble)&&!circleRect(b.x,b.y,b.r+3,rubble))w.walls.push(rubble);burst(72,90,'#85b8c1',20);burst(408,90,'#85b8c1',20);}b.state='shift';b.timer=2.4;w.bullets=[];w.hazards=[];sfx('transform');say('PHASE '+(b.phase===2?'II — Le courant se déchaîne':'III — Le raz-de-marée approche'),4);}}
+ const b=w.waterBoss;if(b&&b.hp>0&&strikeTarget(b)){if(b.state==='recover'&&(b.phase===1||b.hooked)){b.hp=Math.max(0,b.hp-3);b.hit=.3;burst(b.x,b.y,'#c3fff7',16);sfx('guardHit');if(!b.hp){stats.kills++;w.bullets=[];w.hazards=[];b.marks=[];b.wave=null;b.vortex=false;sfx('good');}else if(b.phase<3&&b.hp<=(b.phase===1?48:24)){waterBossShift(b);}}
  else {sfx('shield');say('Attends l’ouverture du Léviathan !',1.1);}}
  waterProgress();
 }
@@ -777,14 +777,62 @@ function waterEnemyUpdate(e,dt){e.timer-=dt;e.hit=Math.max(0,e.hit-dt);e.phase+=
   if(d>38)move(e,ux*e.speed*dt,uy*e.speed*dt);else move(e,-uy*e.speed*dt,ux*e.speed*dt);
  }
 }
-function waterBossUpdate(dt){const b=world.waterBoss;if(!b||b.hp<=0)return;const w=world;b.timer-=dt;b.hit=Math.max(0,b.hit-dt);const d=dist(b,player),angle=Math.atan2(player.y-b.y,player.x-b.x);
- if(b.state==='shift'){if(b.timer<=0){b.state='idle';b.timer=.8;sfx('transformEnd');}return;}
- if(b.state==='idle'){if(d>59)move(b,Math.cos(angle)*28*dt,Math.sin(angle)*28*dt);if(b.timer<=0){b.attack++;b.hooked=false;b.angle=angle;b.state='warn';b.timer=b.phase===3?1.1:.72;b.pattern=b.phase===3&&b.attack%2===0?'tidal':b.attack%2===0?'ring':'rush';sfx('warn');}}
- else if(b.state==='warn'&&b.timer<=0){if(b.pattern==='tidal'){b.state='recover';b.timer=3.5;waterFX=.8;sfx('slam');if(w.elevated<=0)hurt(b,2);say('Raz-de-marée ! Les geysers te protègent.',2);}
- else if(b.pattern==='ring'){for(let j=0;j<8+b.phase*3;j++)shoot(b.x,b.y,b.angle+j*TAU/(8+b.phase*3),75+b.phase*15);sfx('ring');b.state='recover';b.timer=2.1;}
- else{b.state='rush';b.timer=.7;sfx('charge');}}
- else if(b.state==='rush'){const ox=b.x,oy=b.y;move(b,Math.cos(b.angle)*195*dt,Math.sin(b.angle)*195*dt);if(d<34&&w.elevated<=0)hurt(b);if(b.timer<=0||Math.hypot(b.x-ox,b.y-oy)<.1){b.state='recover';b.timer=2.1;}}
- else if(b.state==='recover'&&b.timer<=0){b.state='idle';b.timer=.85;}
+function waterBossRecover(b){
+ b.state='recover';b.timer=b.phase===1?2.9:4.4;b.hooked=false;b.marks=[];b.wave=null;b.vortex=false;b.x=240;b.y=114;
+ burst(b.x,b.y,'#83e9df',18);sfx('ring');
+}
+function waterBossShift(b){
+ b.phase++;b.state='shift';b.timer=3.6;b.attack=0;b.hooked=false;b.marks=[];b.wave=null;b.vortex=false;b.shiftBurst=false;
+ b.fromX=b.x;b.fromY=b.y;b.hit=0;world.bullets=[];world.hazards=[];world.elevated=0;waterFX=.8;sfx('transform');
+ say('Néréos se métamorphose…',3.6);
+}
+function waterBossUpdate(dt){
+ const b=world.waterBoss;if(!b||b.hp<=0)return;const w=world;
+ b.timer-=dt;b.hit=Math.max(0,b.hit-dt);
+ const d=dist(b,player),angle=Math.atan2(player.y-b.y,player.x-b.x);
+ if(b.state==='shift'){
+  const p=clamp(1-b.timer/3.6,0,1),t=Math.min(1,p*2);
+  b.x=b.fromX+(240-b.fromX)*t;b.y=b.fromY+(114-b.fromY)*t;
+  if(p>.58&&!b.shiftBurst){b.shiftBurst=true;burst(b.x,b.y,b.phase===2?'#a6f7ff':'#b0a7ff',60);shake=7;waterFX=.7;sfx('transformEnd');}
+  if(b.timer<=0){b.state='idle';b.timer=1.05;player.inv=Math.max(player.inv,.4);}return;
+ }
+ if(b.state==='idle'){
+  b.x+=(240-b.x)*Math.min(1,dt*4);b.y+=(114-b.y)*Math.min(1,dt*4);
+  if(b.timer<=0){b.attack++;b.hooked=false;
+   if(b.phase===1){b.state='erupt';b.timer=1.03;b.volley=0;b.marks=[];waterBossMark(b);}
+   else if(b.phase===2){b.state='current';b.timer=1.35;b.wave={axis:b.attack%2?'x':'y',dir:b.attack%4<2?1:-1,pos:0,gap:0};const v=b.wave;b.wave.gap=v.axis==='x'?clamp(player.y+(b.attack%4===1?42:-42),65,H-65):clamp(player.x+(b.attack%4===2?65:-65),75,W-75);v.pos=v.axis==='x'?(v.dir>0?24:W-24):(v.dir>0?24:H-24);sfx('warn');}
+   else{b.state='vortex';b.timer=1.75;b.vortex=true;b.marks=[];sfx('warn');}
+  }return;
+ }
+ if(b.state==='erupt'){
+  if(b.timer<=0){
+   for(const m of b.marks){burst(m.x,m.y,'#8fe9ff',12);if(dist(m,player)<m.r+player.r)hurt(m);}
+   waterFX=.25;shake=3;sfx('slam');b.volley++;
+   if(b.volley>=3){waterBossRecover(b);}else{b.timer=.82;waterBossMark(b);}
+  }return;
+ }
+ if(b.state==='current'&&b.timer<=0){b.state='surge';b.timer=3;sfx('charge');return;}
+ if(b.state==='surge'){
+  const v=b.wave;v.pos+=v.dir*(v.axis==='x'?190:145)*dt;
+  const along=v.axis==='x'?player.x:player.y,cross=v.axis==='x'?player.y:player.x;
+  if(Math.abs(along-v.pos)<19&&Math.abs(cross-v.gap)>27&&w.elevated<=0)hurt({x:v.axis==='x'?v.pos-v.dir*8:player.x,y:v.axis==='y'?v.pos-v.dir*8:player.y});
+  if(v.pos<0||v.pos>(v.axis==='x'?W:H)||b.timer<=0)waterBossRecover(b);return;
+ }
+ if(b.state==='vortex'){
+  if(d>20&&w.elevated<=0)move(player,-Math.cos(angle)*46*dt,-Math.sin(angle)*46*dt);
+  if(d<31&&w.elevated<=0)hurt(b);
+  if(b.timer<=0){b.vortex=false;b.state='tidal';b.timer=2.65;sfx('warn');}return;
+ }
+ if(b.state==='tidal'){
+  if(b.timer<=0){waterFX=1;shake=8;sfx('slam');if(w.elevated<=0)hurt(b,2);waterBossRecover(b);}return;
+ }
+ if(b.state==='recover'&&b.timer<=0){b.state='idle';b.timer=.8;b.hooked=false;}
+}
+function waterBossMark(b){
+ const px=player.x,py=player.y;
+ b.marks=[{x:px,y:py,r:25}];
+ if(b.volley>0)for(let i=0;i<2;i++){const a=(b.volley*1.7+i*Math.PI);b.marks.push({x:clamp(px+Math.cos(a)*57,47,W-47),y:clamp(py+Math.sin(a)*57,47,H-47),r:21});}
+ sfx('warn');
 }
 function waterTick(dt){const hookButton=document.querySelector('[data-action="hook"]');if(hookButton)hookButton.style.display=grapple&&mode!=='menu'?'':'none';const w=world;waterFX=Math.max(0,waterFX-dt);w.elevated=Math.max(0,w.elevated-dt);if(grappleLine){grappleLine.t-=dt;if(grappleLine.t<=0)grappleLine=null;}
  for(const e of w.enemies)if(e.hp>0&&mode==='playing')waterEnemyUpdate(e,dt);
@@ -802,11 +850,45 @@ function drawWaterEnemy(e){if(e.hp<=0)return;const {x,y}=e;
  if(e.state==='stun')label('✦',x,y-e.r-6,'#f8de93',10);
  rect(x-e.r,y+e.r+5,e.r*2,2,'#173041');rect(x-e.r,y+e.r+5,e.r*2*e.hp/e.max,2,'#65d5c6');
 }
-function drawWaterBoss(b){if(!b||b.hp<=0)return;const x=b.x,y=b.y;ellipse(x,y+10,29,8,'#06152388');for(let i=8;i>=0;i--){let sx=x+Math.sin(gameTime*3+i*.8)*15,sy=y+i*4-3;rect(sx-15+i,sy-6,30-i*2,12,b.hit?'#efffff':b.state==='recover'&&(b.phase===1||b.hooked)?'#59cda7':b.phase===3?'#2e75ae':'#3a879e');rect(sx-8+i*.5,sy-5,10-i,3,'#71b6be');}
- rect(x-22,y-18,44,29,b.state==='recover'?'#6cceac':b.phase===3?'#26639e':'#3a8499');rect(x-19,y-23,8,10,'#91c8d6');rect(x+11,y-23,8,10,'#91c8d6');rect(x-15,y-9,10,5,'#d2ffec');rect(x+5,y-9,10,5,'#d2ffec');rect(x-5,y+3,10,5,'#153046');rect(x-5,y+9,3,5,'#e0f9ee');rect(x+2,y+9,3,5,'#e0f9ee');
- if(b.state==='warn'){if(b.pattern==='tidal'){rect(24,24,W-48,H-48,'#568de33b');label('RAZ-DE-MARÉE — GEYSER !',240,49,'#e9f8ff',11);}else if(b.pattern==='rush'){ctx.strokeStyle='#ffb3a4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(b.angle)*150,y+Math.sin(b.angle)*150);ctx.stroke();}else circle(x,y,45,'#f8b4a8',true);}
- if(b.state==='shift'){circle(x,y,35+Math.sin(gameTime*12)*9,'#a6ebff',true);label('PHASE '+b.phase,240,47,'#d9f9ff',15);}
- if(b.phase>=2&&b.state==='recover'&&!b.hooked){circle(b.x,b.y,12,'#ffdf9c',true);label('F',b.x,b.y-30,'#ffdf9c',10);}rect(112,H-31,256,23,'#082638ee');label('NÉRÉOS · PHASE '+b.phase+'/3',240,H-22,'#cdfdff',9);rect(124,H-17,232,4,'#26495f');rect(124,H-17,232*b.hp/b.max,4,'#79e0d5');
+function drawWaterBossArena(b){
+ if(!b||b.hp<=0)return;
+ if(b.state==='shift'){const p=clamp(1-b.timer/3.6,0,1);rect(24,24,W-48,H-48,'#041b36a0');for(let i=0;i<5;i++){const r=12+((p*110+i*22)%110);ctx.globalAlpha=(1-r/130)*.8;circle(b.x,b.y,r,'#a4eaff',true);}ctx.globalAlpha=1;return;}
+ if(b.state==='erupt')for(const m of b.marks){circle(m.x,m.y,m.r,'#ffb18e42');circle(m.x,m.y,m.r,'#ffd3a3',true);circle(m.x,m.y,Math.max(3,m.r*clamp(1-b.timer/1.03,0,1)),'#bcf9ff',true);for(let i=0;i<5;i++){const a=gameTime*5+i*TAU/5;circle(m.x+Math.cos(a)*m.r*.65,m.y+Math.sin(a)*m.r*.65,2,'#d7faff');}}
+ if(b.wave){const v=b.wave,vertical=v.axis==='x',edge=vertical?H:W;const color=b.state==='current'?'#ffbf8748':'#72def4bd';const width=b.state==='current'?11:34;
+  if(vertical){rect(v.pos-width/2,24,width,v.gap-27-24,color);rect(v.pos-width/2,v.gap+27,width,edge-24-v.gap-27,color);rect(24,v.gap-27,W-48,54,'#78f2d31e');}
+  else{rect(24,v.pos-width/2,v.gap-27-24,width,color);rect(v.gap+27,v.pos-width/2,edge-24-v.gap-27,width,color);rect(v.gap-27,24,54,H-48,'#78f2d31e');}
+  if(b.state==='current')label('COURANT IMMINENT',240,54,'#ffe7b0',10);
+ }
+ if(b.state==='vortex'){for(let i=0;i<5;i++){const r=18+i*19;circle(b.x,b.y,r,'#8ddaff55',true);for(let j=0;j<4;j++){const a=j*TAU/4+gameTime*(2+i*.2);circle(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r,3,'#b3edff');}}label('ASPIRATION',240,50,'#c7f5ff',10);}
+ if(b.state==='tidal'){rect(24,24,W-48,H-48,'#598cf84a');for(const g of world.geysers){circle(g.x,g.y,32,'#d6fbb855',true);circle(g.x,g.y,15,'#e1ffbf',true);}label('RAZ-DE-MARÉE',240,51,'#f3d9ff',13);rect(150,57,180,4,'#0b2b50');rect(150,57,180*clamp(1-b.timer/2.65,0,1),4,'#f2c1ff');}
+}
+function drawWaterBoss(b){
+ if(!b||b.hp<=0)return;
+ const x=b.x,y=b.y,open=b.state==='recover'&&(b.phase===1||b.hooked);
+ const shift=b.state==='shift',p=shift?clamp(1-b.timer/3.6,0,1):1,form=shift&&p<.55?b.phase-1:b.phase;
+ const bob=shift?-Math.sin(p*Math.PI)*29:Math.sin(gameTime*3)*2;
+ const color=b.hit?'#f4ffff':open?'#57ceaf':form===3?'#5152a5':form===2?'#337fa5':'#3b9faa';
+ const edge=form===3?'#a0a4ff':form===2?'#9ae6ff':'#b0f2df';
+ ellipse(x,y+21,33,8,'#061523aa');ctx.save();ctx.translate(x,y+bob);const scale=shift?1+Math.sin(p*Math.PI)*.34:1;ctx.scale(scale,scale);
+ for(let i=9;i>=0;i--){const a=i*.65+gameTime*(form===3?5:3),sx=Math.sin(a)*(12+form*2),sy=i*4;
+  rect(sx-15+i,sy-7,30-i*2,13,'#133748');rect(sx-13+i,sy-7,26-i*2,10,color);rect(sx-7+i*.5,sy-6,9,3,edge);}
+ // Fins and crown change silhouette in every phase.
+ for(const side of [-1,1]){
+  const sway=Math.sin(gameTime*5+side)*3;
+  for(let i=0;i<form+2;i++){const u=side*(21+i*4);rect(u-3,-14+i*6+sway,7,10,color);rect(u-2,-15+i*6+sway,5,3,edge);}
+  if(form>=2){rect(side*18-4,-28,8,15,edge);rect(side*24-3,-34,6,12,color);}
+  if(form===3){rect(side*28-3,-21,6,26,edge);rect(side*34-2,-13,4,18,'#7771bc');}
+ }
+ rect(-23,-19,46,30,'#102b40');rect(-21,-20,42,26,color);rect(-16,-23,32,8,edge);
+ rect(-15,-12,10,7,'#10293b');rect(5,-12,10,7,'#10293b');rect(-12,-11,5,4,form===3?'#ffdb93':'#d6fff5');rect(8,-11,5,4,form===3?'#ffdb93':'#d6fff5');
+ rect(-9,0,18,8,'#123247');rect(-7,1,3,5,'#e3fffb');rect(4,1,3,5,'#e3fffb');
+ if(form>=2&&!open){rect(-12,-2,24,6,edge);rect(-5,-6,10,14,'#dcbb70');circle(0,0,5,'#fff0b0',true);}
+ if(open){glow(0,0,28,'#9bffcc88');rect(-5,-2,10,6,'#d7ffe2');}
+ ctx.restore();
+ if(shift){const title=b.phase===2?'II · LA CARAPACE DES MARÉES':'III · LE CŒUR DU MAELSTRÖM';if(p>.23){rect(62,95,356,38,'#081b36ed');label('NÉRÉOS SE MÉTAMORPHOSE',240,108,'#87d9f6',9);label(title,240,124,'#f0f9ff',13);}}
+ else if(b.phase>=2&&b.state==='recover'&&!b.hooked){circle(x,y,14,'#ffe298',true);label('F · GRAPPIN',x,y-38,'#ffe298',9);}
+ else if(open)label('✦',x,y-35,'#c4ffe1',13);
+ rect(100,H-32,280,24,'#082638ee');label('NÉRÉOS · PHASE '+b.phase+'/3',240,H-23,'#cdfdff',9);rect(112,H-17,256,5,'#26495f');rect(112,H-17,256*b.hp/b.max,5,edge);for(let i=1;i<3;i++)rect(112+256*i/3,H-18,2,7,'#081a2e');
 }
 function waterRender(){
  const w=world;ctx.clearRect(0,0,W,H);rect(0,0,W,H,'#082232');for(let y=0;y<H;y+=24)for(let x=0;x<W;x+=24){const v=(x*17+y*23+w.stage*13)%7;rect(x+1,y+1,22,22,v<2?'#1b4b5b':v<5?'#225463':'#28606a');rect(x+2,y+2,19,1,'#407d84');if(v===0)rect(x+6,y+13,4,2,'#68a3a3');}
@@ -827,7 +909,7 @@ function waterRender(){
  else if(o.kind==='waterDown')label('↓',x,y+4,'#a6ebef',14);}
  if(w.stage!==7&&(w.solved||w.chest)){if(w.large){const {x,y}=w.chestPos;rect(x-23,y-12,46,26,'#234c5c');rect(x-21,y-11,42,10,w.chest?'#162a39':'#a8995d');rect(x-21,y,42,12,'#648385');rect(x-19,y-12,4,24,'#e8d58b');rect(x+16,y-12,4,24,'#e8d58b');label('◇',x,y+4,'#ffe6a0',12);}else drawChest(w.chestPos,w.chest);}
  if(w.stage===7&&w.solved){const {x,y}=w.chestPos;glow(x,y,35,'#ace9e24d');label('✦',x,y+5,'#dfffcf',23);}
- for(const e of w.enemies)drawWaterEnemy(e);for(const b of w.bullets){circle(b.x,b.y,5,'#66d9ec66');circle(b.x,b.y,3,'#d7ffff');}for(const it of w.items)drawItem(it);
+ drawWaterBossArena(w.waterBoss);for(const e of w.enemies)drawWaterEnemy(e);for(const b of w.bullets){circle(b.x,b.y,5,'#66d9ec66');circle(b.x,b.y,3,'#d7ffff');}for(const it of w.items)drawItem(it);
  if(grappleLine){ctx.strokeStyle='#ffdf9c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(grappleLine.x,grappleLine.y);ctx.stroke();}
  if(w.elevated>0){ctx.save();ctx.translate(0,-Math.min(32,w.elevated*24));drawPlayer();ctx.restore();glow(player.x,player.y,20,'#95deea45');}else drawPlayer();
  for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
@@ -1037,7 +1119,7 @@ function proRender(){
  if(flash>0)rect(0,0,W,H,'#ff52651f');
 }
 
-// V1.3.7 — Soundscape: procedural atmospheres, separate from music and effects.
+// V1.3.8 — Soundscape: procedural atmospheres, separate from music and effects.
 const ambientProfiles={
  refuge:{filter:380,gain:.047,event:[3,7]},
  dungeon:{filter:220,gain:.035,event:[2,6]},

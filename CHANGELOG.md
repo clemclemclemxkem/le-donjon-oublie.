@@ -1,5 +1,9 @@
 # Le Donjon oublié — Historique
 
+## V1.3.8 — Néréos, maître des marées
+- Boss aquatique entièrement retravaillé : trois mécaniques distinctes et deux métamorphoses animées.
+- Grappin et geysers intégrés au combat, signaux visuels et sonores.
+
 ## V1.3.7 — Statistiques facultatives
 - Mesure des visites, des parties, des minutes actives, de la progression et des défaites via GoatCounter, uniquement après accord du joueur.
 - Les deux versions restent jouables hors ligne et les sauvegardes ne sont pas envoyées.
