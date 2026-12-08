@@ -17,7 +17,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · 5 actes</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -88,14 +88,15 @@ function makeRoom(i){
  return r;
 }
 function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};if(i>0){hp=Math.min(5,hp+1);if(i===4){hp=5;potions=Math.max(potions,1);}}
- particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();}
-function start(){introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');beginRoom(0);initAudio();C.focus();}
+ particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();if(mode!=='menu')saveCheckpoint();}
+function start(){quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');beginRoom(0);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);modal('Le Donjon oublié','Cinq salles scellent la sortie. Réveille les runes, maîtrise les pierres anciennes et terrasse le gardien des profondeurs.',[['Entrer dans le donjon',start,true]],'Aventure solo · une courte exploration · Son généré','✧');}
-function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Recommencer',start,false]],'Échap pour reprendre','Ⅱ');}else if(mode==='paused')resume();}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Au-delà des murs. Explore le premier donjon puis découvre le village d’Aulnebrume et le Sentier des brumes.',buttons,'V1.1 · Sauvegarde locale par salle · Aventure solo','✧');}
+function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',start,false]],'Une seule sauvegarde par navigateur','◇');}
+function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Échap pour reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
-function finish(win){$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();modal(win?'La lumière retrouvée':'Les ténèbres t’ont saisi',win?'Le Veilleur de nuit est vaincu. Tu as brisé le sceau du donjon et retrouvé le chemin de la surface.':'Ton dernier cœur s’est éteint. Retente l’aventure : prends le temps d’esquiver et utilise les soins.',[['Recommencer',start,true]],'Temps : '+fmt(elapsed)+'  ·  Créatures vaincues : '+stats.kills+'  ·  Clés : '+found+'/4',win?'♛':'◇');updateHUD(true);}
+function finish(win){$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();if(win){hp=5;saveCheckpoint(5);modal('Premier sceau libéré','Le Veilleur de nuit est vaincu. La lumière du jour révèle un chemin vers Aulnebrume… ton aventure ne fait que commencer.',[['Découvrir le village',()=>enterOutside(5),true]],'Temps : '+fmt(elapsed)+' · Premier donjon terminé','♛');}else{modal('Les ténèbres t’ont saisi','Ton dernier cœur s’est éteint. Reprends au début de ta dernière salle sauvegardée.',[['Réessayer',continueGame,true],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills,'◇');}updateHUD(true);}
 function readTablet(o){
  world.clue=true;mode='reading';keysHeld.clear();$('pause').disabled=true;
  tone(330,.18,'sine',.06);modal('Stèle ancienne',o.text,[['Fermer la stèle',resume,true]],'Le temps est suspendu · E ou Échap pour fermer','◇');
@@ -144,6 +145,7 @@ function sfx(k){
 // Bande originale procédurale : thèmes composés pour Le Donjon oublié.
 // Les bruitages gardent leur propre gain. La musique change de thème avec un fondu.
 const scores={
+ village:{bpm:92,chords:[[55,62,67],[53,60,65],[50,57,65],[48,55,64]],melody:[79,0,74,0,76,74,71,0,77,0,72,0,74,72,69,0,74,0,77,0,76,74,69,0,72,0,76,0,74,0,67,0]},
  puzzle:{bpm:72,chords:[[50,57,65,69],[46,53,60,65],[48,55,62,67],[45,52,60,64]],melody:[
   74,0,0,69,0,72,0,0, 65,0,0,69,0,77,0,0,
   72,0,0,67,0,74,0,0, 69,0,64,0,0,67,0,0]},
@@ -182,7 +184,7 @@ function scoreDrum(bus,t,strong){
 }
 function scoreBeat(name,bus,t,i){
  const s=scores[name],q=30/s.bpm,j=i%8,ch=s.chords[Math.floor(i/8)%s.chords.length],n=s.melody[i%s.melody.length];
- const quiet=name==='puzzle'||name==='defeat',epic=name==='boss'||name==='fury',final=s.once;
+ const quiet=name==='puzzle'||name==='defeat'||name==='village',epic=name==='boss'||name==='fury',final=s.once;
  if(j===0){
   for(const c of ch)scoreVoice(bus,t,c,quiet?q*7.8:q*7.5,quiet?.05:.052,'triangle',quiet?.32:.11,epic?850:1200);
   scoreVoice(bus,t,ch[0]-12,q*7.6,quiet?.07:.085,'sine',.12);
@@ -193,7 +195,7 @@ function scoreBeat(name,bus,t,i){
   if(quiet)scoreVoice(bus,t+.035,n+12,q*1.9,.024,'sine',.035);
   if(epic||name==='victory')scoreVoice(bus,t,n-12,length,.045,'sawtooth',.045,1200);
  }
- if(name==='puzzle'&&j%2===0)scoreVoice(bus,t,ch[(j/2)%ch.length]+12,q*2.8,.035,'sine',.05);
+ if((name==='puzzle'||name==='village')&&j%2===0)scoreVoice(bus,t,ch[(j/2)%ch.length]+12,q*2.8,.035,'sine',.05);
  if(name==='combat'||epic){
   const bassNote=ch[j===3||j===6?1:0]-12;
   if(epic||j%2===0)scoreVoice(bus,t,bassNote,q*.86,epic?.15:.11,'triangle',.008,780);
@@ -206,7 +208,7 @@ function scoreBeat(name,bus,t,i){
 function desiredScore(){
  if(document.hidden||mode==='paused'||mode==='menu'||!world)return '';
  if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';
- if(mode==='reading')return 'puzzle';
+ if(room>=5)return 'village';if(mode==='reading')return 'puzzle';
  if(room===4&&world.boss?.hp>0)return world.boss.state==='shift'?'':world.boss.phase===2?'fury':'boss';
  if(world.enemies.some(e=>e.hp>0)|| (room<4&&!world.cleared))return 'combat';
  return 'puzzle';
@@ -252,8 +254,8 @@ function checkPlates(){return world.plates.every(p=>world.blocks.some(b=>b.gx===
 function resetBlocks(){for(const b of world.blocks){b.gx=b.ox;b.gy=b.oy;}if(blocked(player.x,player.y,player.r)){Object.assign(player,pt(9.5,10));}say('Les pierres ont repris leur place.',2);sfx('push');}
 function pushBlock(b){if(world.solved)return;const c=pt(b.gx,b.gy),dx=c.x-player.x,dy=c.y-player.y;let sx=0,sy=0;if(Math.abs(dx)>Math.abs(dy))sx=Math.sign(dx);else sy=Math.sign(dy);if(!sx&&!sy)return;const gx=b.gx+sx,gy=b.gy+sy, p=pt(gx,gy);if(gx<1||gx>18||gy<1||gy>10||world.blocks.some(o=>o!==b&&o.gx===gx&&o.gy===gy)||world.walls.some(w=>circleRect(p.x,p.y,11,w))){say('La pierre est bloquée. Le levier peut la remettre en place.',2.5);sfx('bad');return;}b.gx=gx;b.gy=gy;sfx('push');burst(c.x,c.y,'#9b9c9b',8);if(checkPlates())puzzleSolved();}
 function chestReady(){return room<4&&world.cleared&&(room===0||world.solved);}
-function nearest(){let a=[];for(const o of world.objects)a.push({...o,ref:o});for(const b of world.blocks)if(!world.solved)a.push({kind:'block',...pt(b.gx,b.gy),ref:b});if(chestReady()&&!world.chest)a.push({kind:'chest',...world.chestPos});a.push({kind:'door',...world.exit});return a.filter(o=>dist(o,player)<(o.kind==='door'?29:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
-function interact(){if(mode!=='playing')return;const o=nearest();if(!o){say('Approche-toi d’un objet, d’un coffre ou d’une porte.',1.8);return;}switch(o.kind){
+function nearest(){if(room>=5)return world.objects.map(o=>({...o,ref:o})).filter(o=>dist(o,player)<29).sort((a,b)=>dist(a,player)-dist(b,player))[0];let a=[];for(const o of world.objects)a.push({...o,ref:o});for(const b of world.blocks)if(!world.solved)a.push({kind:'block',...pt(b.gx,b.gy),ref:b});if(chestReady()&&!world.chest)a.push({kind:'chest',...world.chestPos});a.push({kind:'door',...world.exit});return a.filter(o=>dist(o,player)<(o.kind==='door'?29:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
+function interact(){if(mode!=='playing')return;if(room>=5){outsideInteract();return;}const o=nearest();if(!o){say('Approche-toi d’un objet, d’un coffre ou d’une porte.',1.8);return;}switch(o.kind){
  case'tablet':readTablet(o);break;
  case'rune':if(world.solved){say('Le sceau est déjà brisé.',2);break;}if(o.id===sequence[world.progress]){world.progress++;sfx('good');say(runeNames[o.id]+' — '+world.progress+'/5',2);burst(o.x,o.y,runeColors[o.id],12);if(world.progress===sequence.length)puzzleSolved();}else{world.progress=0;sfx('bad');say('L’écho se dissipe. Recommence depuis le premier signe.',3);}break;
  case'block':pushBlock(o.ref);break;
@@ -290,13 +292,13 @@ function update(dt){if(mode!=='playing')return;elapsed+=dt;gameTime+=dt;world.ba
  const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a')),dy=Number(has('ArrowDown','arrowdown','KeyS','s'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w'));if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*105*dt,dy*105*dt);player.walk+=dt*12;}else player.walk=0;
  if(has('Space',' '))attack();
  for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
- waveCheck();if(mode!=='playing')return;updateBoss(dt);if(mode!=='playing')return;
+ if(room<5)waveCheck();if(mode!=='playing')return;updateBoss(dt);if(mode!=='playing')return;
  for(const b of world.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(blocked(b.x,b.y,b.r)||b.life<=0)b.life=0;else if(dist(b,player)<b.r+player.r){hurt(b);b.life=0;}}
  world.bullets=world.bullets.filter(b=>b.life>0);world.hazards=world.hazards.filter(h=>(h.life-=dt)>0);
  world.items=world.items.filter(it=>{it.age+=dt;if(dist(it,player)<15&&(it.kind!=='heart'||hp<5)){if(it.kind==='heart')hp=Math.min(5,hp+1);else potions++;sfx('good');burst(it.x,it.y,'#8fe6b3',9);return false;}return true;});
  for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*16;}particles=particles.filter(p=>p.life>0);updateHUD();
 }
-function updateHUD(force=false){if(!world)return;const total=world.enemies.filter(e=>e.hp>0).length;let objective=room===4?(world.boss.hp>0?'Vaincre le Veilleur de nuit — phase '+world.boss.phase+'/2':'Rejoindre la sortie au nord'):world.chest?'Porte ouverte : rejoins la sortie au nord':!world.cleared?'Élimine les créatures · '+total+' restantes · vague '+(world.wave+1)+'/2':room!==0&&!world.solved?['','Active les runes dans le bon ordre','Pousse les deux pierres sur les sceaux','Allume les cinq lanternes'][room]:'Ouvre le coffre au nord avec E';
+function updateHUD(force=false){if(!world)return;if(room>=5){outsideHUD(force);return;}const total=world.enemies.filter(e=>e.hp>0).length;let objective=room===4?(world.boss.hp>0?'Vaincre le Veilleur de nuit — phase '+world.boss.phase+'/2':'Rejoindre la sortie au nord'):world.chest?'Porte ouverte : rejoins la sortie au nord':!world.cleared?'Élimine les créatures · '+total+' restantes · vague '+(world.wave+1)+'/2':room!==0&&!world.solved?['','Active les runes dans le bon ordre','Pousse les deux pierres sur les sceaux','Allume les cinq lanternes'][room]:'Ouvre le coffre au nord avec E';
  let hint=msgTime>0?overlayText:room===4?'Évite les attaques rouges. Frappe le gardien quand il devient vert.':room===0?'E près d’un objet pour interagir.':room===1?'Lis la tablette gravée au sud pour découvrir l’ordre. Rune : '+world.progress+'/5.':room===2?'E près du côté d’une pierre pour la pousser. Le levier permet de recommencer.':'Lis la tablette au sud : chaque lanterne influence la suivante.';
  const state=[hp,found,potions,fmt(elapsed),room,objective,hint].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('hearts').setAttribute('aria-label',hp+' cœurs sur 5');$('keys').textContent=found+' / 4';$('clock').textContent=fmt(elapsed);$('potions').textContent=potions+' · R';$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map((_,i)=>'<span class="step '+(i<room?'done':i===room?'active':'')+'">'+(i<room?'✓':i+1)+'</span>').join('');}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
@@ -346,7 +348,7 @@ function drawBoss(b){if(b.hp<=0)return;const x=b.x,groundY=b.y,shifting=b.state=
  ellipse(x,groundY+16,22,8,'#0c0c14b0');rect(x-16,y-9,32,24,'#231b31');rect(x-17,y-14,34,25,b.hit>0?'#f5dfff':green?'#578f83':b.phase===2?(shifting&&progress<.5?'#69627b':'#9162aa'):'#69627b');rect(x-18,y-16,9,12,'#aea0b1');rect(x+9,y-16,9,12,'#aea0b1');rect(x-10,y-20,20,19,'#33243f');rect(x-8,y-19,16,15,'#a79ab7');rect(x-14,y-26,6,12,'#d2b9a5');rect(x+8,y-26,6,12,'#d2b9a5');rect(x-9,y-10,18,5,'#2b1b36');rect(x-6,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x+2,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x-5,y+2,10,11,green?'#97efc4':'#c695d4');rect(x-2,y+5,4,5,green?'#e9ffe1':'#f8d8e9');rect(x-16,y+12,10,6,'#3b3048');rect(x+6,y+12,10,6,'#3b3048');if(green)label('VULNÉRABLE',x,y-31,'#a8f6c7',8);else if(shifting)label('PHASE II',x,y-31,'#f5b1d3',9);
 }
 function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
-function render(){if(!world)return;ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
+function render(){if(!world)return;if(room>=5){renderOutside();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
  for(const e of world.enemies)if(e.hp>0)drawEnemy(e);for(const h of world.hazards){ctx.globalAlpha=h.life/.4;circle(h.x,h.y,h.r,'#f8ac7133');circle(h.x,h.y,h.r,'#fac18a',true);ctx.globalAlpha=1;}if(world.boss)drawBoss(world.boss);for(const b of world.bullets){circle(b.x,b.y,5,'#cd8ce55a');circle(b.x,b.y,3,'#f5bdff');rect(b.x-1,b.y-1,2,2,'#fff3ed');}drawPlayer();for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  // dark edges and warm animated torchlight
  const vignette=ctx.createRadialGradient(W/2,H/2,90,W/2,H/2,280);vignette.addColorStop(0,'#08081002');vignette.addColorStop(1,'#05050f80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
@@ -366,6 +368,78 @@ function render(){if(!world)return;ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)
  if(world.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,world.banner*2);rect(62,111,356,46,'#151522e8');rect(62,111,356,1,'#af8a59');rect(62,156,356,1,'#af8a59');label('SALLE '+(room+1)+' / 5',240,126,'#e2ba79',9);label(names[room],240,144,'#f0e5cd',14);ctx.globalAlpha=1;}
 }
 function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;music();render();requestAnimationFrame(loop);}
+// V1.1 — Au-delà des murs. Les deux cartes partagent les commandes du donjon.
+const SAVE_KEY='donjon-oublie-v11';
+let quest=0,herbs=[],coins=0;
+function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=6&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
+function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,kills:stats.kills}));return true;}catch{return false;}}
+function continueGame(){const s=getSave();if(!s){start();return;}quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
+function outsideDialog(title,body,icon='✧',buttons=[['Continuer',resume,true]]){mode='reading';keysHeld.clear();$('pause').disabled=true;modal(title,body,buttons,'Le temps est suspendu · E ou Échap pour fermer',icon);$('overlay').classList.add('tablet-reading');}
+function enterOutside(i,from=0){
+ room=i;world=makeRoom(0);Object.assign(world,{walls:[],enemies:[],objects:[],items:[],torches:[],cleared:true,solved:true,opened:true,banner:0});
+ const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra});
+ const wall=(x,y,w,h)=>world.walls.push({x,y,w,h});
+ if(i===5){
+  world.houses=[{x:46,y:42,w:92,h:62,c:'#6d493e'},{x:330,y:42,w:92,h:62,c:'#796044'},{x:46,y:176,w:80,h:55,c:'#785544'}];
+  world.houses.forEach(h=>wall(h.x,h.y,h.w,h.h));
+  wall(214,100,52,42);
+  add('npc',152,126,{id:'elder',name:'Maëlys',color:'#9586c1'});
+  add('npc',318,128,{id:'healer',name:'Nora',color:'#c97b72'});
+  add('npc',150,216,{id:'smith',name:'Bastien',color:'#b5a26f'});
+  add('trail',432,150,{name:'Sentier des brumes'});
+  add('sign',240,196,{name:'Panneau du village'});
+  player={x:from===6?400:240,y:from===6?150:244,r:7,fx:0,fy:-1,attack:0,cd:0,inv:0,walk:0};
+ }else{
+  world.houses=[];
+  for(const [x,y,w,h] of [[62,45,36,42],[112,102,32,42],[190,45,42,36],[276,188,48,45],[366,95,48,37],[120,214,42,35],[305,48,32,35]])wall(x,y,w,h);
+  add('village',40,150,{name:'Retour à Aulnebrume'});
+  add('gate',434,150,{name:'Sanctuaire englouti'});
+  [[165,63],[248,224],[385,200]].forEach(([x,y],id)=>{if(!herbs.includes(id))add('herb',x,y,{id,name:'Lueur des bois'});});
+  add('sign',235,125,{name:'Pierre de voyage'});
+  player={x:69,y:150,r:7,fx:1,fy:0,attack:0,cd:0,inv:0,walk:0};
+ }
+ particles=[];shake=flash=0;msgTime=0;hp=5;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';
+ say(i===5?'Aulnebrume — un refuge après les ténèbres.':'Sentier des brumes — explore la forêt.',4);
+ saveCheckpoint();updateHUD(true);C.focus();
+}
+function outsideInteract(){
+ const o=nearest();if(!o){say('Approche-toi d’un habitant ou d’un passage.',2);return;}
+ if(o.kind==='trail'){enterOutside(6,5);return;}if(o.kind==='village'){enterOutside(5,6);return;}
+ if(o.kind==='herb'){if(quest===0){say('Nora, au village, saurait sûrement reconnaître cette plante.',3);return;}herbs.push(o.id);world.objects=world.objects.filter(a=>a!==o.ref);sfx('good');burst(o.x,o.y,'#cdf6a0',15);say('Lueur des bois : '+herbs.length+'/3',3);saveCheckpoint();return;}
+ if(o.kind==='gate'){outsideDialog('Le Sanctuaire englouti','Une porte ancienne dort sous les eaux. Le premier sceau réagit… mais le chemin reste fermé. Le sanctuaire ouvrira dans la prochaine mise à jour.','≋');return;}
+ if(o.kind==='sign'){outsideDialog(o.name,room===5?'À l’est : le Sentier des brumes. Au centre : le puits d’Aulnebrume. Parle aux habitants pour apprendre ce qui se passe dans le royaume.':'À l’ouest : Aulnebrume. À l’est : le Sanctuaire englouti. Trois lueurs des bois poussent dans les clairières.','◇');return;}
+ if(o.id==='elder'){outsideDialog('Maëlys · Gardienne des récits','Le Veilleur de nuit n’était pas ton ennemi… Il retenait quelque chose sous la terre. Quatre sceaux subsistent. Cherche le sanctuaire à l’est. Mais sois prudent : les ombres se réveillent.','✧');return;}
+ if(o.id==='smith'){outsideDialog('Bastien · Forgeron','Cette lame est plus ancienne que mon village ! Je ne peux pas encore la reforger. Lorsque tu trouveras le prochain sceau, reviens me voir.','⚒');return;}
+ if(o.id==='healer'){
+  if(quest===0){quest=1;saveCheckpoint();outsideDialog('Nora · Herboriste','J’ai besoin de trois lueurs des bois pour préparer des remèdes. Elles poussent dans le sentier à l’est. Rapporte-les-moi et je te donnerai une récompense.','✿');}
+  else if(quest===1&&herbs.length===3){quest=2;coins+=30;potions+=2;saveCheckpoint();sfx('good');outsideDialog('Quête accomplie !','Merci, aventurier ! Voici 30 pièces et deux potions. Les remèdes serviront à protéger les habitants quand les ombres reviendront.','✦');}
+  else if(quest===1)outsideDialog('Nora · Herboriste','Tu as trouvé '+herbs.length+' lueur(s) sur 3. Cherche dans les clairières du Sentier des brumes.','✿');
+  else outsideDialog('Nora · Herboriste','Le village te remercie. Garde tes pièces précieusement : le marché ouvrira lors d’une prochaine aventure.','✿');
+ }
+}
+function outsideHUD(force){const objective=quest===0?'Parle à Nora, l’herboriste':quest===1?(herbs.length<3?'Lueurs des bois : '+herbs.length+'/3':'Rapporte les plantes à Nora'):'Explore le monde · Quête terminée ✓';const hint=msgTime>0?overlayText:'Pièces : '+coins+' · '+(room===5?'Sentier à l’est':'Village à l’ouest · Sanctuaire à l’est')+' · Sauvegarde automatique';
+ const state=[room,hp,potions,objective,hint,fmt(elapsed)].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart full"></span>').join('');$('hearts').setAttribute('aria-label','5 cœurs sur 5');$('keys').textContent='1 / 5 sceaux';$('clock').textContent=fmt(elapsed);$('potions').textContent=String(potions);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map(()=>'<span class="step done">✓</span>').join('');}
+function drawTree(x,y,w,h){ellipse(x+w/2,y+h-4,w*.53,8,'#1d332b');rect(x+w/2-4,y+h-18,8,16,'#634838');for(const [dx,dy,ww,hh,c] of [[3,10,w-6,h-20,'#24513e'],[9,3,w-18,h-14,'#30654a'],[5,7,w-13,9,'#417e52']])rect(x+dx,y+dy,ww,hh,c);rect(x+11,y+6,6,4,'#6d9a60');}
+function drawHouse(h){let {x,y,w,h:hh,c}=h;rect(x+4,y+6,w,hh,'#203328');rect(x,y+15,w,hh-15,'#c6a67b');rect(x-3,y,w+6,26,'#43352f');rect(x,y,w,22,c);for(let yy=y+3;yy<y+22;yy+=5)rect(x+1,yy,w-2,1,'#d3a37640');rect(x+w/2-8,y+hh-23,16,23,'#493831');rect(x+w/2-6,y+hh-20,12,19,'#6d4a35');rect(x+12,y+30,10,11,'#493831');rect(x+14,y+32,6,7,'#ffdf96');rect(x+w-22,y+30,10,11,'#493831');rect(x+w-20,y+32,6,7,'#ffdf96');}
+function renderOutside(){
+ ctx.clearRect(0,0,W,H);rect(0,0,W,H,room===5?'#46694a':'#294939');
+ for(let y=0;y<H;y+=8)for(let x=0;x<W;x+=8){let h=(x*19+y*31)%97;if(h<21)rect(x+2,y+3,3,1,h<8?'#91a66b':'#36563e');if(h===32)rect(x+4,y+5,2,2,'#bcb480');}
+ if(room===5){rect(24,140,432,26,'#a18a61');rect(228,24,27,240,'#a18a61');rect(119,196,121,19,'#987d57');for(const h of world.houses)drawHouse(h);rect(214,100,52,42,'#59685c');rect(218,104,44,33,'#a7a28a');ellipse(240,120,19,12,'#354e58');ellipse(240,120,15,8,'#568d91');rect(230,117,13,1,'#acd4bd');}
+ else {rect(24,139,432,22,'#887f5d');for(const b of world.walls)drawTree(b.x,b.y,b.w,b.h);}
+ for(let x=0;x<480;x+=24){drawTree(x,-12,25,35);drawTree(x,263,25,39);}
+ for(let y=20;y<269;y+=30){if(y<120||y>173){drawTree(-7,y,28,34);drawTree(459,y,28,34);}}
+ for(const o of world.objects){const {x,y}=o;
+  if(o.kind==='npc'){ellipse(x,y+7,8,3,'#26362a');rect(x-6,y-2,12,13,o.color);rect(x-5,y-10,10,9,'#d7b48a');rect(x-6,y-12,12,5,'#4b3a2f');rect(x-3,y-5,2,1,'#33272b');rect(x+2,y-5,2,1,'#33272b');label(o.name,x,y-16,'#fff3d4',8);if(o.id==='healer'&&(quest===0||quest===1&&herbs.length===3))label('!',x,y-25,'#ffdf7d',12);}
+  else if(o.kind==='herb'){const bob=Math.sin(gameTime*3+o.id)*2;rect(x-1,y-1,2,8,'#c8dc85');rect(x-5,y-3+bob,5,4,'#b4e69c');rect(x+1,y-5+bob,5,4,'#e0f8b9');label('✦',x,y-10+bob,'#ddffc2',9);}
+  else if(o.kind==='gate'){rect(x-17,y-29,34,47,'#53666b');rect(x-11,y-23,22,36,'#193c46');rect(x-9,y+6,18,3,'#699d9f');label('≋',x,y-11,'#b1e5d9',17);}
+  else if(o.kind==='sign'){rect(x-2,y-2,4,13,'#4b392e');rect(x-10,y-9,20,11,'#946e45');rect(x-7,y-6,14,1,'#e0be86');}
+  else{rect(x-12,y-10,24,18,'#5d694e');label(o.kind==='village'?'←':'→',x,y+2,'#f5e5ab',12);}
+ }
+ drawPlayer();for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
+ rect(25,25,room===5?115:145,17,'#20342cdd');label(room===5?'AULNEBRUME':'SENTIER DES BRUMES',room===5?82:97,37,'#f2e6c0',9);
+ const n=nearest();if(n&&mode==='playing'){const t=n.kind==='npc'?'Parler':n.kind==='herb'?'Cueillir':n.kind==='gate'?'Examiner':n.kind==='sign'?'Lire':'Voyager';const x=clamp(n.x,48,W-48),y=clamp(n.y+25,45,H-10);rect(x-37,y-10,74,14,'#20312ce8');label('E · '+t,x,y,'#ffeab7',8);}
+}
+
 menu();requestAnimationFrame(loop);
 </script>
 </body>
