@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V1.3.11 — Varkhan, combat libre
+- 96 PV ; chaque coup à portée inflige des dégâts, y compris pendant une attaque ou une métamorphose. Plus de limite de combo.
+- Dégâts doublés pendant la récupération ; la braise fragilise temporairement son armure, sans bloquer les attaques du boss.
+- Dernier coup de marteau circulaire, faisceaux dangereux au centre et onde de choc à la fin des métamorphoses.
+
 ## V1.3.10 — Varkhan, maîtrise du combat
 - 72 points de vie, trois coups maximum par ouverture de l’armure et au moins trois cycles d’attaque par phase.
 - Marteaux plus rapides, quatre vagues de dalles, rotation accélérée et double frappe en phase finale.
