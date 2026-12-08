@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V1.3.10 — Varkhan, maîtrise du combat
+- 72 points de vie, trois coups maximum par ouverture de l’armure et au moins trois cycles d’attaque par phase.
+- Marteaux plus rapides, quatre vagues de dalles, rotation accélérée et double frappe en phase finale.
+- Indicateurs des ouvertures restantes et animation de fermeture de l’armure.
+
 ## V1.3.9 — Varkhan, le soleil de fer
 - Trois phases inédites, attaques de marteau, dalles incandescentes et faisceaux rotatifs ; métamorphoses animées.
 - Attaques mises en attente pendant le délai entre deux coups, animation visible pendant les dégâts et armure plus lisible.
