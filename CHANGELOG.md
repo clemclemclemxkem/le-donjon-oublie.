@@ -1,5 +1,11 @@
 # Le Donjon oublié — Historique
 
+## V2.2.1 — Vaelkris, le roi aux neuf attaques
+- Trois attaques distinctes par phase, enchaînements variables, transitions conservées.
+- Stalactites, sceptre, murs mobiles, pièges, reflets, rafales et combos.
+- 120 PV, coups d’épée possibles à tout moment, Solarys et esquives utiles.
+- Compatibilité des sauvegardes et contrôles sur téléphone et ordinateur.
+
 ## V2.2 — Le palais immobile
 - Huit nouvelles salles du Palais de Nivareth, scènes gelées et dialogues avec Aethron.
 - Solarys : choisir la chaleur ou le froid, activer les mécanismes thermiques et combattre.
