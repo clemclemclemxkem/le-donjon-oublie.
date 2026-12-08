@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V1.3.3 — La nuit des cendres
+- Interlude après la Forge, Vaelorn transformé, retour obligatoire au premier donjon et quatre salles retravaillées ou inédites.
+- Grappin et cœur de braise nécessaires, mini-boss à deux phases, Œil d’Astral et souvenirs cachés.
+- Quête, journal et sauvegardes compatibles.
+
 ## V1.3.2 — Identité sonore
 - 21 thèmes originaux et 38 variations, instruments et rythmes différenciés.
 - 8 ambiances régionales procédurales : gouttes, oiseaux, vent, eau, crépitements et métal.
