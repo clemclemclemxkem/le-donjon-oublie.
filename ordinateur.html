@@ -30,16 +30,29 @@
 @media(max-width:600px){.npc-bubble{width:100%;padding:6px 8px}.npc-answers{grid-template-columns:1fr}.npc-answers button{min-height:32px;padding:5px 8px;touch-action:manipulation}.npc-line{min-height:2.6em;font-size:12px}.npc-speaker{font-size:13px}.npc-skip{min-height:30px}}
 @media(prefers-reduced-motion:reduce){.npc-bubble{animation:none}}
 
+/* La mini-carte reste hors du terrain de jeu : aucun obstacle ni PNJ masqué. */
+#steps[hidden],#villageMap[hidden]{display:none!important}
+.village-map{width:210px;flex:0 0 210px;min-width:0;border:1px solid #536958;border-radius:7px;padding:5px;background:#172820}
+.village-map-head{display:flex;justify-content:space-between;align-items:center;color:#e2d6b6;font:600 10px/1.1 system-ui,sans-serif;letter-spacing:.5px;margin-bottom:4px}
+.village-map-head span:last-child{color:#adcfb1;font-size:9px;letter-spacing:0}
+#villageMapCanvas{width:100%;height:auto;aspect-ratio:5/3;border:1px solid #62806c;border-radius:3px;image-rendering:auto;touch-action:auto}
+.village-map-legend{margin-top:4px;display:flex;gap:2px 7px;flex-wrap:wrap;color:#e3e4d6;font:500 10px/1.2 system-ui,sans-serif}
+.village-map-legend span{white-space:nowrap}.village-map-legend b{font-size:10px;font-weight:800}
+.village-map-legend .you{color:#fff}.village-map-legend .nora{color:#ffc76f}.village-map-legend .elder{color:#bda6ef}.village-map-legend .smith{color:#dace9a}
+.status>div:first-child{min-width:0}
+@media(max-width:600px){.village-map{width:154px;flex-basis:154px}.village-map-legend{font-size:9px;gap:2px 5px}.village-map-legend b{font-size:9px}.status:has(.village-map:not([hidden])){gap:7px;padding:7px 8px;align-items:flex-start}}
+@media(orientation:landscape) and (max-height:540px){.village-map{width:132px;flex-basis:132px}.village-map-legend{font-size:8px}.village-map-head{font-size:9px}}
+
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.2.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.2.2</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
 <section class="arena"><div class="canvas-wrap"><canvas id="game" width="480" height="288" tabindex="0" aria-label="Donjon en vue du dessus"></canvas><div id="overlay" class="overlay"></div></div></section>
-<section class="status"><div><div id="objective" class="objective">Prêt à explorer ?</div><div id="hint" class="hint">Les inscriptions anciennes guideront ton chemin.</div></div><div id="steps" class="steps" aria-label="Progression"></div></section>
+<section class="status"><div><div id="objective" class="objective">Prêt à explorer ?</div><div id="hint" class="hint">Les inscriptions anciennes guideront ton chemin.</div></div><div id="steps" class="steps" aria-label="Progression"></div><aside id="villageMap" class="village-map" aria-label="Mini-carte du village" hidden><div class="village-map-head"><span>AULNEBRUME</span><span>→ Forêt</span></div><canvas id="villageMapCanvas" width="240" height="144" aria-label="Plan du village : position du héros, habitants et sortie est"></canvas><div class="village-map-legend"><span><b class="you">●</b> Toi</span><span><b class="elder">M</b> Maëlys</span><span><b class="nora">N</b> Nora</span><span><b class="smith">B</b> Bastien</span></div></aside></section>
 <div class="touch"><div class="dpad"><span></span><button data-hold="ArrowUp">▲</button><span></span><button data-hold="ArrowLeft">◀</button><button data-hold="ArrowDown">▼</button><button data-hold="ArrowRight">▶</button></div><div class="touchact"><button data-action="heal">Potion</button><button data-action="interact">E · Utiliser</button><button data-hold="Space" class="atk">Attaque</button></div></div>
 <div class="controls"><span><kbd>ZQSD</kbd><kbd>↑ ← ↓ →</kbd> Déplacer</span><span><kbd>Espace</kbd> Attaquer</span><span><kbd>E</kbd> Interagir</span><span><kbd>R</kbd> Boire une potion</span><span><kbd>Échap</kbd> Pause</span></div>
 <div class="footer"><span>CHRONIQUES DES PROFONDEURS</span><span>JEU AUTONOME · HORS LIGNE</span></div>
@@ -109,7 +122,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');beginRoom(0);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Le Sanctuaire englouti. Deux donjons, un village, une forêt et de nouveaux mystères attendent ton épée.',buttons,'V1.2.1 · Sauvegarde locale par salle · Aventure solo','✧');}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Le Sanctuaire englouti. Deux donjons, un village, une forêt et de nouveaux mystères attendent ton épée.',buttons,'V1.2.2 · Sauvegarde locale par salle · Aventure solo','✧');}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',start,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Échap pour reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -368,7 +381,7 @@ function drawBoss(b){if(b.hp<=0)return;const x=b.x,groundY=b.y,shifting=b.state=
  ellipse(x,groundY+16,22,8,'#0c0c14b0');rect(x-16,y-9,32,24,'#231b31');rect(x-17,y-14,34,25,b.hit>0?'#f5dfff':green?'#578f83':b.phase===2?(shifting&&progress<.5?'#69627b':'#9162aa'):'#69627b');rect(x-18,y-16,9,12,'#aea0b1');rect(x+9,y-16,9,12,'#aea0b1');rect(x-10,y-20,20,19,'#33243f');rect(x-8,y-19,16,15,'#a79ab7');rect(x-14,y-26,6,12,'#d2b9a5');rect(x+8,y-26,6,12,'#d2b9a5');rect(x-9,y-10,18,5,'#2b1b36');rect(x-6,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x+2,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x-5,y+2,10,11,green?'#97efc4':'#c695d4');rect(x-2,y+5,4,5,green?'#e9ffe1':'#f8d8e9');rect(x-16,y+12,10,6,'#3b3048');rect(x+6,y+12,10,6,'#3b3048');if(green)label('VULNÉRABLE',x,y-31,'#a8f6c7',8);else if(shifting)label('PHASE II',x,y-31,'#f5b1d3',9);
 }
 function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
-function render(){if(!world)return;if(room>=7){waterRender();return;}if(room>=5){renderOutside();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
+function render(){if(!world)return;updateVillageMap();if(room>=7){waterRender();return;}if(room>=5){renderOutside();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
  for(const e of world.enemies)if(e.hp>0)drawEnemy(e);for(const h of world.hazards){ctx.globalAlpha=h.life/.4;circle(h.x,h.y,h.r,'#f8ac7133');circle(h.x,h.y,h.r,'#fac18a',true);ctx.globalAlpha=1;}if(world.boss)drawBoss(world.boss);for(const b of world.bullets){circle(b.x,b.y,5,'#cd8ce55a');circle(b.x,b.y,3,'#f5bdff');rect(b.x-1,b.y-1,2,2,'#fff3ed');}drawPlayer();for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  // dark edges and warm animated torchlight
  const vignette=ctx.createRadialGradient(W/2,H/2,90,W/2,H/2,280);vignette.addColorStop(0,'#08081002');vignette.addColorStop(1,'#05050f80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
@@ -420,7 +433,7 @@ function enterOutside(i,from=0){
  }
  particles=[];shake=flash=0;msgTime=0;hp=5;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';
  say(i===5?'Aulnebrume — un refuge après les ténèbres.':'Sentier des brumes — explore la forêt.',4);
- saveCheckpoint();updateHUD(true);C.focus();
+ saveCheckpoint();updateHUD(true);updateVillageMap();C.focus();
 }
 // V1.2.1 — conversations interactives et voix synthétiques originales.
 let npcTalk=null;
@@ -514,6 +527,33 @@ function outsideHUD(force){const objective=quest===0?'Parle à Nora, l’herbori
  const state=[room,hp,potions,objective,hint,fmt(elapsed)].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart full"></span>').join('');$('hearts').setAttribute('aria-label','5 cœurs sur 5');$('keys').textContent=(waterSeal?'2':'1')+' / 5 sceaux';$('clock').textContent=fmt(elapsed);$('potions').textContent=String(potions);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map(()=>'<span class="step done">✓</span>').join('');}
 function drawTree(x,y,w,h){ellipse(x+w/2,y+h-4,w*.53,8,'#1d332b');rect(x+w/2-4,y+h-18,8,16,'#634838');for(const [dx,dy,ww,hh,c] of [[3,10,w-6,h-20,'#24513e'],[9,3,w-18,h-14,'#30654a'],[5,7,w-13,9,'#417e52']])rect(x+dx,y+dy,ww,hh,c);rect(x+11,y+6,6,4,'#6d9a60');}
 function drawHouse(h){let {x,y,w,h:hh,c}=h;rect(x+4,y+6,w,hh,'#203328');rect(x,y+15,w,hh-15,'#c6a67b');rect(x-3,y,w+6,26,'#43352f');rect(x,y,w,22,c);for(let yy=y+3;yy<y+22;yy+=5)rect(x+1,yy,w-2,1,'#d3a37640');rect(x+w/2-8,y+hh-23,16,23,'#493831');rect(x+w/2-6,y+hh-20,12,19,'#6d4a35');rect(x+12,y+30,10,11,'#493831');rect(x+14,y+32,6,7,'#ffdf96');rect(x+w-22,y+30,10,11,'#493831');rect(x+w-20,y+32,6,7,'#ffdf96');}
+// V1.2.2 — mini-carte d'Aulnebrume, dérivée des coordonnées réelles du village.
+const villageMap=$('villageMap'),villageMapCanvas=$('villageMapCanvas'),villageMapCtx=villageMapCanvas.getContext('2d');
+let villageMapVisible=false,villageMapCache='';
+function updateVillageMap(){
+ const visible=room===5&&!!world&&!!player;
+ if(visible!==villageMapVisible){villageMapVisible=visible;villageMap.hidden=!visible;$('steps').hidden=visible;}
+ if(!visible){villageMapCache='';return;}
+ const cache=[Math.round(player.x),Math.round(player.y),quest,herbs.length].join('|');
+ if(cache===villageMapCache)return;villageMapCache=cache;
+ const c=villageMapCtx;if(!c)return;
+ const scale=.5;const fill=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*scale,y*scale,w*scale,h*scale);};
+ const mark=(x,y,r,col)=>{c.beginPath();c.arc(x*scale,y*scale,r,0,TAU);c.fillStyle=col;c.fill();};
+ const label=(str,x,y,col='#f9eac9',size=10)=>{c.font='bold '+size+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(str,x*scale,y*scale);};
+ fill(0,0,W,H,'#203e34');fill(24,24,W-48,H-48,'#45664b');
+ fill(24,140,432,26,'#b29a71');fill(228,24,27,240,'#b29a71');fill(119,196,121,19,'#b29a71');
+ for(const h of world.houses||[]){fill(h.x,h.y,h.w,h.h,'#2a3328');fill(h.x+3,h.y+3,h.w-6,h.h-6,h.c);fill(h.x+3,h.y+3,h.w-6,8,'#c09873');}
+ fill(214,100,52,42,'#738678');mark(240,121,9,'#8bd2d6');
+ for(const o of world.objects){
+  if(o.kind==='npc'){mark(o.x,o.y,8,'#17232b');mark(o.x,o.y,6.5,o.id==='healer'?'#ffc76f':o.id==='elder'?'#bda6ef':'#dace9a');label(o.id==='healer'?'N':o.id==='elder'?'M':'B',o.x,o.y,'#22202a',10);
+   if(o.id==='healer'&&(quest===0||(quest===1&&herbs.length===3)))label('!',o.x+21,o.y-15,'#ffe48d',13);
+  }
+  if(o.kind==='trail'){fill(o.x-12,o.y-12,24,24,'#24382d');label('→',o.x,o.y,'#a0f4c4',15);}
+ }
+ mark(player.x,player.y,6,'#101b1d');mark(player.x,player.y,4,'#ffffff');
+ label('N',459,20,'#c4d9c6',9);
+}
+
 function renderOutside(){
  ctx.clearRect(0,0,W,H);rect(0,0,W,H,room===5?'#46694a':'#294939');
  for(let y=0;y<H;y+=8)for(let x=0;x<W;x+=8){let h=(x*19+y*31)%97;if(h<21)rect(x+2,y+3,3,1,h<8?'#91a66b':'#36563e');if(h===32)rect(x+4,y+5,2,2,'#bcb480');}

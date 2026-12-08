@@ -1,5 +1,9 @@
 # Le Donjon oublié — Historique
 
+## V1.2.2 — Mini-carte d’Aulnebrume
+- Plan du village en temps réel, position du héros, habitants, quête de Nora et sortie vers la forêt.
+- Visible uniquement au village, sur téléphone et ordinateur.
+
 ## V1.2.1 — Conversations d’Aulnebrume
 - Dialogues progressifs en bulles avec voix synthétiques distinctes.
 - Réponses à choix, acceptation ou refus de quête, conseils et dialogues après le deuxième sceau.
