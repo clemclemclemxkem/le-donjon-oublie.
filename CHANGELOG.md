@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V1.3.12 — Morthen, le miroir brisé
+- Combat libre : 84 PV, dégâts à tout moment, récupération et braise comme bonus facultatifs.
+- Les échos rejouent les déplacements du héros ; le lien spectral doit être brisé en prenant ses distances.
+- Métamorphose animée, doubles échos inversés, téléportations et enchaînement de pouvoirs en phase 2.
+
 ## V1.3.11 — Varkhan, combat libre
 - 96 PV ; chaque coup à portée inflige des dégâts, y compris pendant une attaque ou une métamorphose. Plus de limite de combo.
 - Dégâts doublés pendant la récupération ; la braise fragilise temporairement son armure, sans bloquer les attaques du boss.

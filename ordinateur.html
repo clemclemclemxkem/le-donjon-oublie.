@@ -65,7 +65,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.3.11</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.3.12</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -140,7 +140,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){analyticsStart(false);nightStage=0;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.11 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V1.3.12 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){pendingStrike=null;mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){pendingStrike=null;$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -1178,7 +1178,7 @@ function proRender(){
  if(flash>0)rect(0,0,W,H,'#ff52651f');
 }
 
-// V1.3.11 — Soundscape: procedural atmospheres, separate from music and effects.
+// V1.3.12 — Soundscape: procedural atmospheres, separate from music and effects.
 const ambientProfiles={
  refuge:{filter:380,gain:.047,event:[3,7]},
  dungeon:{filter:220,gain:.035,event:[2,6]},
@@ -1313,7 +1313,7 @@ function enterNight(n,restoring=false){
  const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra}),wall=(...a)=>world.walls.push(box(...a)),mob=(type,x,y)=>world.enemies.push(enemy(type,x,y));
  if(s===0){wall(4,3,2,2);wall(14,3,2,2);wall(4,7,2,1);wall(14,7,2,1);mob('guard',9,4);mob('bat',5,2);mob('bat',14,8);add('tablet',240,238,{text:'Le vestibule porte encore les traces de ton premier passage. La nuit a rappelé ses gardiens.'});add('door',240,24);}
  if(s===1){world.walls.push({x:24,y:114,w:432,h:34});world.bridge=1;add('anchor',240,85);add('anchor',240,177);world.cracked=[{x:240,y:43,hp:1}];add('tablet',100,235,{text:'Au-delà de la fissure, la pierre porte une marque de chaleur ancienne. Les anneaux se souviennent des voyageurs.'});add('door',240,24);}
- if(s===2){wall(3,3);wall(16,3);wall(3,8);wall(16,8);world.nightBoss={x:240,y:89,r:19,hp:24,max:24,phase:1,state:'idle',timer:1.2,angle:0,attack:0,hit:0,exposed:false};add('tablet',80,240,{text:'Le gardien des souvenirs porte une armure sans vie. Sa lumière vacille lorsqu’il se repose ; la braise peut réveiller ce métal.'});add('eye',240,61);add('door',240,24);}
+ if(s===2){wall(3,3);wall(16,3);wall(3,8);wall(16,8);world.nightBoss={x:240,y:89,r:19,hp:84,max:84,phase:1,state:'idle',timer:.65,attack:0,hit:0,emberHeat:0,trail:[],echoes:[],sample:0,replayTime:0};add('tablet',80,240,{text:'Le gardien conserve la trace de chaque pas et lie les voyageurs à leur propre passé. Les souvenirs deviennent plus fragiles à la lueur de la braise.'});add('eye',240,61);add('door',240,24);}
  if(s===3){add('memory',132,102);add('memory',348,102);add('return',240,24);world.memories=0;}
  player={x:240,y:218,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.2,walk:0};particles=[];shake=flash=0;msgTime=0;grappleLine=null;hookReady=forgeCooldown=0;mode='playing';keysHeld.clear();$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';
  if(!restoring){hp=s===2?5:Math.min(5,hp+1);if(s===2)potions=Math.max(potions,1);}if(s===2&&nightStage>=3){world.nightBoss.hp=0;world.solved=true;}if(s===3&&nightStage<3)nightStage=3;
@@ -1332,16 +1332,94 @@ function nightInteract(){const w=world,o=nightNearby();if(!o){say('Approche-toi 
 function nightHook(){if(world.stage!==1){say('Aucun anneau à portée.',1);return;}cinderHook();}
 function nightEmber(){if(gameTime<forgeCooldown)return;forgeCooldown=gameTime+1.2;world.fx=.45;sfx('slam');burst(player.x,player.y,'#ffb761',18);
  for(const b of world.cracked)if(b.hp>0&&dist(b,player)<65){b.hp=0;burst(b.x,b.y,'#c7a6eb',24);}
- const b=world.nightBoss;if(b&&b.state==='recover'&&dist(b,player)<75){b.exposed=true;b.timer=Math.max(b.timer,1.9);sfx('good');}nightProgress();}
+ const b=world.nightBoss;if(b&&b.hp>0&&b.state!=='shift'&&dist(b,player)<75){b.emberHeat=2.2;forgeCooldown=gameTime+4;burst(b.x,b.y,'#ffe0ae',18);sfx('good');say('Les souvenirs vacillent !',1.5);}nightProgress();}
 function nightAttack(){player.cd=.42;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;sfx('hit');burst(e.x,e.y,'#bda7df',9);if(!e.hp){stats.kills++;if(stats.kills%2===0)drop(e.x,e.y,'heart');}}
- const b=world.nightBoss;if(b&&b.hp>0&&strikeTarget(b)){if(b.state==='recover'&&b.exposed){b.hp=Math.max(0,b.hp-3);b.hit=.25;sfx('guardHit');burst(b.x,b.y,'#c2bbf5',18);if(!b.hp){stats.kills++;world.bullets=[];sfx('good');}else if(b.hp<=12&&b.phase===1){b.phase=2;b.state='shift';b.timer=2;world.bullets=[];sfx('transform');}}else sfx('shield');}nightProgress();}
-function nightTick(dt){const w=world;w.fx=Math.max(0,w.fx-dt);if(grappleLine&&(grappleLine.t-=dt)<=0)grappleLine=null;for(const e of w.enemies)if(e.hp>0)updateEnemy(e,dt);if(mode!=='playing')return;const b=w.nightBoss;if(b&&b.hp){b.timer-=dt;b.hit=Math.max(0,b.hit-dt);const d=dist(b,player),a=Math.atan2(player.y-b.y,player.x-b.x);
- if(b.state==='shift'){if(b.timer<=0){b.state='idle';b.timer=.6;sfx('transformEnd');}}
- else if(b.state==='idle'){if(d>50)move(b,Math.cos(a)*33*dt,Math.sin(a)*33*dt);if(b.timer<=0){b.attack++;b.angle=a;b.state='warn';b.timer=.8;b.pattern=b.attack%2?'rush':'ring';sfx('warn');}}
- else if(b.state==='warn'&&b.timer<=0){if(b.pattern==='rush'){b.state='rush';b.timer=.6;sfx('charge');}else{for(let i=0;i<8+b.phase*4;i++)shoot(b.x,b.y,b.angle+i*TAU/(8+b.phase*4),95+b.phase*12);b.state='recover';b.timer=2.7;b.exposed=false;sfx('ring');}}
- else if(b.state==='rush'){const x=b.x,y=b.y;move(b,Math.cos(b.angle)*185*dt,Math.sin(b.angle)*185*dt);if(dist(b,player)<b.r+player.r)hurt(b);if(b.timer<=0||Math.hypot(b.x-x,b.y-y)<.1){b.state='recover';b.timer=2.7;b.exposed=false;}}
- else if(b.state==='recover'&&b.timer<=0){b.state='idle';b.timer=.8;}
+ const b=world.nightBoss;if(b&&b.hp>0&&strikeTarget(b)){
+  const damage=b.state==='shift'?1:(b.state==='recover'?2:1)+(b.emberHeat>0?1:0);
+  b.hp=Math.max(0,b.hp-damage);b.hit=.18;sfx(damage>1?'guardHit':'hit');burst(b.x,b.y,'#c2bbf5',damage>1?18:8);
+  if(!b.hp){stats.kills++;world.bullets=[];b.trail=[];b.echoes=[];sfx('good');}
+  else if(b.hp<=b.max/2&&b.phase===1){b.phase=2;b.state='shift';b.timer=3.4;b.emberHeat=0;b.trail=[];b.echoes=[];b.shiftBurst=false;world.bullets=[];sfx('transform');say('Les souvenirs de Morthen se déchirent…',3.4);}
  }nightProgress();}
+function morthenRecover(b){b.state='recover';b.timer=b.phase===1?1.45:1.1;b.trail=[];b.echoes=[];sfx('ring');}
+function morthenTrace(b){
+ b.state='trace';b.timer=1.8;b.trail=[{x:player.x,y:player.y}];b.echoes=[];b.sample=.14;sfx('warn');say('Un écho mémorise tes pas…',1.6);
+}
+function morthenBind(b){b.state='bind';b.timer=b.phase===1?1.45:1.2;sfx('warn');say('Le lien des souvenirs se resserre !',1.4);}
+function morthenReplay(b){
+ b.state='replay';b.replayTime=0;b.timer=b.phase===1?2.45:2.9;
+ b.echoes=[{x:b.trail[0].x,y:b.trail[0].y,reverse:false,delay:0,active:true}];
+ if(b.phase===2){const p=b.trail[b.trail.length-1];b.echoes.push({x:p.x,y:p.y,reverse:true,delay:.35,active:false});}
+ sfx('charge');
+}
+function morthenTeleport(b){
+ const points=[{x:160,y:80},{x:320,y:80},{x:160,y:204},{x:320,y:204},{x:240,y:145}];
+ const target=points.filter(p=>dist(p,b)>55&&!blocked(p.x,p.y,b.r)).sort((p,q)=>Math.abs(dist(p,player)-56)-Math.abs(dist(q,player)-56))[0];
+ if(!target){b.state='idle';b.timer=.4;return;}
+ b.target=target;b.state='vanish';b.timer=.65;sfx('ring');
+}
+function nightTick(dt){
+ const w=world;w.fx=Math.max(0,w.fx-dt);if(grappleLine&&(grappleLine.t-=dt)<=0)grappleLine=null;
+ for(const e of w.enemies)if(e.hp>0)updateEnemy(e,dt);if(mode!=='playing')return;
+ const b=w.nightBoss;if(b&&b.hp){
+  b.timer-=dt;b.hit=Math.max(0,b.hit-dt);b.emberHeat=Math.max(0,b.emberHeat-dt);
+  const d=dist(b,player),a=Math.atan2(player.y-b.y,player.x-b.x);
+  if(b.state==='shift'){
+   if(b.timer<1.6&&!b.shiftBurst){b.shiftBurst=true;burst(b.x,b.y,'#d7c3ff',56);sfx('transformEnd');shake=5;}
+   if(b.timer<=0){b.state='idle';b.timer=.45;}
+  }else if(b.state==='idle'){
+   if(d>45)move(b,Math.cos(a)*(b.phase===1?55:70)*dt,Math.sin(a)*(b.phase===1?55:70)*dt);
+   if(b.timer<=0){b.attack++;if(b.attack%2||dist(b,player)>96)morthenTrace(b);else morthenBind(b);}
+  }else if(b.state==='trace'){
+   b.sample-=dt;if(b.sample<=0){b.sample+=.14;b.trail.push({x:player.x,y:player.y});}
+   if(b.timer<=0){b.trail.push({x:player.x,y:player.y});b.state='preview';b.timer=.65;sfx('warn');}
+  }else if(b.state==='preview'){if(b.timer<=0)morthenReplay(b);}
+  else if(b.state==='replay'){
+   b.replayTime+=dt;
+   for(const e of b.echoes){const t=(b.replayTime-e.delay)/1.8;e.active=t>=0&&t<=1.35;if(!e.active)continue;
+    const progress=(e.reverse?1-clamp(t,0,1):clamp(t,0,1))*(b.trail.length-1);
+    const i=Math.floor(progress),p=b.trail[i],q=b.trail[Math.min(i+1,b.trail.length-1)],f=progress-i;
+    e.x=p.x+(q.x-p.x)*f;e.y=p.y+(q.y-p.y)*f;if(dist(e,player)<24)hurt(e);
+   }
+   if(b.timer<=0){b.trail=[];b.echoes=[];if(b.phase===2&&dist(b,player)<=108)morthenBind(b);else morthenRecover(b);}
+  }else if(b.state==='bind'){
+   if(d>108){burst(player.x,player.y,'#a8defa',12);say('Lien brisé !',1.2);morthenRecover(b);}
+   else if(b.timer<=0){hurt(b,b.phase===2?2:1);burst(player.x,player.y,'#eb9ee8',20);sfx('slam');morthenRecover(b);}
+  }else if(b.state==='recover'&&b.timer<=0){if(b.phase===2)morthenTeleport(b);else{b.state='idle';b.timer=.45;}}
+  else if(b.state==='vanish'&&b.timer<=0){burst(b.x,b.y,'#b3a5ed',20);b.x=b.target.x;b.y=b.target.y;burst(b.x,b.y,'#b3a5ed',20);b.state='idle';b.timer=.45;}
+ }nightProgress();}
+function drawMorthenEcho(e,alpha=1){
+ ctx.save();ctx.globalAlpha=alpha;ellipse(e.x,e.y+8,14,5,'#723c8860');
+ ctx.translate(e.x,e.y);rect(-9,-12,18,21,'#9677bd');rect(-6,-19,12,10,'#c0abf3');rect(-4,-15,3,2,'#fff');rect(2,-15,3,2,'#fff');
+ rect(-9,6,6,5,'#5d4b8c');rect(3,6,6,5,'#5d4b8c');rect(10,-10,3,16,'#e2cbff');ctx.restore();
+}
+function drawMorthen(b){
+ if(!b||!b.hp)return;const x=b.x,y=b.y,shifting=b.state==='shift',p=shifting?clamp(1-b.timer/3.4,0,1):1,form=shifting&&p<.52?1:b.phase;
+ if(['trace','preview','replay'].includes(b.state)){
+  ctx.save();ctx.strokeStyle=b.state==='trace'?'#ad9cf688':'#f2a7f3b0';ctx.lineWidth=2;ctx.beginPath();
+  b.trail.forEach((v,i)=>{if(i===0)ctx.moveTo(v.x,v.y);else ctx.lineTo(v.x,v.y);});ctx.stroke();ctx.restore();
+  for(let i=0;i<b.trail.length;i+=2){const v=b.trail[i];circle(v.x,v.y,3,'#c3aff5');}
+  if(b.state==='preview'){drawMorthenEcho(b.trail[0],.45);if(b.phase===2)drawMorthenEcho(b.trail[b.trail.length-1],.45);}
+  for(const e of b.echoes)if(e.active){circle(e.x,e.y,24,'#ad61d52b');circle(e.x,e.y,24,'#f3a5f2',true);drawMorthenEcho(e,.83);}
+ }
+ if(b.state==='bind'){
+  circle(x,y,108,'#e89cf0',true);const d=dist(b,player);
+  for(let i=0;i<Math.max(1,d/8);i++){const t=i*8/Math.max(1,d);circle(x+(player.x-x)*t,y+(player.y-y)*t,2.5,'#f4b4f7');}
+  circle(player.x,player.y,13,'#c5a5ff',true);label('LIEN',player.x,player.y-20,'#ffc6f9',9);
+  rect(x-22,y+23,44,3,'#33213f');rect(x-22,y+23,44*clamp(b.timer/(b.phase===1?1.45:1.2),0,1),3,'#f2b1f5');
+ }
+ if(b.state==='vanish'&&b.target){glow(b.target.x,b.target.y,31,'#ad8dfb70');circle(b.target.x,b.target.y,22,'#d6b3ff',true);drawMorthenEcho(b.target,.35);}
+ if(shifting){rect(24,24,W-48,H-48,'#160d2890');for(let i=0;i<10;i++){const a=i*TAU/10+p*4;const r=20+60*Math.sin(p*Math.PI);rect(x+Math.cos(a)*r-3,y+Math.sin(a)*r-3,6,6,'#dec5ff');}glow(x,y,60,'#aa8afc77');}
+ ellipse(x,y+17,28,8,'#130e20bb');ctx.save();ctx.translate(x,y-(shifting?Math.sin(p*Math.PI)*18:0));
+ const col=b.hit?'#fff5ff':b.emberHeat>0?'#d7b8e4':form===2?'#8f5aa9':'#655780';
+ if(form===2){for(const side of [-1,1]){for(let i=0;i<4;i++){const off=Math.sin(gameTime*5+i)*3;rect(side*(18+i*5)-4, -13+i*5+off,8,19-i*2,'#7151a9');}rect(side*18-4,-28,8,18,'#d6b5ec');}}
+ rect(-19,-18,38,33,'#29223b');rect(-15,-15,30,29,col);rect(-19,-12,7,23,'#9b8bb8');rect(12,-12,7,23,'#9b8bb8');
+ rect(-12,-27,24,17,'#322840');rect(-8,-20,5,3,'#f1cbff');rect(3,-20,5,3,'#f1cbff');rect(-3,-8,6,14,b.emberHeat>0?'#ffe6b4':'#c6a9ff');
+ if(form===2){rect(-2,-34,4,11,'#edd3ff');rect(-5,-38,10,5,'#d1a6f2');}
+ if(b.state==='recover'||b.emberHeat>0)circle(0,0,11,'#efd5ff',true);ctx.restore();
+ if(shifting&&p>.23){rect(58,104,364,42,'#251637e8');label('MORTHEN · MÉTAMORPHOSE',240,119,'#d7c2ff',10);label('II · LE MIROIR BRISÉ',240,136,'#f2dfff',14);}
+ else if(b.emberHeat>0)label('✦ BRAISE',x,y-41,'#ffe1b3',9);
+ rect(114,7,252,9,'#201929');rect(116,9,248*b.hp/b.max,5,'#c2a0eb');rect(239,8,2,7,'#32263c');label('MORTHEN · '+b.phase+'/2',240,25,'#e4cafc',10);
+}
 function nightHUD(force){const w=world,s=w.stage,objective=s===0?(w.solved?'Rejoins la porte':'Les gardiens sont revenus'):s===1?(w.solved?'Rejoins le passage':'Explore la faille'):s===2?(w.solved?(nightStage>=3?'Ouvre la chambre suivante':'Prends l’artefact'):'Morthen · Phase '+w.nightBoss.phase+'/2'):'Examine les traces spectrales';const hint=msgTime>0?overlayText:nightRooms[s]+' · '+(s+1)+'/4';const k=[hp,potions,fmt(elapsed),room,objective,hint,nightStage].join('|');if(!force&&k===hudCache)return;hudCache=k;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('keys').textContent='3 / 5';$('potions').textContent=potions;$('clock').textContent=fmt(elapsed);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=nightRooms.map((_,i)=>'<span class="step '+(i<s?'done':i===s?'active':'')+'">'+(i<s?'✓':i+1)+'</span>').join('');}
 function nightRender(){const w=world;ctx.clearRect(0,0,W,H);ctx.drawImage(floorCanvas,0,0);drawDoor();
  for(const b of w.walls){rect(b.x,b.y,b.w,b.h,w.bridge?'#12121f':'#33323e');rect(b.x,b.y,b.w,4,'#655779');if(w.bridge)for(let x=b.x+3;x<b.x+b.w-5;x+=18)rect(x,b.y+12+Math.sin(gameTime*4+x)*5,10,2,'#7668a1');}
@@ -1349,7 +1427,7 @@ function nightRender(){const w=world;ctx.clearRect(0,0,W,H);ctx.drawImage(floorC
  for(const o of w.objects){const {x,y}=o;if(o.kind==='anchor'){circle(x,y,9,'#e1c796',true);circle(x,y,5,'#e1c796',true);}if(o.kind==='tablet'){rect(x-10,y-12,20,24,'#69647b');label('◇',x,y+3,'#e1cffa',13);}if(o.kind==='eye'&&w.solved&&nightStage<3){glow(x,y,34,'#a5c9ff80');label('◉',x,y+6,'#d4e4ff',23);}if(o.kind==='memory'){glow(x,y,34,'#b8c5ff55');circle(x,y,10+Math.sin(gameTime*3)*3,'#b2c7ff',true);label('◉',x,y+4,w.memories&(x<240?1:2)?'#a4a1b6':'#e0e9ff',12);}}
  for(const b of w.cracked)if(b.hp){rect(b.x-13,b.y-13,26,26,'#514058');label('ϟ',b.x,b.y+5,'#e9a98c',19);}
  for(const e of w.enemies)if(e.hp>0)drawEnemy(e);
- const b=w.nightBoss;if(b&&b.hp){if(b.state==='warn'){if(b.pattern==='ring')circle(b.x,b.y,42,'#e4a5ed',true);else{ctx.strokeStyle='#e99abc';ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+Math.cos(b.angle)*170,b.y+Math.sin(b.angle)*170);ctx.stroke();}}if(b.state==='shift')glow(b.x,b.y,65,'#d3a6ff99');ellipse(b.x,b.y+10,23,7,'#171520');rect(b.x-17,b.y-15,34,29,b.hit?'#f7e9ff':b.exposed?'#83cbb0':b.phase===2?'#9e619b':'#655780');rect(b.x-12,b.y-24,24,17,'#393349');rect(b.x-7,b.y-17,4,3,'#ebc8ff');rect(b.x+3,b.y-17,4,3,'#ebc8ff');rect(b.x-22,b.y-9,6,22,'#9481a9');rect(b.x+16,b.y-9,6,22,'#9481a9');rect(114,7,252,9,'#201929');rect(116,9,248*b.hp/b.max,5,'#b88ed4');label('MORTHEN · '+b.phase+'/2',240,25,'#e4cafc',10);}
+ drawMorthen(w.nightBoss);
  for(const p of w.bullets){circle(p.x,p.y,5,'#aa7dc866');circle(p.x,p.y,3,'#e8c9ff');}for(const it of w.items)drawItem(it);drawPlayer();if(w.fx)circle(player.x,player.y,(1-w.fx/.45)*68+8,'#ffbc75',true);if(grappleLine){ctx.strokeStyle='#ffdd9a';ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(grappleLine.x,grappleLine.y);ctx.stroke();}for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  const o=nightNearby();if(o&&mode==='playing'){const x=clamp(o.x,45,435),y=clamp(o.y-20,48,270);rect(x-43,y-10,86,14,'#211b27ea');label('E · '+({tablet:'Lire',door:'Passer',eye:'Prendre',memory:'Révéler',return:'Sortir'}[o.kind]),x,y,'#f2dcff',8);}
  if(w.stage===3)label('SORTIE',240,42,'#c5c6e5',8);if(w.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,w.banner*2);rect(65,113,350,42,'#211b2bea');label('RETOUR AU DONJON · '+(w.stage+1)+'/4',240,127,'#c5b7df',9);label(nightRooms[w.stage],240,145,'#ede0ff',14);ctx.globalAlpha=1;}if(flash>0)rect(0,0,W,H,'#ff52651f');}
