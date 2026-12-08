@@ -200,6 +200,8 @@ const scores={
   60,0,0,57,0,0,55,0, 50,0,0,0,0,0,0,0],once:true}
 };
 let scoreName='',scoreBus=null,scoreStep=0,scoreNext=0,scoreFinished=false;
+const scoreVisits={};
+for(const [name,base] of Object.entries(scores)){if(base.once)continue;for(let v=1;v<=2;v++){const scale=[0,2,3,5,7,9,10];const melody=base.melody.map((n,i)=>{if(!n)return 0;const ch=base.chords[Math.floor(i/8)%base.chords.length];return i%4===0?n:i%4===2?ch[(Math.floor(i/4)+v)%ch.length]+12: v===2&&i%4===3?0:n;});scores[name+'Alt'+v]={...base,bpm:base.bpm+(v===1?4:-4),melody};}}
 const pitch=n=>440*Math.pow(2,(n-69)/12);
 function scoreVoice(bus,t,n,d,v,type='sine',attack=.015,cutoff=0){
  if(!n||!bus)return;
@@ -217,6 +219,7 @@ function scoreDrum(bus,t,strong){
 }
 function scoreBeat(name,bus,t,i){
  const s=scores[name],q=30/s.bpm,j=i%8,ch=s.chords[Math.floor(i/8)%s.chords.length],n=s.melody[i%s.melody.length];
+ name=name.replace(/Alt[12]$/,'');
  const quiet=name==='puzzle'||name==='defeat'||name==='village'||name==='water',epic=name==='boss'||name==='fury'||name==='leviathan',final=s.once;
  if(j===0){
   for(const c of ch)scoreVoice(bus,t,c,quiet?q*7.8:q*7.5,quiet?.05:.052,'triangle',quiet?.32:.11,epic?850:1200);
@@ -254,8 +257,11 @@ function changeScore(name){
 }
 function music(){
  if(!ac||ac.state!=='running')return;
- const name=audioOn?desiredScore():'';
- if(name!==scoreName)changeScore(name);
+ const theme=audioOn?desiredScore():'';
+ const current=scoreName.replace(/Alt[12]$/,'');
+ if(theme!==current){const v=theme?(scoreVisits[theme]||0)%3:0;if(theme)scoreVisits[theme]=(scoreVisits[theme]||0)+1;changeScore(theme&&v&&scores[theme+'Alt'+v]?theme+'Alt'+v:theme);}
+ let name=scoreName;
+ if(name&&!scores[name].once&&scoreStep>=scores[name].melody.length*2){const v=(scoreVisits[theme]||0)%3;scoreVisits[theme]=(scoreVisits[theme]||0)+1;changeScore(v?theme+'Alt'+v:theme);name=scoreName;}
  if(!name||scoreFinished)return;
  const s=scores[name],step=30/s.bpm,now=ac.currentTime;
  if(scoreNext<now-.12)scoreNext=now+.035;
@@ -635,8 +641,8 @@ function waterNearby(){
  const w=world,a=w.objects.filter(o=>o.kind!=='anchor'||Math.abs(o.y-player.y)>35).map(o=>({...o,ref:o}));if(w.solved&&!w.chest&&w.stage!==7)a.push({kind:'waterChest',...w.chestPos});if(w.stage===7&&w.solved)a.push({kind:'waterSeal',...w.chestPos});
  a.push({kind:'waterDoor',x:240,y:24});
  if(w.stage===2&&w.solved)w.geysers.forEach((g,id)=>a.push({...g,kind:'geyser',id}));
- if(w.stage===7&&w.waterBoss.phase===3)w.geysers.forEach((g,id)=>a.push({...g,kind:'bossGeyser',id}));
- const close=a.filter(o=>dist(o,player)<(o.kind==='waterDoor'?32:28)).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(close)return close;
+ if(w.stage===7&&!w.solved)w.geysers.forEach((g,id)=>a.push({...g,kind:'bossGeyser',id}));
+ const close=a.filter(o=>dist(o,player)<(o.kind==='bossGeyser'?48:o.kind==='waterDoor'?32:28)).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(close)return close;
  if(grapple&&w.stage===5&&!w.solved){const s=w.statues.filter(s=>dist(s,player)<170&&dist(s,player)>12).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(s)return {...s,kind:'statue',ref:s};}
  if(grapple&&w.stage===6){const anchor=w.objects.filter(o=>o.kind==='anchor'&&Math.abs(o.y-player.y)>35&&dist(o,player)<153).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(anchor)return anchor;}
 }
@@ -658,7 +664,7 @@ function waterInteract(){
   if(Math.hypot(nx-player.x,ny-player.y)<16||blocked(nx,ny,10)||w.statues.some(a=>a!==s&&Math.hypot(nx-a.x,ny-a.y)<23)){say('Éloigne-toi légèrement ou change de côté.',2);break;}
   grappleLine={x:s.x,y:s.y,t:.35};s.x=nx;s.y=ny;sfx('push');waterProgress();break;}
  case'anchor':if(Math.abs(o.y-player.y)<35){say('Vise l’anneau de l’autre rive.',2);break;}grappleLine={x:o.x,y:o.y,t:.4};waterMoveTo(o.dest.x,o.dest.y);break;
- case'bossGeyser':w.elevated=3.4;waterFX=.9;player.inv=Math.max(player.inv,.35);sfx('ring');say('Tu t’élèves au-dessus des vagues !',2);break;
+ case'bossGeyser':waterMoveTo(o.x,o.y);w.elevated=5;waterFX=.9;player.inv=Math.max(player.inv,.35);sfx('ring');say('Tu t’élèves au-dessus des vagues !',2);break;
  case'waterSeal':if(!w.solved)return;waterSeal=true;coins+=50;hp=5;saveCheckpoint(5);mode='won';keysHeld.clear();$('pause').disabled=true;modal('Deuxième sceau libéré !','Néréos se dissipe dans l’eau. Tu as obtenu le grappin et le sceau des marées. Une chaleur étrange monte du sud du royaume : la Forge maudite sera le prochain chapitre.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'2 / 5 sceaux · +50 pièces · V1.2 terminée','♛');break;
  }
 }
@@ -743,7 +749,7 @@ function waterRender(){
  if(w.stage===7&&w.solved){const {x,y}=w.chestPos;glow(x,y,35,'#ace9e24d');label('✦',x,y+5,'#dfffcf',23);}
  for(const e of w.enemies)drawWaterEnemy(e);for(const b of w.bullets){circle(b.x,b.y,5,'#66d9ec66');circle(b.x,b.y,3,'#d7ffff');}for(const it of w.items)drawItem(it);
  if(grappleLine){ctx.strokeStyle='#ffdf9c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(grappleLine.x,grappleLine.y);ctx.stroke();}
- if(w.elevated>0){ctx.save();ctx.translate(0,-13);drawPlayer();ctx.restore();glow(player.x,player.y,20,'#95deea45');}else drawPlayer();
+ if(w.elevated>0){ctx.save();ctx.translate(0,-Math.min(32,w.elevated*24));drawPlayer();ctx.restore();glow(player.x,player.y,20,'#95deea45');}else drawPlayer();
  for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  drawWaterBoss(w.waterBoss);if(waterFX>0)rect(0,0,W,H,'#9ee8ff16');if(flash>0)rect(0,0,W,H,'#ff52651f');
  rect(24,25,Math.min(230,waterNames[w.stage].length*5+15),16,'#0b283be9');label(waterNames[w.stage],24+Math.min(230,waterNames[w.stage].length*5+15)/2,36,'#c7f2ee',9);
