@@ -1,5 +1,9 @@
 # Le Donjon oublié — Historique
 
+## V1.3.9 — Varkhan, le soleil de fer
+- Trois phases inédites, attaques de marteau, dalles incandescentes et faisceaux rotatifs ; métamorphoses animées.
+- Attaques mises en attente pendant le délai entre deux coups, animation visible pendant les dégâts et armure plus lisible.
+
 ## V1.3.8 — Néréos, maître des marées
 - Boss aquatique entièrement retravaillé : trois mécaniques distinctes et deux métamorphoses animées.
 - Grappin et geysers intégrés au combat, signaux visuels et sonores.
