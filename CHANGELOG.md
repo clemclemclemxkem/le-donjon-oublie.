@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V2.0 — Refonte graphique
+- Décors pixel art détaillés, éclairage, textures et ornements distincts pour les zones, village retravaillé.
+- Héros animé, traînée d’épée, nouveaux sprites de PNJ, portraits de dialogue, monstres et boss redessinés.
+- Interface harmonisée sur PC et mobile ; logique de jeu, sauvegardes et statistiques conservées.
+
 ## V1.3.13 — Morthen, équilibrage du mini-boss
 - Vie réduite à 54 PV, métamorphose de 2,4 secondes et lien spectral limité à un cœur de dégâts.
 - Les deux phases, les échos et le combat libre restent disponibles.
