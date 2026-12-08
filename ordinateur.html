@@ -15,11 +15,26 @@
 @media(max-width:600px){.overlay.tablet-reading .modal{padding:14px 12px}.overlay.tablet-reading .modal p:not(.sub){font-size:18px;margin:10px auto 14px}}
 
 .overlay.treasure-reveal .modal{border-color:#f5d88b;box-shadow:0 0 55px #81dfd65c;animation:treasure .8s ease-out}.overlay.treasure-reveal .crest{color:#ffdf8a;text-shadow:0 0 24px #f8d16e;animation:treasure .8s ease-out}.overlay.treasure-reveal .crest{position:relative;width:90px;height:72px;margin:0 auto 18px;font-size:30px;padding-top:6px;background:radial-gradient(ellipse,#f7db8b55,transparent 70%);border:none;transform:none}.overlay.treasure-reveal .crest::before,.overlay.treasure-reveal .crest::after{content:'';position:absolute;left:17px;width:56px;border:3px solid #e6c779;box-sizing:border-box;image-rendering:pixelated}.overlay.treasure-reveal .crest::before{height:19px;top:19px;background:#928146;transform-origin:bottom left;animation:lid 1s ease-out both;z-index:2}.overlay.treasure-reveal .crest::after{height:26px;top:38px;background:linear-gradient(90deg,#6b7380 43%,#f4d68b 43%,#f4d68b 57%,#6b7380 57%)}@keyframes lid{0%,25%{transform:rotate(0)}100%{transform:translateY(-12px) rotate(-18deg)}}@keyframes treasure{from{transform:scale(.8);opacity:.2;filter:brightness(2)}to{transform:scale(1);opacity:1;filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.overlay.treasure-reveal .modal,.overlay.treasure-reveal .crest,.overlay.treasure-reveal .crest::before{animation:none}}
+/* Bulle de dialogue superposée à la carte, sans masquer tout le décor. */
+.overlay.npc-talk:not(.hidden),.mobile .overlay.npc-talk:not(.hidden){
+ position:absolute;inset:0;z-index:21;align-items:flex-end;justify-content:center;padding:4px;background:linear-gradient(0deg,#090c16b0,transparent 80%);overflow:hidden;text-align:left;
+}
+.npc-bubble{width:min(96%,610px);max-height:100%;overflow:auto;background:#1e2030f7;color:#f6ebdc;border:2px solid #c7a365;border-radius:9px;padding:8px 12px;box-shadow:0 5px 16px #0009;animation:npc-appear .15s ease-out}
+.npc-speaker{color:#f0ce8a;font:bold clamp(13px,2vw,19px) Georgia,serif;letter-spacing:.3px;margin-bottom:4px}
+.npc-line{font:500 clamp(12px,1.6vw,17px)/1.35 system-ui,sans-serif;min-height:2.7em;margin:0 0 5px;white-space:pre-wrap}
+.npc-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px}
+.npc-answers button,.npc-skip{font-size:clamp(11px,1.45vw,14px);padding:6px 8px;min-height:32px;text-align:left;line-height:1.25;background:#2b2c3b;border:1px solid #67606c;color:#f6ebdc;border-radius:4px}
+.npc-answers button.npc-selected{border-color:#e7bb72;background:#4b3d38}
+.npc-answers button:disabled{display:none}.npc-skip{display:block;margin-left:auto;color:#dac8a7;min-height:26px}.npc-skip[hidden]{display:none}
+@keyframes npc-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.npc-bubble{width:100%;padding:6px 8px}.npc-answers{grid-template-columns:1fr}.npc-answers button{min-height:32px;padding:5px 8px;touch-action:manipulation}.npc-line{min-height:2.6em;font-size:12px}.npc-speaker{font-size:13px}.npc-skip{min-height:30px}}
+@media(prefers-reduced-motion:reduce){.npc-bubble{animation:none}}
+
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.2</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V1.2.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -93,8 +108,8 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
  particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();if(mode!=='menu')saveCheckpoint();}
 function start(){grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');beginRoom(0);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
-function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Le Sanctuaire englouti. Deux donjons, un village, une forêt et de nouveaux mystères attendent ton épée.',buttons,'V1.2 · Sauvegarde locale par salle · Aventure solo','✧');}
+function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Le Sanctuaire englouti. Deux donjons, un village, une forêt et de nouveaux mystères attendent ton épée.',buttons,'V1.2.1 · Sauvegarde locale par salle · Aventure solo','✧');}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',start,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Échap pour reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -238,7 +253,7 @@ function music(){
  }
 }
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'♫ Son':'♪ Muet';$('sound').setAttribute('aria-pressed',String(audioOn));if(audioOn){initAudio();if(master)master.gain.value=.30;}else if(master)master.gain.value=0;};$('pause').onclick=pause;
-function down(e){let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='Space')attack();}}
+function down(e){if(mode==='dialogue'){talkKey(e);return;}let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='Space')attack();}}
 function up(e){keysHeld.delete(e.code);keysHeld.delete(e.key.toLowerCase());}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',()=>{keysHeld.clear();if(mode==='playing')pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause();});
 document.querySelectorAll('[data-hold]').forEach(b=>{const key=b.dataset.hold;b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='playing')return;b.setPointerCapture(e.pointerId);keysHeld.add(key);if(key==='Space')attack();});for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keysHeld.delete(key));});document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>b.dataset.action==='heal'?heal():interact());
@@ -372,7 +387,7 @@ function render(){if(!world)return;if(room>=7){waterRender();return;}if(room>=5)
  if(room===4&&world.boss.hp>0){const b=world.boss;rect(126,255,228,23,'#15121fef');label('LE VEILLEUR DE NUIT · '+b.phase+'/2',240,264,'#dec0df',8);rect(138,269,204,5,'#4e304a');rect(138,269,204*b.hp/b.max,5,b.phase===2?'#c08be3':'#dc869b');}
  if(world.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,world.banner*2);rect(62,111,356,46,'#151522e8');rect(62,111,356,1,'#af8a59');rect(62,156,356,1,'#af8a59');label('SALLE '+(room+1)+' / 5',240,126,'#e2ba79',9);label(names[room],240,144,'#f0e5cd',14);ctx.globalAlpha=1;}
 }
-function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;music();render();requestAnimationFrame(loop);}
+function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;else if(mode==='dialogue')talkTick(dt);music();render();requestAnimationFrame(loop);}
 // V1.1 — Au-delà des murs. Les deux cartes partagent les commandes du donjon.
 const SAVE_KEY='donjon-oublie-v11';
 let quest=0,herbs=[],coins=0;
@@ -407,20 +422,93 @@ function enterOutside(i,from=0){
  say(i===5?'Aulnebrume — un refuge après les ténèbres.':'Sentier des brumes — explore la forêt.',4);
  saveCheckpoint();updateHUD(true);C.focus();
 }
+// V1.2.1 — conversations interactives et voix synthétiques originales.
+let npcTalk=null;
+const npcVoices={elder:205,smith:105,healer:330};
+const npcTitles={elder:'Maëlys · Gardienne des récits',smith:'Bastien · Forgeron',healer:'Nora · Herboriste'};
+function closeTalk(){npcTalk=null;$('overlay').classList.remove('npc-talk');resume();}
+function showTalk(id,words,choices){
+ if(!choices.length)choices=[['À bientôt !',closeTalk]];
+ mode='dialogue';keysHeld.clear();$('pause').disabled=true;initAudio();
+ const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal');el.classList.add('npc-talk');el.replaceChildren();
+ const panel=document.createElement('section');panel.className='npc-bubble';panel.setAttribute('aria-label','Conversation avec '+npcTitles[id]);
+ const head=document.createElement('div');head.className='npc-speaker';head.textContent=npcTitles[id];
+ const line=document.createElement('p');line.className='npc-line';line.setAttribute('aria-label',words);
+ const answers=document.createElement('div');answers.className='npc-answers';
+ const skip=document.createElement('button');skip.className='npc-skip';skip.textContent='Afficher le texte ›';skip.addEventListener('click',()=>finishTalkText());
+ panel.append(head,line,skip,answers);el.append(panel);
+ npcTalk={id,words,choices,line,answers,skip,pos:0,clock:0,selected:0,buttons:[],ready:false};
+ for(const [i,[label,fn]] of choices.entries()){
+  const b=document.createElement('button');b.textContent=(i+1)+'. '+label;b.disabled=true;b.addEventListener('click',()=>chooseTalk(i));answers.append(b);npcTalk.buttons.push(b);
+ }
+}
+function finishTalkText(){
+ const d=npcTalk;if(!d||mode!=='dialogue'||d.ready)return;
+ d.pos=d.words.length;d.line.textContent=d.words;d.ready=true;d.skip.hidden=true;
+ for(const b of d.buttons)b.disabled=false;
+ markTalkChoice();
+}
+function markTalkChoice(){if(!npcTalk)return;npcTalk.buttons.forEach((b,i)=>{b.className=i===npcTalk.selected?'npc-selected':'';});}
+function chooseTalk(i){
+ const d=npcTalk;if(!d||mode!=='dialogue'||!d.ready||!d.choices[i])return;
+ tone(440,.07,'sine',.035,520);d.choices[i][1]();
+}
+function talkTick(dt){
+ const d=npcTalk;if(!d||d.ready)return;
+ d.clock+=dt;
+ while(d.clock>=.033&&d.pos<d.words.length){
+  d.clock-=.033;const c=d.words[d.pos];d.pos++;
+  if(/[\p{L}\p{N}]/u.test(c)&&d.pos%2===0){
+   const f=npcVoices[d.id]*(1+[0,.17,-.09,.24,-.14][d.pos%5]);
+   tone(f,.063,'triangle',.105,f*.86);tone(f*2.03,.041,'sine',.025,f*1.81);
+  }
+ }
+ d.line.textContent=d.words.slice(0,d.pos);
+ if(d.pos>=d.words.length)finishTalkText();
+}
+function talkKey(e){
+ const d=npcTalk;if(!d)return;const k=e.key.toLowerCase(),c=e.code||'';
+ if(['escape','enter','e',' ','arrowup','arrowdown','arrowleft','arrowright','1','2','3'].includes(k)||c==='Space'||c==='KeyE'){
+  e.preventDefault();if(e.repeat)return;
+  if(k==='escape'){closeTalk();return;}
+  if(!d.ready){finishTalkText();return;}
+  if(/^[1-3]$/.test(k)){chooseTalk(Number(k)-1);return;}
+  if(k.startsWith('arrow')){d.selected=(d.selected+(k==='arrowup'||k==='arrowleft'?-1:1)+d.choices.length)%d.choices.length;markTalkChoice();return;}
+  chooseTalk(d.selected);
+ }
+}
+function speakToNpc(id){
+ const page=(words,choices=[])=>showTalk(id,words,choices);
+ const back=['Autre question',()=>speakToNpc(id)],bye=['À bientôt !',closeTalk];
+ if(id==='elder'){
+  page(waterSeal?'Le deuxième sceau rayonne ! Une autre épreuve t’attend.':'Bienvenue à Aulnebrume, voyageur. Le Veilleur retenait une force ancienne.',[
+   ['Que sont les sceaux ?',()=>page('Cinq sceaux protègent notre monde. Leur lumière repousse les ombres.',[back,bye])],
+   ['Où dois-je aller ?',()=>page(waterSeal?'La Forge maudite sera la prochaine destination.':'Suis le sentier à l’est. Le Sanctuaire englouti se trouve au bout de la forêt.',[back,bye])],bye]);
+ }else if(id==='smith'){
+  page('Approche, aventurier. Ton épée a déjà traversé bien des épreuves.',[
+   ['Améliorer mon épée ?',()=>page(waterSeal?'Le prochain chapitre nous permettra de reforger cette lame. Garde-la précieusement !':'Rapporte le deuxième sceau. Nous parlerons alors de reforger la lame.',[back,bye])],
+   ['Un conseil de combat ?',()=>page('Observe les attaques, esquive, puis frappe quand ton adversaire est vulnérable.',[back,bye])],bye]);
+ }else if(id==='healer'){
+  if(quest===0)page('J’ai besoin de trois lueurs des bois. Tu les trouveras dans le sentier à l’est.',[
+   ['Je vais t’aider !',()=>{quest=1;saveCheckpoint();updateHUD(true);page('Merci ! Rapporte-les-moi et je te donnerai une récompense.',[bye]);}],
+   ['Plus tard',()=>page('Pas de problème. Reviens quand tu seras prêt.',[bye])]]);
+  else if(quest===1&&herbs.length===3)page('Tu as trouvé les trois lueurs ! Veux-tu me les confier ?',[
+   ['Voici les plantes !',()=>{if(quest===1&&herbs.length===3){quest=2;coins+=30;potions+=2;saveCheckpoint();sfx('good');updateHUD(true);}page('Merci ! Voici 30 pièces et deux potions. Le village te remercie.',[bye]);}],
+   ['Pas encore',closeTalk]]);
+  else if(quest===1)page('Tu as trouvé '+herbs.length+' lueur(s) sur 3. Il en manque encore.',[
+   ['Où chercher ?',()=>page('Regarde dans les clairières du Sentier des brumes, près des arbres.',[back,bye])],['Je continue !',closeTalk]]);
+  else page('Grâce à toi, les habitants ont des remèdes.',[
+   ['À quoi servent mes pièces ?',()=>page('Garde-les précieusement. Le marché ouvrira dans une prochaine aventure.',[back,bye])],bye]);
+ }
+}
+
 function outsideInteract(){
  const o=nearest();if(!o){say('Approche-toi d’un habitant ou d’un passage.',2);return;}
  if(o.kind==='trail'){enterOutside(6,5);return;}if(o.kind==='village'){enterOutside(5,6);return;}
  if(o.kind==='herb'){if(quest===0){say('Nora, au village, saurait sûrement reconnaître cette plante.',3);return;}herbs.push(o.id);world.objects=world.objects.filter(a=>a!==o.ref);sfx('good');burst(o.x,o.y,'#cdf6a0',15);say('Lueur des bois : '+herbs.length+'/3',3);saveCheckpoint();return;}
  if(o.kind==='gate'){if(waterSeal){outsideDialog('Le Sanctuaire pacifié','Néréos repose désormais en paix. Le prochain chemin conduira vers la Forge maudite.','≋');return;}outsideDialog('Le Sanctuaire englouti','La porte s’ouvre sous l’effet du premier sceau. Le royaume des marées t’attend !','≋',[['Entrer dans le sanctuaire',()=>enterWater(0),true],['Plus tard',resume,false]]);return;}
  if(o.kind==='sign'){outsideDialog(o.name,room===5?'À l’est : le Sentier des brumes. Au centre : le puits d’Aulnebrume. Parle aux habitants pour apprendre ce qui se passe dans le royaume.':'À l’ouest : Aulnebrume. À l’est : le Sanctuaire englouti. Trois lueurs des bois poussent dans les clairières.','◇');return;}
- if(o.id==='elder'){outsideDialog('Maëlys · Gardienne des récits','Le Veilleur de nuit n’était pas ton ennemi… Il retenait quelque chose sous la terre. Quatre sceaux subsistent. Cherche le sanctuaire à l’est. Mais sois prudent : les ombres se réveillent.','✧');return;}
- if(o.id==='smith'){outsideDialog('Bastien · Forgeron','Cette lame est plus ancienne que mon village ! Je ne peux pas encore la reforger. Lorsque tu trouveras le prochain sceau, reviens me voir.','⚒');return;}
- if(o.id==='healer'){
-  if(quest===0){quest=1;saveCheckpoint();outsideDialog('Nora · Herboriste','J’ai besoin de trois lueurs des bois pour préparer des remèdes. Elles poussent dans le sentier à l’est. Rapporte-les-moi et je te donnerai une récompense.','✿');}
-  else if(quest===1&&herbs.length===3){quest=2;coins+=30;potions+=2;saveCheckpoint();sfx('good');outsideDialog('Quête accomplie !','Merci, aventurier ! Voici 30 pièces et deux potions. Les remèdes serviront à protéger les habitants quand les ombres reviendront.','✦');}
-  else if(quest===1)outsideDialog('Nora · Herboriste','Tu as trouvé '+herbs.length+' lueur(s) sur 3. Cherche dans les clairières du Sentier des brumes.','✿');
-  else outsideDialog('Nora · Herboriste','Le village te remercie. Garde tes pièces précieusement : le marché ouvrira lors d’une prochaine aventure.','✿');
- }
+ if(o.kind==='npc'){speakToNpc(o.id);return;}
 }
 function outsideHUD(force){const objective=quest===0?'Parle à Nora, l’herboriste':quest===1?(herbs.length<3?'Lueurs des bois : '+herbs.length+'/3':'Rapporte les plantes à Nora'):'Explore le monde · Quête terminée ✓';const hint=msgTime>0?overlayText:'Pièces : '+coins+' · '+(room===5?'Sentier à l’est':'Village à l’ouest · Sanctuaire à l’est')+' · Sauvegarde automatique';
  const state=[room,hp,potions,objective,hint,fmt(elapsed)].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart full"></span>').join('');$('hearts').setAttribute('aria-label','5 cœurs sur 5');$('keys').textContent=(waterSeal?'2':'1')+' / 5 sceaux';$('clock').textContent=fmt(elapsed);$('potions').textContent=String(potions);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map(()=>'<span class="step done">✓</span>').join('');}
@@ -434,7 +522,7 @@ function renderOutside(){
  for(let x=0;x<480;x+=24){drawTree(x,-12,25,35);drawTree(x,263,25,39);}
  for(let y=20;y<269;y+=30){if(y<120||y>173){drawTree(-7,y,28,34);drawTree(459,y,28,34);}}
  for(const o of world.objects){const {x,y}=o;
-  if(o.kind==='npc'){ellipse(x,y+7,8,3,'#26362a');rect(x-6,y-2,12,13,o.color);rect(x-5,y-10,10,9,'#d7b48a');rect(x-6,y-12,12,5,'#4b3a2f');rect(x-3,y-5,2,1,'#33272b');rect(x+2,y-5,2,1,'#33272b');label(o.name,x,y-16,'#fff3d4',8);if(o.id==='healer'&&(quest===0||quest===1&&herbs.length===3))label('!',x,y-25,'#ffdf7d',12);}
+  if(o.kind==='npc'){ellipse(x,y+7,8,3,'#26362a');rect(x-6,y-2,12,13,o.color);rect(x-5,y-10,10,9,'#d7b48a');rect(x-6,y-12,12,5,'#4b3a2f');rect(x-3,y-5,2,1,'#33272b');rect(x+2,y-5,2,1,'#33272b');label(o.name,x,y-16,'#fff3d4',8);if(mode==='dialogue'&&npcTalk?.id===o.id){rect(x-10,y-34,20,12,'#f0dfba');rect(x-2,y-22,4,3,'#f0dfba');label('…',x,y-25,'#352c35',10);}if(o.id==='healer'&&(quest===0||quest===1&&herbs.length===3))label('!',x,y-25,'#ffdf7d',12);}
   else if(o.kind==='herb'){const bob=Math.sin(gameTime*3+o.id)*2;rect(x-1,y-1,2,8,'#c8dc85');rect(x-5,y-3+bob,5,4,'#b4e69c');rect(x+1,y-5+bob,5,4,'#e0f8b9');label('✦',x,y-10+bob,'#ddffc2',9);}
   else if(o.kind==='gate'){rect(x-17,y-29,34,47,'#53666b');rect(x-11,y-23,22,36,'#193c46');rect(x-9,y+6,18,3,'#699d9f');label('≋',x,y-11,'#b1e5d9',17);}
   else if(o.kind==='sign'){rect(x-2,y-2,4,13,'#4b392e');rect(x-10,y-9,20,11,'#946e45');rect(x-7,y-6,14,1,'#e0be86');}

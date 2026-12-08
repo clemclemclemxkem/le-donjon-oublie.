@@ -1,5 +1,10 @@
 # Le Donjon oublié — Historique
 
+## V1.2.1 — Conversations d’Aulnebrume
+- Dialogues progressifs en bulles avec voix synthétiques distinctes.
+- Réponses à choix, acceptation ou refus de quête, conseils et dialogues après le deuxième sceau.
+- Navigation tactile et clavier, sauvegardes conservées.
+
 ## V1.2 — Le Sanctuaire englouti
 - Huit nouvelles salles sous-marines, trois ennemis aquatiques et un mini-boss.
 - Geysers, blocs destructibles, courants, statues, grappin, ordre de combat et réinitialisation.
