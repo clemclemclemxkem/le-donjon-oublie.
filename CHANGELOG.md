@@ -1,5 +1,8 @@
 # Le Donjon oublié — Historique
 
+## V1.3.6 — Découverte sans spoilers
+- Les commandes des objets apparaissent uniquement après leur acquisition ; objectifs des énigmes moins explicites.
+
 ## V1.3.5 — Attaque souris
 - Clic gauche sur le terrain pour attaquer, maintien pour enchaîner les coups. Espace et écran tactile inchangés.
 
