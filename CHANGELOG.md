@@ -1,5 +1,8 @@
 # Le Donjon oublié — Historique
 
+## V1.2.3 — Noms fantasy
+- Elyra, Lyss et Kael vivent désormais à Vaelorn. Dialogues, objectifs et mini-carte mis à jour ; sauvegardes compatibles.
+
 ## V1.2.2 — Mini-carte d’Aulnebrume
 - Plan du village en temps réel, position du héros, habitants, quête de Nora et sortie vers la forêt.
 - Visible uniquement au village, sur téléphone et ordinateur.
