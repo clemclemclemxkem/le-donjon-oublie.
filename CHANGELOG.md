@@ -1,5 +1,9 @@
 # Le Donjon oublié — Historique
 
+## V1.3.1 — Prologue : Le réveil dans les ruines
+- Début narratif obligatoire pour toute nouvelle partie : réveil blessé, soins, recherche de la lame et premier combat.
+- Deux nouvelles zones, musique originale, journal et sauvegarde des étapes ; anciennes parties inchangées.
+
 ## V1.3 — Les cendres de Vaelorn
 - Chapitre narratif : incident à Vaelorn, enquête avec Benjos, route de Cendralis, sauvetage et conséquences du troisième sceau.
 - Forge maudite : dix salles, nouveaux ennemis, mini-boss, cœur de braise, mécanismes et boss à trois phases.

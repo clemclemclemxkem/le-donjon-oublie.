@@ -67,7 +67,7 @@ body.mobile{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-in
 </head>
 <body class="mobile">
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V1.3.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0</div></div>
 </section>
@@ -142,10 +142,10 @@ function makeRoom(i){
 }
 function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};if(i>0){hp=Math.min(5,hp+1);if(i===4){hp=5;potions=Math.max(potions,1);}}
  particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();if(mode!=='menu')saveCheckpoint();}
-function start(){chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');beginRoom(0);initAudio();C.focus();}
+function start(){proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){joyPointer=null;clearJoy();const el=$('overlay');el.classList.remove('hidden','tablet-reading','treasure-reveal','npc-talk');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Entrer dans le donjon',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Les cendres de Vaelorn. Trois donjons, des quêtes et un royaume à explorer.',buttons,'V1.3 · Sauvegarde locale par salle · Aventure solo','✧');}
+function menu(){$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',start,true]];modal('Le Donjon oublié','Les Cinq Sceaux · Les cendres de Vaelorn. Trois donjons, des quêtes et un royaume à explorer.',buttons,'V1.3.1 · Sauvegarde locale par salle · Aventure solo','✧');}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',start,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -198,6 +198,8 @@ function sfx(k){
 // Bande originale procédurale : thèmes composés pour Le Donjon oublié.
 // Les bruitages gardent leur propre gain. La musique change de thème avec un fondu.
 const scores={
+ prologue:{bpm:64,chords:[[45,52,60],[41,48,57],[43,50,59],[40,47,55]],melody:[69,0,0,0,72,0,67,0,65,0,0,0,69,0,64,0,67,0,0,0,71,0,69,0,64,0,0,0,67,0,0,0]},
+ 
  forge:{bpm:76,chords:[[45,52,60],[41,48,53],[43,50,58],[40,47,56]],melody:[69,0,0,65,0,64,0,0,65,0,69,0,0,72,0,0,70,0,67,0,0,65,0,0,68,0,71,0,64,0,0,0]},
  forgeFight:{bpm:144,chords:[[48,55,63],[44,51,60],[46,53,61],[43,50,59]],melody:[72,75,79,0,72,0,75,0,68,72,75,0,72,0,68,0,70,73,77,0,70,73,77,0,67,71,74,0,79,74,71,0]},
  forgeBoss:{bpm:150,chords:[[43,50,58],[39,46,55],[41,48,56],[38,45,54]],melody:[67,70,74,79,74,70,67,0,63,67,70,75,70,67,63,0,65,68,72,77,72,68,65,0,66,69,74,78,81,78,74,0]},
@@ -246,7 +248,7 @@ function scoreDrum(bus,t,strong){
 function scoreBeat(name,bus,t,i){
  const s=scores[name],q=30/s.bpm,j=i%8,ch=s.chords[Math.floor(i/8)%s.chords.length],n=s.melody[i%s.melody.length];
  name=name.replace(/Alt[12]$/,'');
- const quiet=name==='puzzle'||name==='defeat'||name==='village'||name==='water'||name==='forge',epic=name==='boss'||name==='fury'||name==='leviathan'||name==='forgeBoss',final=s.once;
+ const quiet=name==='puzzle'||name==='defeat'||name==='village'||name==='water'||name==='forge'||name==='prologue',epic=name==='boss'||name==='fury'||name==='leviathan'||name==='forgeBoss',final=s.once;
  if(j===0){
   for(const c of ch)scoreVoice(bus,t,c,quiet?q*7.8:q*7.5,quiet?.05:.052,'triangle',quiet?.32:.11,epic?850:1200);
   scoreVoice(bus,t,ch[0]-12,q*7.6,quiet?.07:.085,'sine',.12);
@@ -269,7 +271,7 @@ function scoreBeat(name,bus,t,i){
 }
 function desiredScore(){
  if(document.hidden||mode==='paused'||mode==='menu'||!world)return '';
- if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';
+ if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'combat':'prologue';
  if(room>=15){if(world.forgeBoss?.hp>0)return world.forgeBoss.state==='shift'?'':world.forgeBoss.phase===3?'fury':'forgeBoss';return world.enemies.some(e=>e.hp>0)?'forgeFight':'forge';}if(room>=7){if(mode==='reading')return 'water';if(world.waterBoss?.hp>0)return world.waterBoss.state==='shift'?'':world.waterBoss.phase===3?'fury':'leviathan';return world.enemies.some(e=>e.hp>0)?'waterFight':'water';}if(room>=5)return 'village';if(mode==='reading')return 'puzzle';
  if(room===4&&world.boss?.hp>0)return world.boss.state==='shift'?'':world.boss.phase===2?'fury':'boss';
  if(world.enemies.some(e=>e.hp>0)|| (room<4&&!world.cleared))return 'combat';
@@ -329,7 +331,7 @@ function burst(x,y,color,count=12){for(let i=0;i<count;i++){const a=rnd(0,TAU),s
 function hurt(source,amount=1){if(player.inv>0||mode!=='playing')return;hp=Math.max(0,hp-amount);player.inv=1.15;shake=5;flash=.18;sfx('hurt');burst(player.x,player.y,'#f17880',15);const d=Math.max(1,dist(player,source));move(player,(player.x-source.x)/d*18,(player.y-source.y)/d*18);if(hp<=0){stats.deaths++;finish(false);}}
 function heal(){if(mode!=='playing')return;if(potions<1){say('Aucune potion disponible.',2);return;}if(hp===5){say('Tes cœurs sont déjà pleins.',2);return;}potions--;hp=Math.min(5,hp+3);sfx('good');burst(player.x,player.y,'#8befc5',24);say('Potion : +3 cœurs maximum.',2);}
 function strikeTarget(e){const dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy),dot=(dx*player.fx+dy*player.fy)/Math.max(1,d);return d<=(e.r+29)&&(dot>-.18||d<e.r+10)&&!world.walls.some(b=>{for(let j=1;j<5;j++){let t=j/5;if(circleRect(player.x+dx*t,player.y+dy*t,1,b))return true;}return false;});}
-function attack(){if(mode!=='playing'||player.cd>0)return;if(room>=15){cinderAttack();return;}if(room>=7){waterAttack();return;}player.cd=.43;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;const d=Math.max(1,dist(player,e));move(e,(e.x-player.x)/d*10,(e.y-player.y)/d*10);sfx(e.type==='guard'?'guardHit':'hit');burst(e.x,e.y,e.type==='guard'?'#c3b6cf':'#85d8be',8);if(e.hp===0){stats.kills++;if(stats.kills%3===0)drop(e.x,e.y,'heart');else if(stats.kills%5===0)drop(e.x,e.y,'potion');}}
+function attack(){if(mode!=='playing'||player.cd>0)return;if(inPrologue()){proAttack();return;}if(room>=15){cinderAttack();return;}if(room>=7){waterAttack();return;}player.cd=.43;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;const d=Math.max(1,dist(player,e));move(e,(e.x-player.x)/d*10,(e.y-player.y)/d*10);sfx(e.type==='guard'?'guardHit':'hit');burst(e.x,e.y,e.type==='guard'?'#c3b6cf':'#85d8be',8);if(e.hp===0){stats.kills++;if(stats.kills%3===0)drop(e.x,e.y,'heart');else if(stats.kills%5===0)drop(e.x,e.y,'potion');}}
  const b=world.boss;if(b&&b.hp>0&&strikeTarget(b)){if(b.state==='recover'){b.hp=Math.max(0,b.hp-2);b.recoverHits=(b.recoverHits||0)+1;b.hit=.2;sfx('guardHit');burst(b.x,b.y,'#d4b7ff',18);shake=3;if(b.hp<=0){stats.kills++;burst(b.x,b.y,'#f8daa0',60);world.bullets=[];world.hazards=[];world.cleared=true;world.opened=true;say('Le Veilleur de nuit est vaincu ! Rejoins la porte de sortie au nord.',8);sfx('good');}else if(b.hp<=18&&b.phase===1){b.phase=2;b.state='shift';b.timer=2.8;b.shiftBurst=false;world.bullets=[];world.hazards=[];say('Phase II — le Veilleur de nuit libère sa colère !',5);sfx('transform');burst(b.x,b.y,'#caa4ff',35);}else if(b.recoverHits>=2){b.state='idle';b.timer=b.phase===1?1.2:.7;}}else {say('Son armure résiste. Attends qu’il soit vulnérable !',1.2);sfx('shield');}}
 }
 function puzzleSolved(){if(world.solved)return;world.solved=true;sfx('good');say('Le sceau ancien est brisé !',4);burst(W/2,50,'#f5d18b',25);}
@@ -337,8 +339,8 @@ function checkPlates(){return world.plates.every(p=>world.blocks.some(b=>b.gx===
 function resetBlocks(){for(const b of world.blocks){b.gx=b.ox;b.gy=b.oy;}if(blocked(player.x,player.y,player.r)){Object.assign(player,pt(9.5,10));}say('Les pierres ont repris leur place.',2);sfx('push');}
 function pushBlock(b){if(world.solved)return;const c=pt(b.gx,b.gy),dx=c.x-player.x,dy=c.y-player.y;let sx=0,sy=0;if(Math.abs(dx)>Math.abs(dy))sx=Math.sign(dx);else sy=Math.sign(dy);if(!sx&&!sy)return;const gx=b.gx+sx,gy=b.gy+sy, p=pt(gx,gy);if(gx<1||gx>18||gy<1||gy>10||world.blocks.some(o=>o!==b&&o.gx===gx&&o.gy===gy)||world.walls.some(w=>circleRect(p.x,p.y,11,w))){say('La pierre est bloquée. Le levier peut la remettre en place.',2.5);sfx('bad');return;}b.gx=gx;b.gy=gy;sfx('push');burst(c.x,c.y,'#9b9c9b',8);if(checkPlates())puzzleSolved();}
 function chestReady(){return room<4&&world.cleared&&(room===0||world.solved);}
-function nearest(){if(room>=15)return cinderNearby();if(room>=7)return waterNearby();if(room>=5)return world.objects.map(o=>({...o,ref:o})).filter(o=>dist(o,player)<29).sort((a,b)=>dist(a,player)-dist(b,player))[0];let a=[];for(const o of world.objects)a.push({...o,ref:o});for(const b of world.blocks)if(!world.solved)a.push({kind:'block',...pt(b.gx,b.gy),ref:b});if(chestReady()&&!world.chest)a.push({kind:'chest',...world.chestPos});a.push({kind:'door',...world.exit});return a.filter(o=>dist(o,player)<(o.kind==='door'?29:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
-function interact(){if(mode!=='playing')return;if(room>=15){cinderInteract();return;}if(room>=7){waterInteract();return;}if(room>=5){outsideInteract();return;}const o=nearest();if(!o){say('Approche-toi d’un objet, d’un coffre ou d’une porte.',1.8);return;}switch(o.kind){
+function nearest(){if(inPrologue())return proNearby();if(room>=15)return cinderNearby();if(room>=7)return waterNearby();if(room>=5)return world.objects.map(o=>({...o,ref:o})).filter(o=>dist(o,player)<29).sort((a,b)=>dist(a,player)-dist(b,player))[0];let a=[];for(const o of world.objects)a.push({...o,ref:o});for(const b of world.blocks)if(!world.solved)a.push({kind:'block',...pt(b.gx,b.gy),ref:b});if(chestReady()&&!world.chest)a.push({kind:'chest',...world.chestPos});a.push({kind:'door',...world.exit});return a.filter(o=>dist(o,player)<(o.kind==='door'?29:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
+function interact(){if(mode!=='playing')return;if(inPrologue()){proInteract();return;}if(room>=15){cinderInteract();return;}if(room>=7){waterInteract();return;}if(room>=5){outsideInteract();return;}const o=nearest();if(!o){say('Approche-toi d’un objet, d’un coffre ou d’une porte.',1.8);return;}switch(o.kind){
  case'tablet':readTablet(o);break;
  case'rune':if(world.solved){say('Le sceau est déjà brisé.',2);break;}if(o.id===sequence[world.progress]){world.progress++;sfx('good');say(runeNames[o.id]+' — '+world.progress+'/5',2);burst(o.x,o.y,runeColors[o.id],12);if(world.progress===sequence.length)puzzleSolved();}else{world.progress=0;sfx('bad');say('L’écho se dissipe. Recommence depuis le premier signe.',3);}break;
  case'block':pushBlock(o.ref);break;
@@ -372,16 +374,16 @@ function updateBoss(dt){const b=world.boss;if(!b||b.hp<=0)return;b.hit=Math.max(
  if(dist(b,player)<b.r+player.r-2&&b.state!=='recover'&&b.state!=='shift')hurt(b);
 }
 function update(dt){if(mode!=='playing')return;elapsed+=dt;gameTime+=dt;world.banner=Math.max(0,world.banner-dt);msgTime=Math.max(0,msgTime-dt);shake=Math.max(0,shake-dt*20);flash=Math.max(0,flash-dt);player.inv=Math.max(0,player.inv-dt);player.cd=Math.max(0,player.cd-dt);player.attack=Math.max(0,player.attack-dt);
- const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d','JoyRight'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a','JoyLeft')),dy=Number(has('ArrowDown','arrowdown','KeyS','s','JoyDown'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w','JoyUp'));if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*105*dt,dy*105*dt);player.walk+=dt*12;}else player.walk=0;
+ const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d','JoyRight'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a','JoyLeft')),dy=Number(has('ArrowDown','arrowdown','KeyS','s','JoyDown'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w','JoyUp'));if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*(room===PROLOGUE&&!proBandage?72:105)*dt,dy*(room===PROLOGUE&&!proBandage?72:105)*dt);player.walk+=dt*12;}else player.walk=0;
  if(has('Space',' '))attack();
- if(room>=15)cinderTick(dt);else if(room>=7)waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
+ if(room>=15&&!inPrologue())cinderTick(dt);else if(room>=7&&!inPrologue())waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
  if(room<5)waveCheck();if(mode!=='playing')return;updateBoss(dt);if(mode!=='playing')return;
  for(const b of world.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(blocked(b.x,b.y,b.r)||b.life<=0)b.life=0;else if(dist(b,player)<b.r+player.r){hurt(b);b.life=0;}}
  world.bullets=world.bullets.filter(b=>b.life>0);world.hazards=world.hazards.filter(h=>(h.life-=dt)>0);
  world.items=world.items.filter(it=>{it.age+=dt;if(dist(it,player)<15&&(it.kind!=='heart'||hp<5)){if(it.kind==='heart')hp=Math.min(5,hp+1);else potions++;sfx('good');burst(it.x,it.y,'#8fe6b3',9);return false;}return true;});
  for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*16;}particles=particles.filter(p=>p.life>0);updateHUD();
 }
-function updateHUD(force=false){if(!world)return;syncTools();if(room>=15){cinderHUD(force);return;}if(room>=7){waterHUD(force);return;}if(room>=5){outsideHUD(force);return;}const total=world.enemies.filter(e=>e.hp>0).length;let objective=room===4?(world.boss.hp>0?'Vaincre le Veilleur de nuit — phase '+world.boss.phase+'/2':'Rejoindre la sortie au nord'):world.chest?(world.opened?'Porte ouverte : rejoins la sortie au nord':'Utilise ta clé devant la porte au nord'):!world.cleared?'Élimine les créatures · '+total+' restantes · vague '+(world.wave+1)+'/2':room!==0&&!world.solved?['','Active les runes dans le bon ordre','Pousse les deux pierres sur les sceaux','Allume les cinq lanternes'][room]:'Ouvre le coffre au nord avec Interagir';
+function updateHUD(force=false){if(!world)return;syncTools();if(inPrologue()){proHUD(force);return;}if(room>=15){cinderHUD(force);return;}if(room>=7){waterHUD(force);return;}if(room>=5){outsideHUD(force);return;}const total=world.enemies.filter(e=>e.hp>0).length;let objective=room===4?(world.boss.hp>0?'Vaincre le Veilleur de nuit — phase '+world.boss.phase+'/2':'Rejoindre la sortie au nord'):world.chest?(world.opened?'Porte ouverte : rejoins la sortie au nord':'Utilise ta clé devant la porte au nord'):!world.cleared?'Élimine les créatures · '+total+' restantes · vague '+(world.wave+1)+'/2':room!==0&&!world.solved?['','Active les runes dans le bon ordre','Pousse les deux pierres sur les sceaux','Allume les cinq lanternes'][room]:'Ouvre le coffre au nord avec Interagir';
  let hint=msgTime>0?overlayText:room===4?'Évite les attaques rouges. Frappe le gardien quand il devient vert.':room===0?'Appuie sur Interagir près d’un objet.':room===1?'Lis la tablette gravée au sud pour découvrir l’ordre. Rune : '+world.progress+'/5.':room===2?'Interagir près du côté d’une pierre pour la pousser. Le levier permet de recommencer.':'Une inscription ancienne décrit le cercle.';
  const state=[hp,found,potions,fmt(elapsed),room,objective,hint].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('hearts').setAttribute('aria-label',hp+' cœurs sur 5');$('keys').textContent=found+' / 4';$('clock').textContent=fmt(elapsed);$('potions').textContent=String(potions);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map((_,i)=>'<span class="step '+(i<room?'done':i===room?'active':'')+'">'+(i<room?'✓':i+1)+'</span>').join('');}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
@@ -415,7 +417,7 @@ function drawPlayer(){const p=player,x=Math.round(p.x),y=Math.round(p.y),step=Ma
  // ochre scarf, teal tunic, silver sword
  rect(x-5,y+3,4,6+step,'#302a36');rect(x+1,y+3,4,6-step,'#302a36');rect(x-6,y-5,12,11,'#142e35');rect(x-5,y-5,10,9,'#4e9d94');rect(x-5,y-4,2,7,'#70c4ae');rect(x-5,y+1,10,2,'#9c784c');rect(x-1,y+1,3,2,'#f4d395');rect(x-6,y-10,12,6,'#533b39');rect(x-5,y-8,10,6,'#e4b895');rect(x-6,y-12,12,4,'#8e6350');rect(x-3,y-14,7,3,'#ad805e');if(p.fy<=.4){rect(x-3,y-7,1,2,'#28232d');rect(x+2,y-7,1,2,'#28232d');}rect(x-6,y-2,12,2,'#e0b35f');rect(x+(p.fx<0?4:-8),y-1,4,7,'#b18353');
  if(p.attack>0){let a=Math.atan2(p.fy,p.fx),r=24;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.lineCap='square';ctx.beginPath();ctx.arc(0,0,r,-.95,.95);ctx.strokeStyle='#fcdf9f';ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.arc(0,0,r-5,-.85,.85);ctx.strokeStyle='#e7f6de';ctx.lineWidth=2;ctx.stroke();rect(5,-1,19,3,'#dbe8e9');rect(4,-4,3,9,'#d4a867');ctx.restore();}
- else {let xx=x+(p.fx<-.2?-8:8);rect(xx-1,y-6,3,12,'#c3d5df');rect(xx-2,y+4,5,2,'#d9a662');rect(xx,y+6,1,4,'#84624b');}
+ else if(!inPrologue()||proSword){let xx=x+(p.fx<-.2?-8:8);rect(xx-1,y-6,3,12,'#c3d5df');rect(xx-2,y+4,5,2,'#d9a662');rect(xx,y+6,1,4,'#84624b');}
 }
 function drawEnemy(e){let x=Math.round(e.x),y=Math.round(e.y),hit=e.hit>0;ellipse(x,y+7,e.r+2,4,'#10101899');if(e.type==='slime'){let bob=Math.sin(e.phase)*2;rect(x-9,y-2+bob,18,8-bob,'#204b43');rect(x-7,y-7+bob,14,12-bob,hit?'#ffffff':'#589b75');rect(x-4,y-9+bob,8,3,'#83c896');rect(x-5,y-3,2,2,'#14252a');rect(x+3,y-3,2,2,'#14252a');rect(x-2,y+2,4,1,'#a4dcab');}
  else if(e.type==='bat'){let wing=Math.round(Math.sin(e.phase*2)*5);rect(x-4,y-6,8,12,hit?'#fff':'#8b6eab');rect(x-12,y-5-wing,8,4,'#5f4a81');rect(x-15,y-3-wing,5,3,'#7d639d');rect(x+4,y-5-wing,8,4,'#5f4a81');rect(x+10,y-3-wing,5,3,'#7d639d');rect(x-5,y-8,3,4,'#a293bb');rect(x+2,y-8,3,4,'#a293bb');rect(x-3,y-3,2,2,'#ffcbb3');rect(x+1,y-3,2,2,'#ffcbb3');}
@@ -431,7 +433,7 @@ function drawBoss(b){if(b.hp<=0)return;const x=b.x,groundY=b.y,shifting=b.state=
  ellipse(x,groundY+16,22,8,'#0c0c14b0');rect(x-16,y-9,32,24,'#231b31');rect(x-17,y-14,34,25,b.hit>0?'#f5dfff':green?'#578f83':b.phase===2?(shifting&&progress<.5?'#69627b':'#9162aa'):'#69627b');rect(x-18,y-16,9,12,'#aea0b1');rect(x+9,y-16,9,12,'#aea0b1');rect(x-10,y-20,20,19,'#33243f');rect(x-8,y-19,16,15,'#a79ab7');rect(x-14,y-26,6,12,'#d2b9a5');rect(x+8,y-26,6,12,'#d2b9a5');rect(x-9,y-10,18,5,'#2b1b36');rect(x-6,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x+2,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x-5,y+2,10,11,green?'#97efc4':'#c695d4');rect(x-2,y+5,4,5,green?'#e9ffe1':'#f8d8e9');rect(x-16,y+12,10,6,'#3b3048');rect(x+6,y+12,10,6,'#3b3048');if(green)label('VULNÉRABLE',x,y-31,'#a8f6c7',8);else if(shifting)label('PHASE II',x,y-31,'#f5b1d3',9);
 }
 function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
-function render(){if(!world)return;updateVillageMap();if(room>=15){cinderRender();return;}if(room>=7){waterRender();return;}if(room>=5){renderOutside();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
+function render(){if(!world)return;updateVillageMap();if(inPrologue()){proRender();return;}if(room>=15){cinderRender();return;}if(room>=7){waterRender();return;}if(room>=5){renderOutside();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
  for(const e of world.enemies)if(e.hp>0)drawEnemy(e);for(const h of world.hazards){ctx.globalAlpha=h.life/.4;circle(h.x,h.y,h.r,'#f8ac7133');circle(h.x,h.y,h.r,'#fac18a',true);ctx.globalAlpha=1;}if(world.boss)drawBoss(world.boss);for(const b of world.bullets){circle(b.x,b.y,5,'#cd8ce55a');circle(b.x,b.y,3,'#f5bdff');rect(b.x-1,b.y-1,2,2,'#fff3ed');}drawPlayer();for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  // dark edges and warm animated torchlight
  const vignette=ctx.createRadialGradient(W/2,H/2,90,W/2,H/2,280);vignette.addColorStop(0,'#08081002');vignette.addColorStop(1,'#05050f80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
@@ -454,9 +456,9 @@ function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='pla
 // V1.1 — Au-delà des murs. Les deux cartes partagent les commandes du donjon.
 const SAVE_KEY='donjon-oublie-v11';
 let quest=0,herbs=[],coins=0;
-function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=26&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
-function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,kills:stats.kills}));return true;}catch{return false;}}
-function continueGame(){const s=getSave();if(!s){start();return;}chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
+function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=28&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
+function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,proBandage,proSword,kills:stats.kills}));return true;}catch{return false;}}
+function continueGame(){const s=getSave();if(!s){start();return;}proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
 function outsideDialog(title,body,icon='✧',buttons=[['Continuer',resume,true]]){mode='reading';keysHeld.clear();$('pause').disabled=true;modal(title,body,buttons,'Le temps est suspendu · E ou Échap pour fermer',icon);$('overlay').classList.add('tablet-reading');}
 function enterOutside(i,from=0){
  room=i;world=makeRoom(0);Object.assign(world,{walls:[],enemies:[],objects:[],items:[],torches:[],cleared:true,solved:true,opened:true,banner:0});
@@ -839,7 +841,7 @@ function chapterTalk(id){
  if(id==='smith'){showTalk('smith','Je peux te préparer une potion pour 10 pièces. Les minerais de Cendralis m’intéressent aussi.',[['Acheter une potion · 10',()=>{if(coins>=10){coins-=10;potions++;saveCheckpoint();showTalk('smith','Voilà de quoi te soigner.',[['Merci.',closeTalk]]);}else showTalk('smith','Il te manque des pièces.',[['D’accord.',closeTalk]]);}],['Livrer les minerais',()=>{if(ore>=3&&!delivered){delivered=true;coins+=35;potions+=2;saveCheckpoint();showTalk('smith','Magnifique ! Voici 35 pièces et deux potions.',[['Merci.',closeTalk]]);}else showTalk('smith',delivered?'J’ai déjà reçu ton minerai.':'Il me faut trois fragments de minerai.',[['Je continue.',closeTalk]]);}],['À bientôt.',closeTalk]]);return true;}
  return false;
 }
-function journal(){if(mode!=='playing')return;outsideDialog('Journal de voyage',
+function journal(){if(mode!=='playing')return;if(inPrologue()){outsideDialog('Journal de voyage',proObjective()+'\nInventaire : '+(proSword?'épée du voyageur':'aucune arme')+' · '+(proBandage?'blessures pansées':'blessé'),'◇');return;}outsideDialog('Journal de voyage',
  (waterSeal?chapterObjective():'Retrouve les cinq sceaux. Explore les salles et parle aux habitants.')+'\n\nQuête secondaire : '+(delivered?'Minerais livrés ✓':'Minerais '+ore+'/3 à rapporter à Kael')+'\nInventaire : épée · '+(grapple?'grappin · ':'')+(ember?'cœur de braise · ':'')+potions+' potion(s) · '+coins+' pièces\nSceaux : '+(thirdSeal?3:waterSeal?2:room>=5?1:0)+'/5','✧');}
 function cinderEnemy(type,x,y){const t=forgeTypes[type];return {type,x,y,hp:t.hp,max:t.hp,r:t.r,speed:t.speed,state:'idle',timer:1.1,hit:0,angle:0,phase:0,stun:0};}
 function enterCinder(n,restoring=false){
@@ -927,6 +929,78 @@ function cinderRender(){const w=world,out=room<17;ctx.clearRect(0,0,W,H);rect(0,
 }
 function syncTools(){const h=document.querySelector('[data-action="hook"]'),e=document.querySelector('[data-action="ember"]');if(h)h.style.display=grapple?'':'none';if(e)e.style.display=ember?'':'none';}
 $('journal').onclick=journal;
+
+// PROLOGUE — Le réveil dans les ruines
+const PROLOGUE=27, PASSAGE=28;
+let proBandage=false, proSword=false;
+function inPrologue(){return room===PROLOGUE||room===PASSAGE;}
+function proObjective(){return room===PROLOGUE?(proBandage?'Trouve un passage hors du refuge':'Trouve de quoi soigner tes blessures'):!proSword?'Retrouve une arme':world.enemies.some(e=>e.hp>0)?'Repousse les créatures':'Rejoins la porte du donjon';}
+function enterPrologue(n,restoring=false){
+ room=n;world=makeRoom(0);Object.assign(world,{walls:[],objects:[],enemies:[],items:[],bullets:[],hazards:[],blocks:[],plates:[],cracked:[],statues:[],boss:null,banner:2.5,opened:false,cleared:false,solved:false});
+ const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra}),wall=(x,y,w,h)=>world.walls.push({x,y,w,h});
+ if(n===PROLOGUE){
+  wall(24,93,105,22);wall(183,24,24,112);wall(300,82,85,32);wall(300,184,100,24);
+  add('bed',82,216);if(!proBandage)add('bandage',153,69);add('memory',264,194);add('passage',432,49);
+  player={x:83,y:189,r:7,fx:0,fy:-1,attack:0,cd:0,inv:0,walk:0};
+  if(!restoring)hp=2;
+ }else{
+  wall(95,94,58,33);wall(327,94,58,33);wall(24,171,87,25);wall(369,171,87,25);
+  add('sword',240,171);add('inscription',81,53);add('exit',240,24);
+  if(proSword)proSpawn();
+  player={x:240,y:239,r:7,fx:0,fy:-1,attack:0,cd:0,inv:0,walk:0};
+ }
+ particles=[];shake=flash=0;msgTime=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';
+ saveCheckpoint();updateHUD(true);C.focus();
+ if(n===PROLOGUE&&!restoring)outsideDialog('Prologue · Le réveil','… Une goutte d’eau tombe sur ton visage. Tu reprends lentement conscience dans un refuge abandonné. Tu as perdu ton épée, tes souvenirs sont flous et chaque mouvement te coûte. Au loin, une cloche résonne.','☾');
+}
+function proSpawn(){world.enemies=[enemy('slime',5,2),enemy('slime',14,2)];world.enemies.forEach(e=>{e.speed=26;});}
+function proNearby(){return world.objects.filter(o=>!(o.kind==='sword'&&proSword)).filter(o=>dist(o,player)<(o.kind==='exit'?32:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
+function proInteract(){
+ const o=proNearby();if(!o){say('Approche-toi d’un objet pour l’examiner.',1.8);return;}
+ switch(o.kind){
+ case 'bed':say('Un vieux couchage. Qui t’a amené ici ?',2);break;
+ case 'bandage':proBandage=true;hp=Math.min(5,hp+2);world.objects=world.objects.filter(p=>p!==o);sfx('good');burst(o.x,o.y,'#b7e7c9',16);saveCheckpoint();outsideDialog('Premiers soins','Sous des étoffes poussiéreuses, tu trouves une trousse de soins. Tu panses tes blessures et retrouves quelques forces.','✚');break;
+ case 'memory':outsideDialog('Un souvenir fragmenté','Une voix traverse tes pensées : « Ne laisse personne réunir les cinq sceaux. » Puis le silence. Tu ignores encore qui t’a parlé.','◇');break;
+ case 'passage':if(!proBandage){say('Tu es encore trop faible. Il te faut des soins.',3);sfx('bad');return;}enterPrologue(PASSAGE);break;
+ case 'inscription':outsideDialog('Une inscription effacée','« À celui qui porte la lame, les portes de la nuit s’ouvriront. » Le reste du texte est illisible.','◇');break;
+ case 'sword':if(proSword)return;proSword=true;proSpawn();saveCheckpoint();sfx('good');burst(o.x,o.y,'#ffe6b0',35);outsideDialog('Épée du voyageur','Une lame oubliée repose sur le socle. Lorsque tu la saisis, une lueur traverse le métal. Le bruit attire deux créatures des ruines. Défends-toi !','⚔');$('overlay').classList.add('treasure-reveal');break;
+ case 'exit':if(!proSword||world.enemies.some(e=>e.hp>0)){say('La porte refuse de céder. Une menace rôde encore.',2);sfx('bad');return;}hp=5;potions=Math.max(potions,1);sfx('good');beginRoom(0);break;
+ }
+ updateHUD(true);
+}
+function proAttack(){
+ if(!proSword){if(msgTime<.2)say('Tu n’as pas encore d’épée.',1.5);return;}
+ player.cd=.43;player.attack=.21;sfx('attack');
+ for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.18;e.stun=.38;sfx('hit');burst(e.x,e.y,'#a8e4bc',9);if(!e.hp){stats.kills++;drop(e.x,e.y,'heart');}}
+ if(world.enemies.every(e=>e.hp<=0)&&!world.opened){world.opened=true;sfx('good');say('Les portes de la nuit s’ouvrent…',3);}
+}
+function proHUD(force){
+ const objective=proObjective(),hint=msgTime>0?overlayText:(room===PROLOGUE?'Refuge oublié · Prologue I/II':'Les ruines du seuil · Prologue II/II');
+ const k=[room,hp,potions,fmt(elapsed),objective,hint,proSword].join('|');if(k===hudCache&&!force)return;hudCache=k;
+ $('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('hearts').setAttribute('aria-label',hp+' cœurs sur 5');$('keys').textContent='0 / 4';$('potions').textContent=String(potions);$('clock').textContent=fmt(elapsed);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML='<span class="step '+(room===PROLOGUE?'active':'done')+'">I</span><span class="step '+(room===PASSAGE?'active':'')+'">II</span>';
+}
+function proRender(){
+ const refuge=room===PROLOGUE,w=world;ctx.clearRect(0,0,W,H);rect(0,0,W,H,'#151921');
+ for(let y=0;y<H;y+=24)for(let x=0;x<W;x+=24){let v=(x*19+y*13+room)%9;rect(x+1,y+1,22,22,v<4?'#303b3b':v<7?'#354343':'#293738');rect(x+2,y+2,20,1,'#59716b55');if(v===0){rect(x+5,y+12,5,1,'#51766b');rect(x+9,y+13,1,3,'#51766b');}}
+ for(let x=0;x<W;x+=24){rect(x,0,23,24,'#20292e');rect(x,3,23,4,'#59645e');rect(x,H-24,23,23,'#20292e');}rect(0,24,24,240,'#20292e');rect(W-24,24,24,240,'#20292e');
+ for(const b of w.walls){rect(b.x,b.y+3,b.w,b.h,'#171f26');rect(b.x,b.y,b.w,b.h-3,'#3b4548');rect(b.x,b.y,b.w,4,'#75837b');for(let y=b.y+11;y<b.y+b.h-3;y+=8)rect(b.x+2,y,b.w-4,1,'#2d3638');}
+ for(const [x,y] of [[43,48],[434,220],[271,43]]){glow(x,y,52,'#d7ad633b');rect(x-3,y+3,6,9,'#80674b');rect(x-3,y-4,6,9,'#ed923f');rect(x-2,y-8-Math.sin(gameTime*9+x)*3,4,9,'#ffe3a2');}
+ for(let i=0;i<14;i++){const x=28+(i*79)%424,y=28+(i*37+gameTime*13)%232;rect(x,y,1,3,'#97bab544');}
+ for(const o of w.objects){const {x,y}=o;
+ if(o.kind==='bed'){ellipse(x,y+5,23,9,'#142124');rect(x-22,y-12,44,24,'#624b3e');rect(x-20,y-10,40,20,'#897361');rect(x-17,y-8,12,16,'#c9bb9a');rect(x-3,y-8,22,16,'#53696a');rect(x-3,y-5,22,2,'#80958a');}
+ if(o.kind==='bandage'){glow(x,y,25,'#b6dad345');rect(x-12,y-8,24,16,'#8e795e');rect(x-10,y-6,20,12,'#c2af8c');rect(x-2,y-5,4,10,'#527d69');rect(x-5,y-2,10,4,'#527d69');}
+ if(o.kind==='memory'||o.kind==='inscription'){rect(x-12,y-14,24,22,'#697873');rect(x-10,y-12,20,2,'#9bafa3');label('◇',x,y+3,'#d6dac2',13);}
+ if(o.kind==='passage'){rect(x-15,y-20,30,34,'#1b2428');rect(x-16,y-20,32,5,'#8a9385');rect(x-16,y-16,5,30,'#67756c');rect(x+11,y-16,5,30,'#67756c');label('↑',x,y+4,'#e1d5b9',12);}
+ if(o.kind==='sword'){ellipse(x,y+7,17,5,'#1c2429');rect(x-14,y-4,28,12,'#566763');rect(x-12,y-6,24,5,'#879b88');if(!proSword){glow(x,y-8,38,'#f9d99b66');rect(x-2,y-26,4,22,'#dce9df');rect(x-5,y-8,10,3,'#e0ad64');rect(x-1,y-5,2,6,'#a77b51');label('✦',x+9,y-22,'#ffecb7',9);}}
+ }
+ if(!refuge){w.opened=proSword&&w.enemies.every(e=>e.hp<=0);drawDoor();}
+ for(const e of w.enemies)if(e.hp>0)drawEnemy(e);for(const it of w.items)drawItem(it);drawPlayer();
+ if(refuge&&!proBandage){const g=ctx.createRadialGradient(player.x,player.y,50,player.x,player.y,220);g.addColorStop(0,'#00000000');g.addColorStop(1,'#101019b0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+ for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
+ const o=proNearby();if(o&&mode==='playing'){let t={bed:'Examiner',bandage:'Se soigner',memory:'Examiner',passage:'Passer',sword:'Prendre',inscription:'Lire',exit:'Entrer'}[o.kind],x=clamp(o.x,45,435),y=clamp(o.y-21,45,265);rect(x-42,y-10,84,14,'#1c252be8');label('E · '+t,x,y,'#ffeac9',8);}
+ if(w.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,w.banner*2);rect(75,117,330,38,'#20282deb');label('PROLOGUE · '+(refuge?'I':'II'),240,130,'#cddccf',9);label(refuge?'Le réveil':'Les ruines du seuil',240,147,'#f2dfbd',14);ctx.globalAlpha=1;}
+ if(flash>0)rect(0,0,W,H,'#ff52651f');
+}
 
 menu();requestAnimationFrame(loop);
 </script>
