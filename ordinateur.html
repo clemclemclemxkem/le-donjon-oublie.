@@ -108,6 +108,7 @@ body.ed-reduced *,body.ed-reduced *::before,body.ed-reduced *::after{animation:n
 @media(orientation:landscape) and (max-height:540px){.mobile.ed-left .touch{flex-direction:column-reverse}.mobile.ed-big .touchact button{min-height:30px;font-size:11px}.mobile.ed-big .touchact button span{font-size:8px}}
 @media(orientation:landscape) and (max-height:540px){.mobile.ed-left .shell{grid-template-columns:142px minmax(0,1fr) 105px;grid-template-areas:"mast mast mast" "hud hud hud" "act arena joy" "status status status"}.mobile.ed-big .touchact button{min-height:45px}.mobile.ed-big .touchact .atk{min-height:47px}}
 
+.modal .final-author{color:#f6d69d;font:600 16px/1.45 Georgia,serif;margin:14px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -3165,7 +3166,7 @@ function finCineRender(){
  if(k==='credits'){
   rect(0,0,W,H,'#182a34');glow(240,75,105,'#f1d4a84a');circle(240,75,26,'#f4d7a2');for(let i=0;i<10;i++)artPoly([[i*63-30,180],[i*63+10,100+(i*19)%45],[i*63+65,180]],i%2?'#364c50':'#405957');rect(0,180,W,108,'#385948');
   for(let i=0;i<45;i++)rect((i*79+t*6)%W,40+(i*37)%175,2,1,'#e7d8ab80');
-  const pages=[['LE DONJON OUBLIÉ','Les Cinq Sceaux'],['UN ROYAUME LIBÉRÉ','Les gardiens n’ont pas été oubliés.'],['LE DERNIER SERMENT','Sélénor repose désormais dans le Puits.'],['FIN','Merci d’avoir joué.']];const page=pages[Math.min(3,Math.floor(t/5.75))];label(page[0],240,112,'#fff0cf',19);label(page[1],240,137,'#e6dcc0',11);label('Temps : '+fmt(elapsed),240,184,'#f0e2c8',10);label('Créatures vaincues : '+stats.kills,240,200,'#f0e2c8',10);ashCineCaption('GÉNÉRIQUE','Un jeu d’aventure · Le Donjon oublié');return;
+  const pages=[['LE DONJON OUBLIÉ','Les Cinq Sceaux'],['UN ROYAUME LIBÉRÉ','Les gardiens n’ont pas été oubliés.'],['LE DERNIER SERMENT','Sélénor repose désormais dans le Puits.'],['FIN','Merci d’avoir joué.']];const page=pages[Math.min(3,Math.floor(t/5.75))];label(page[0],240,112,'#fff0cf',19);label(page[1],240,137,'#e6dcc0',11);if(page[0]==='FIN')label('Réalisé par Clement ❤️',240,160,'#f6d69d',14);label('Temps : '+fmt(elapsed),240,184,'#f0e2c8',10);label('Créatures vaincues : '+stats.kills,240,200,'#f0e2c8',10);ashCineCaption('GÉNÉRIQUE','Un jeu d’aventure · Le Donjon oublié');return;
  }
 }
 function finCineFinish(k){
@@ -3256,7 +3257,7 @@ function edReport(from='pause'){
  for(let i=0;i<15;i++){const [name,yes]=list[i]||['',false];const item=document.createElement('div');item.className=yes?'ed-earned':'';item.textContent=yes?'✓ '+name:'◇ Succès à découvrir';grid.append(item);}
  m.append(grid);if(m.insertBefore)m.insertBefore(grid,m.children[3]);
 }
-function edEndModal(){mode='won';$('pause').disabled=true;modal('LE DONJON OUBLIÉ · FIN','Vaelorn a retrouvé le soleil. Sélénor gardera le Puits pour l’éternité.',[['Retrouver les habitants',resume,true],['Bilan de l’aventure',()=>edReport('won'),false],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills+' · Défaites : '+edDeaths,'✧');}
+function edEndModal(){mode='won';$('pause').disabled=true;modal('LE DONJON OUBLIÉ · FIN','Vaelorn a retrouvé le soleil. Sélénor gardera le Puits pour l’éternité.',[['Retrouver les habitants',resume,true],['Bilan de l’aventure',()=>edReport('won'),false],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills+' · Défaites : '+edDeaths,'✧');const credit=document.createElement('p');credit.className='final-author';credit.textContent='Réalisé par Clement ❤️';$('overlay').children[0].append(credit);}
 function edFinishRecord(){if(edVictory)return;edVictory=true;edRecord.won=true;if(edHeroic)edRecord.heroic=true;if(elapsed>0&&(!edRecord.best||elapsed<edRecord.best))edRecord.best=elapsed;edWrite(ED_PROGRESS,edRecord);saveCheckpoint();}
 function edResetRun(){edSecrets=edDamage=edPotions=edDeaths=0;edVisited=[];edVictory=false;edDeathsFX=[];}
 function edRestore(s){edHeroic=!!s.edHeroic;edSecrets=(Number(s.edSecrets)||0)&31;edDamage=Number(s.edDamage)||0;edPotions=Number(s.edPotions)||0;edDeaths=Number(s.edDeaths)||0;edVisited=Array.isArray(s.edVisited)?[...new Set(s.edVisited.filter(x=>Number.isInteger(x)&&x>=0&&x<=75))]:[];edVictory=!!s.edVictory;edDeathsFX=[];}
