@@ -170,3 +170,14 @@
 - Cinq salles, trois énigmes, trois types d’ennemis et boss final à deux phases.
 - Bande-son adaptative, version tactile et clavier.
 - Archive jouable dans v1-0/.
+
+## V4.0 — Édition définitive
+
+- Finition graphique : motifs de sols régionaux, éclairages des torches, détails des maisons, particules, silhouettes d'impact et effets de disparition.
+- Thème du héros, motif de Benjos et reprises dans le combat final et le générique ; correction du changement automatique de variations musicales.
+- Portrait d'Aethron pendant la révélation et mouvement de caméra pendant les adieux.
+- Trois profils indépendants ; le profil 1 conserve les anciennes sauvegardes.
+- Réglages persistants des musiques, bruitages, ambiance, détails, secousses et commandes tactiles.
+- Manette à disposition standard ; clavier, souris et tactile conservés.
+- Carnet de succès, bilan de partie, cinq souvenirs cachés optionnels et mode héroïque après le générique.
+- Histoire principale et solutions des énigmes inchangées.
