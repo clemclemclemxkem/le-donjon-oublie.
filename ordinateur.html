@@ -83,7 +83,7 @@ button{border-color:#675d63;background:linear-gradient(145deg,#303648,#222737);c
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V2.5</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V2.5.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -158,7 +158,7 @@ function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy
 function start(){analyticsStart(false);loreClues=0;loreWitness=loreSeen=false;truthSceneIndex=-1;eclipseFlags=truthStage=0;prism=fifthSeal=creatorFound=false;shadowStage=shadowClues=shadowRescue=shadowFlowers=shadowSide=0;shadowIntro=shadowCache=false;solarys=fourthSeal=aethronMet=false;solMode='warm';palaceFlags=0;nightStage=0;frostStage=frostClues=frostRescued=frostFlowers=frostSide=0;frostIntro=frostPalaceSeen=false;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('legend-story','truth-reveal','hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V2.5 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V2.5.1 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){pendingStrike=null;mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){pendingStrike=null;$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -490,7 +490,7 @@ function enterOutside(i,from=0){
   add('npc',150,216,{id:'smith',name:'Kael',color:'#b5a26f'});
   add('npc',330,216,{id:'benjos',name:'Benjos',color:'#37958f'});
   add('trail',432,150,{name:'Sentier des brumes'});
-  add('sign',240,196,{name:'Panneau du village'});
+  add('sign',240,196,{name:'Vaelorn'});
   player={x:from===6?400:240,y:from===47?215:from===33?67:from===6?150:244,r:7,fx:0,fy:-1,attack:0,cd:0,inv:0,walk:0};
  }else{
   world.houses=[];
@@ -594,7 +594,7 @@ function outsideInteract(){
  if(o.kind==='loreRecord'){loreRead(o);return;}if(o.kind==='shadowTrail'&&fourthSeal){enterShadow(47,false,5);return;}if(o.kind==='frostTrail'&&nightStage===4){enterFrost(33,false,5);return;}if(nightOutside(o))return;if(o.kind==='cinderTrail'){if(chapter<2){say('Parle d’abord à Benjos.',2);return;}enterCinder(15);return;}if(o.kind==='trail'){enterOutside(6,5);return;}if(o.kind==='village'){enterOutside(5,6);return;}
  if(o.kind==='herb'){if(quest===0){say('Lyss, au village, saurait sûrement reconnaître cette plante.',3);return;}herbs.push(o.id);world.objects=world.objects.filter(a=>a!==o.ref);sfx('good');burst(o.x,o.y,'#cdf6a0',15);say('Lueur des bois : '+herbs.length+'/3',3);saveCheckpoint();return;}
  if(o.kind==='gate'){if(waterSeal){outsideDialog('Le Sanctuaire pacifié','Néréos repose désormais en paix. Le prochain chemin conduira vers la Forge maudite.','≋');return;}outsideDialog('Le Sanctuaire englouti','La porte s’ouvre sous l’effet du premier sceau. Le royaume des marées t’attend !','≋',[['Entrer dans le sanctuaire',()=>enterWater(0),true],['Plus tard',resume,false]]);return;}
- if(o.kind==='sign'){outsideDialog(o.name,room===5?'À l’est : le Sentier des brumes. Au centre : le puits de Vaelorn. Parle aux habitants pour apprendre ce qui se passe dans le royaume.':'À l’ouest : Vaelorn. À l’est : le Sanctuaire englouti. Trois lueurs des bois poussent dans les clairières.','◇');return;}
+ if(o.kind==='sign'){if(room===5){say('Vaelorn',2);return;}outsideDialog(o.name,'À l’ouest : Vaelorn. À l’est : le Sanctuaire englouti. Trois lueurs des bois poussent dans les clairières.','◇');return;}
  if(o.kind==='npc'){speakToNpc(o.id);return;}
 }
 function outsideHUD(force){const objective=waterSeal?chapterObjective():quest===0?'Parle à Lyss, l’herboriste':quest===1?(herbs.length<3?'Lueurs des bois : '+herbs.length+'/3':'Rapporte les plantes à Lyss'):'Explore le monde · Quête terminée ✓';const hint=msgTime>0?overlayText:'Pièces : '+coins+' · '+(room===5?'Sentier à l’est':'Village à l’ouest · Sanctuaire à l’est')+' · Sauvegarde automatique';
@@ -639,7 +639,7 @@ function renderOutside(){
   else if(o.kind==='loreRecord'){loreDrawRecord(o);}
   else if(o.kind==='herb'){const bob=Math.sin(gameTime*3+o.id)*2;rect(x-1,y-1,2,8,'#c8dc85');rect(x-5,y-3+bob,5,4,'#b4e69c');rect(x+1,y-5+bob,5,4,'#e0f8b9');label('✦',x,y-10+bob,'#ddffc2',9);}
   else if(o.kind==='gate'){rect(x-17,y-29,34,47,'#53666b');rect(x-11,y-23,22,36,'#193c46');rect(x-9,y+6,18,3,'#699d9f');label('≋',x,y-11,'#b1e5d9',17);}
-  else if(o.kind==='shadowTrail'){rect(x-13,y-12,26,22,'#504067');label('↓',x,y+3,'#ecdbff',14);label('NOCTHARYN',x,y-16,'#e0c8ff',9);}else if(o.kind==='frostTrail'){rect(x-13,y-12,26,22,'#476b84');label('↑',x,y+3,'#e5faff',14);label('NIVARETH',x,y+21,'#e0f6ff',9);}else if(o.kind==='sign'){rect(x-2,y-2,4,13,'#4b392e');rect(x-10,y-9,20,11,'#946e45');rect(x-7,y-6,14,1,'#e0be86');}
+  else if(o.kind==='shadowTrail'){rect(x-13,y-12,26,22,'#504067');label('↓',x,y+3,'#ecdbff',14);label('NOCTHARYN',x,y-16,'#e0c8ff',9);}else if(o.kind==='frostTrail'){rect(x-13,y-12,26,22,'#476b84');label('↑',x,y+3,'#e5faff',14);label('NIVARETH',x,y+21,'#e0f6ff',9);}else if(o.kind==='sign'){rect(x-2,y-2,4,13,'#4b392e');rect(x-10,y-9,20,11,'#946e45');rect(x-7,y-6,14,1,'#e0be86');if(room===5)label('VAELORN',x,y-12,'#f3dbb3',9);}
   else{rect(x-12,y-10,24,18,'#5d694e');label(o.kind==='village'?'←':'→',x,y+2,'#f5e5ab',12);}
  }
  if(room===5&&waterSeal){for(let i=0;i<18;i++){let x=(i*67+gameTime*6)%W,y=(i*41+gameTime*9)%H;rect(x,y,1,1,thirdSeal?'#ffe4a0':'#b59a8a');}if(chapter>=2){glow(420,238,25,'#ffc07955');label('CENDRALIS',420,222,'#ffdea6',8);}}drawPlayer();for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
@@ -2036,7 +2036,7 @@ const shadowMusic=[
 ];for(const [name,bpm,chords,m] of shadowMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8).map(n=>n?n-5:0)]};soundPalettes[name]={lead:name==='shadowFight'?'triangle':'sine',pad:name==='shadowGate'?'sawtooth':'triangle',cut:name==='shadowFight'?1380:790,attack:name==='shadowFight'?.025:.17,echo:.095,bell:true,drums:name==='shadowFight',brass:name==='shadowGate'};}
 ambientProfiles.shadow={filter:460,gain:.05,event:[2,5]};
 
-// V2.5 — The Eclipse Sanctuary. Durable progression, reversible phase geometry.
+// V2.5.1 — The Eclipse Sanctuary. Durable progression, reversible phase geometry.
 let eclipseFlags=0,prism=false,fifthSeal=false,truthStage=0,creatorFound=false;
 const EC={gallery:1,mirrors:2,warden:4,prism:8,maze:16,braze:32,frost:64,hook:128,altar:256,boss:512};
 const ecNames=['Vestibule des disparus','Galerie des silhouettes','Chambre des reflets','Crypte du gardien','Reliquaire de l’éclipse','Labyrinthe des deux mondes','Autel des quatre reliques','Cœur de l’éclipse','Sanctuaire du cinquième sceau'];
@@ -2249,7 +2249,7 @@ const ecMusic=[
  ['aethronTruth',58,[[36,43,51],[37,44,52],[35,42,50],[32,39,47]],[60,0,0,61,0,0,64,0,59,0,0,63,0,0,56,0]]
 ];for(const [name,bpm,chords,m] of ecMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8).map(n=>n?n-7:0)]};const fight=['eclipseFight','velkor','nyxar1','nyxar2','nyxar3'].includes(name);soundPalettes[name]={lead:name==='nyxar3'?'square':fight?'triangle':'sine',pad:name==='eclipseOther'?'sine':fight?'sawtooth':'triangle',cut:fight?1350:690,attack:fight?.035:.18,echo:.095,bell:true,drums:fight,brass:name.startsWith('nyxar')||name==='aethronTruth'};}
 function ecScore(){const b=world.bossE;if(b?.hp)return b.state==='shift'?'':b.mini?'velkor':'nyxar'+b.phase;if(world.enemies.some(e=>e.hp))return 'eclipseFight';return world.stage===8?'eclipseSeal':world.dimension?'eclipseOther':[2,5,6].includes(world.stage)?'eclipsePuzzle':'eclipseTemple';}
-// V2.5 — Les chroniques de Sélénor : enquête, cinématique et point de reprise.
+// V2.5.1 — Les chroniques de Sélénor : enquête, cinématique et point de reprise.
 let loreClues=0,loreWitness=false,loreSeen=false,legendIndex=0,legendClock=0,legendAuto=true,truthSceneIndex=-1;
 npcTitles.soren='Soren · Messager';npcVoices.soren=184;
 const loreActive=()=>fifthSeal&&truthStage>=3&&!loreSeen;

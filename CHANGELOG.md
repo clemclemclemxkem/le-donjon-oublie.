@@ -1,5 +1,8 @@
 # Le Donjon oublié — Historique
 
+## V2.5.1 — Panneau de Vaelorn
+- Le panneau du village affiche uniquement son nom, sans indication ni fenêtre de lecture.
+
 ## V2.5 — La légende de Sélénor
 - Enquête jouable après la révélation d’Aethron, nouveaux vestiges à découvrir, dialogue avec Soren.
 - Cinématique illustrée de Benjos en quatre tableaux animés, thème musical original, lecture automatique ou manuelle.
