@@ -1,5 +1,18 @@
 # Le Donjon oublié — Historique
 
+## V2.4 — Le Sanctuaire de l’Éclipse
+- Neuf salles, trois énigmes, Prisme d’Éclipse et alternance entre les dimensions.
+- Velkor et Nyxar : combats inédits, trois phases pour Nyxar, transformations et neuf attaques.
+- Suite de l’histoire, dix ambiances musicales et découverte d’une nouvelle quête.
+- Versions PC et mobile, sauvegardes compatibles ; aucun accès de test ni photo personnelle dans la version publique.
+
+## V2.3.1 — Contrôles
+- Les objets acquis restent accessibles dans toutes les régions.
+
+## V2.3 — Noctharyn
+- Nouvelle région, village, cimetière, marais, quête principale et quête secondaire.
+- Nouvelles créatures, lanternes et ambiance musicale propre à la région.
+
 ## V2.2.1 — Vaelkris, le roi aux neuf attaques
 - Trois attaques distinctes par phase, enchaînements variables, transitions conservées.
 - Stalactites, sceptre, murs mobiles, pièges, reflets, rafales et combos.
