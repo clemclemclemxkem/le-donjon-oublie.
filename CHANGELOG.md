@@ -1,5 +1,13 @@
 # Le Donjon oublié — Historique
 
+## V2.7 — La Renaissance de Sélénor
+- Refuge, soin de Benjos, libération des habitants et de Kael.
+- Draeven : deux phases, cinq types d’attaques, changement de phase animé.
+- Vaelorn libérée, retour à Cendralis et restauration jouable au moyen des objets déjà acquis.
+- Cinématique de renaissance, nouvelle lame bleue et or, portée accrue, écho spectral toutes les quatre secondes.
+- Sept nouvelles musiques originales ; sauvegardes rétrocompatibles, versions téléphone et ordinateur.
+- La confrontation finale avec Aethron est réservée au prochain chapitre.
+
 ## V2.6 — Le Champ des serments
 - Nouvelle quête scénarisée à Cendralis avec Ilyan, le médaillon des gardiens et des souvenirs à découvrir.
 - Quatre zones : archives, champ de bataille, mémorial et Vaelorn occupée.
