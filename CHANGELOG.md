@@ -1,5 +1,12 @@
 # Le Donjon oublié — Historique
 
+## V2.5 — La légende de Sélénor
+- Enquête jouable après la révélation d’Aethron, nouveaux vestiges à découvrir, dialogue avec Soren.
+- Cinématique illustrée de Benjos en quatre tableaux animés, thème musical original, lecture automatique ou manuelle.
+- Ambiance de Vaelorn modifiée, thème de recherche des vestiges, progression conservée dans le journal et les sauvegardes.
+- Easter egg public : avatar pixel art original, aucune photo personnelle.
+- L’histoire s’arrête après la cinématique ; la recherche de la lame est réservée à la suite.
+
 ## V2.4 — Le Sanctuaire de l’Éclipse
 - Neuf salles, trois énigmes, Prisme d’Éclipse et alternance entre les dimensions.
 - Velkor et Nyxar : combats inédits, trois phases pour Nyxar, transformations et neuf attaques.
