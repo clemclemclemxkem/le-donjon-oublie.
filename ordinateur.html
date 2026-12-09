@@ -83,7 +83,7 @@ button{border-color:#675d63;background:linear-gradient(145deg,#303648,#222737);c
 </head>
 <body>
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V2.5.1</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition ordinateur · V2.6</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0 · R</div></div>
 </section>
@@ -155,10 +155,10 @@ function makeRoom(i){
 }
 function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};if(i>0){hp=Math.min(5,hp+1);if(i===4){hp=5;potions=Math.max(potions,1);}}
  particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();if(mode!=='menu')saveCheckpoint();}
-function start(){analyticsStart(false);loreClues=0;loreWitness=loreSeen=false;truthSceneIndex=-1;eclipseFlags=truthStage=0;prism=fifthSeal=creatorFound=false;shadowStage=shadowClues=shadowRescue=shadowFlowers=shadowSide=0;shadowIntro=shadowCache=false;solarys=fourthSeal=aethronMet=false;solMode='warm';palaceFlags=0;nightStage=0;frostStage=frostClues=frostRescued=frostFlowers=frostSide=0;frostIntro=frostPalaceSeen=false;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
+function start(){analyticsStart(false);ashFlags=ashMemories=0;ashStory='';loreClues=0;loreWitness=loreSeen=false;truthSceneIndex=-1;eclipseFlags=truthStage=0;prism=fifthSeal=creatorFound=false;shadowStage=shadowClues=shadowRescue=shadowFlowers=shadowSide=0;shadowIntro=shadowCache=false;solarys=fourthSeal=aethronMet=false;solMode='warm';palaceFlags=0;nightStage=0;frostStage=frostClues=frostRescued=frostFlowers=frostSide=0;frostIntro=frostPalaceSeen=false;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){const el=$('overlay');el.classList.remove('legend-story','truth-reveal','hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V2.5.1 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V2.6 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){pendingStrike=null;mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
 function resume(){pendingStrike=null;$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
@@ -308,7 +308,7 @@ function scoreBeat(name,bus,t,i){
 }
 function desiredScore(){
  if(document.hidden||mode==='paused'||mode==='menu'||!world)return '';
- if(mode==='legend')return 'selenorLegend';if(truthSceneIndex>=0)return 'aethronTruth';if(mode==='opening')return 'prologue';if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';if(inEclipse())return ecScore();if(room===5&&fifthSeal&&truthStage>=1)return 'vaelornUnease';if(room===5&&fifthSeal&&truthStage===0)return 'aethronTruth';if(room===6&&loreActive())return 'loreSearch';if(inShadow())return mode==='playing'&&world.enemies.some(e=>e.hp&&dist(e,player)<90)?'shadowFight':shadowMusic[world.stage][0];if(inPalace()){if(world.king?.hp>0)return world.king.state==='shift'?'':world.king.phase===3?'vaelkris3':world.king.phase===2?'vaelkris2':'vaelkris';if(world.guardian?.hp>0)return 'orvyss';if(mode==='reading'&&room===39)return '';return world.enemies.some(e=>e.hp&&dist(e,player)<90)?'palaceFight':room===46?'palaceSeal':[41,43,44].includes(room)?'palacePuzzle':'palace';}if(inFrost())return world.frostBoss?.hp>0?'frostBoss':mode==='playing'&&world.enemies.some(e=>e.hp>0&&dist(e,player)<100)?'frostFight':room===34?'frostVillage':room===36?'frostCave':room===38?'frostPalace':'frostTrail';if(inNight())return world.nightBoss?.hp>0?(world.nightBoss.state==='shift'?'':world.nightBoss.phase===2?'fury':'boss'):world.enemies.some(e=>e.hp>0)?'combat':'ruins';if(room===5&&nightActive())return 'ruins';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'prologueFight':'prologue';
+ if(mode==='ashCine')return ashScore();if(inAsh()&&mode!=='won'&&mode!=='lost')return ashScore();if(mode==='legend')return 'selenorLegend';if(truthSceneIndex>=0)return 'aethronTruth';if(mode==='opening')return 'prologue';if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';if(inEclipse())return ecScore();if(room===5&&fifthSeal&&truthStage>=1)return 'vaelornUnease';if(room===5&&fifthSeal&&truthStage===0)return 'aethronTruth';if(room===6&&loreActive())return 'loreSearch';if(inShadow())return mode==='playing'&&world.enemies.some(e=>e.hp&&dist(e,player)<90)?'shadowFight':shadowMusic[world.stage][0];if(inPalace()){if(world.king?.hp>0)return world.king.state==='shift'?'':world.king.phase===3?'vaelkris3':world.king.phase===2?'vaelkris2':'vaelkris';if(world.guardian?.hp>0)return 'orvyss';if(mode==='reading'&&room===39)return '';return world.enemies.some(e=>e.hp&&dist(e,player)<90)?'palaceFight':room===46?'palaceSeal':[41,43,44].includes(room)?'palacePuzzle':'palace';}if(inFrost())return world.frostBoss?.hp>0?'frostBoss':mode==='playing'&&world.enemies.some(e=>e.hp>0&&dist(e,player)<100)?'frostFight':room===34?'frostVillage':room===36?'frostCave':room===38?'frostPalace':'frostTrail';if(inNight())return world.nightBoss?.hp>0?(world.nightBoss.state==='shift'?'':world.nightBoss.phase===2?'fury':'boss'):world.enemies.some(e=>e.hp>0)?'combat':'ruins';if(room===5&&nightActive())return 'ruins';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'prologueFight':'prologue';
  if(room===15||room===16)return world.enemies.some(e=>e.hp>0)?'cinderFight':room===15?'cinder':'ruins';if(room>=17){if(world.forgeBoss?.hp>0)return world.forgeBoss.state==='shift'?'':world.forgeBoss.phase===3?'forgeFury':'forgeBoss';return mode==='reading'?'forge':world.enemies.some(e=>e.hp>0)?'forgeFight':'forge';}if(room>=7){if(mode==='reading')return 'water';if(world.waterBoss?.hp>0)return world.waterBoss.state==='shift'?'':world.waterBoss.phase===3?'waterFury':'leviathan';return world.enemies.some(e=>e.hp>0)?'waterFight':'water';}if(room===6)return 'forest';if(room===5)return 'village';if(mode==='reading')return 'puzzle';
  if(room===4&&world.boss?.hp>0)return world.boss.state==='shift'?'':world.boss.phase===2?'fury':'boss';
  if(world.enemies.some(e=>e.hp>0)|| (room<4&&!world.cleared))return 'combat';
@@ -338,7 +338,7 @@ function music(){
  }
 }
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'♫ Son':'♪ Muet';$('sound').setAttribute('aria-pressed',String(audioOn));if(audioOn){initAudio();if(master)master.gain.value=.30;}else if(master)master.gain.value=0;};$('pause').onclick=pause;
-function down(e){if(mode==='legend'){legendKey(e);return;}if(mode==='reading'&&truthSceneIndex>=0){if(!e.repeat&&['enter',' ','e','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();truthNext();}return;}if(mode==='opening'){if(!e.repeat){const key=e.key.toLowerCase();if(['enter',' ','e','arrowright'].includes(key)){e.preventDefault();openingNext();}else if(key==='arrowleft'){e.preventDefault();openingBack();}else if(key==='escape'){e.preventDefault();menu();}}return;}if(mode==='dialogue'){talkKey(e);return;}let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='KeyF'||k.toLowerCase()==='f')useHook();if(code==='KeyG'||k.toLowerCase()==='g')useEmber();if(code==='KeyJ'||k.toLowerCase()==='j')journal();if(code==='KeyT'||k.toLowerCase()==='t')toggleSolarys();if(code==='KeyC'||k.toLowerCase()==='c')castSolarys();if(code==='KeyV'||k.toLowerCase()==='v')ecToggle();if(code==='Space'||k===' ')requestStrike();}}
+function down(e){if(mode==='ashCine'){ashCineKey(e);return;}if(mode==='legend'){legendKey(e);return;}if(mode==='reading'&&truthSceneIndex>=0){if(!e.repeat&&['enter',' ','e','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();truthNext();}return;}if(mode==='opening'){if(!e.repeat){const key=e.key.toLowerCase();if(['enter',' ','e','arrowright'].includes(key)){e.preventDefault();openingNext();}else if(key==='arrowleft'){e.preventDefault();openingBack();}else if(key==='escape'){e.preventDefault();menu();}}return;}if(mode==='dialogue'){talkKey(e);return;}let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='KeyF'||k.toLowerCase()==='f')useHook();if(code==='KeyG'||k.toLowerCase()==='g')useEmber();if(code==='KeyJ'||k.toLowerCase()==='j')journal();if(code==='KeyT'||k.toLowerCase()==='t')toggleSolarys();if(code==='KeyC'||k.toLowerCase()==='c')castSolarys();if(code==='KeyV'||k.toLowerCase()==='v')ecToggle();if(code==='Space'||k===' ')requestStrike();}}
 function up(e){keysHeld.delete(e.code);keysHeld.delete(e.key.toLowerCase());}
 // Clic gauche sur le terrain : même attaque et même délai que la barre espace.
 C.addEventListener('pointerdown',e=>{
@@ -354,7 +354,7 @@ document.querySelectorAll('[data-hold]').forEach(b=>{const key=b.dataset.hold;b.
 
 
 
-function solidRects(includeBlocks=true){const a=world.walls.slice();if(inEclipse())a.push(...ecSolids());if(inShadow())a.push(...shadowSolids());if(inPalace())a.push(...palaceSolids());if(room>=7){for(const b of world.cracked)if(b.hp>0)a.push({x:b.x-13,y:b.y-13,w:26,h:26});for(const s of world.statues)a.push({x:s.x-10,y:s.y-10,w:20,h:20});}if(includeBlocks)for(const b of world.blocks)a.push({x:b.gx*T+2,y:b.gy*T+2,w:T-4,h:T-4});return a;}
+function solidRects(includeBlocks=true){const a=world.walls.slice();if(inAsh())a.push(...ashSolids());if(inEclipse())a.push(...ecSolids());if(inShadow())a.push(...shadowSolids());if(inPalace())a.push(...palaceSolids());if(room>=7){for(const b of world.cracked)if(b.hp>0)a.push({x:b.x-13,y:b.y-13,w:26,h:26});for(const s of world.statues)a.push({x:s.x-10,y:s.y-10,w:20,h:20});}if(includeBlocks)for(const b of world.blocks)a.push({x:b.gx*T+2,y:b.gy*T+2,w:T-4,h:T-4});return a;}
 function circleRect(x,y,r,b){const dx=x-clamp(x,b.x,b.x+b.w),dy=y-clamp(y,b.y,b.y+b.h);return dx*dx+dy*dy<r*r;}
 function blocked(x,y,r,blocks=true){if(x-r<24||x+r>W-24||y-r<24||y+r>H-24)return true;return solidRects(blocks).some(b=>circleRect(x,y,r,b));}
 function move(ent,dx,dy,blocks=true){let moved=false;if(!blocked(ent.x+dx,ent.y,ent.r,blocks)){ent.x+=dx;moved=true;}if(!blocked(ent.x,ent.y+dy,ent.r,blocks)){ent.y+=dy;moved=true;}return moved;}
@@ -365,7 +365,7 @@ function heal(){if(mode!=='playing')return;if(potions<1){say('Aucune potion disp
 function strikeTarget(e){const dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy),dot=(dx*player.fx+dy*player.fy)/Math.max(1,d);return d<=(e.r+29)&&(dot>-.18||d<e.r+10)&&!world.walls.some(b=>{for(let j=1;j<5;j++){let t=j/5;if(circleRect(player.x+dx*t,player.y+dy*t,1,b))return true;}return false;});}
 let pendingStrike=null;
 function requestStrike(){if(mode!=='playing')return;if(player.cd>0){pendingStrike={player,until:gameTime+.22};return;}pendingStrike=null;attack();}
-function attack(){if(mode!=='playing'||player.cd>0)return;if(inEclipse()){ecAttack();return;}if(inShadow()){shadowAttack();return;}if(inPalace()){palaceAttack();return;}if(inFrost()){frostAttack();return;}if(inNight()){nightAttack();return;}if(inPrologue()){proAttack();return;}if(room>=15){cinderAttack();return;}if(room>=7){waterAttack();return;}player.cd=.43;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;const d=Math.max(1,dist(player,e));move(e,(e.x-player.x)/d*10,(e.y-player.y)/d*10);sfx(e.type==='guard'?'guardHit':'hit');burst(e.x,e.y,e.type==='guard'?'#c3b6cf':'#85d8be',8);if(e.hp===0){stats.kills++;if(stats.kills%3===0)drop(e.x,e.y,'heart');else if(stats.kills%5===0)drop(e.x,e.y,'potion');}}
+function attack(){if(mode!=='playing'||player.cd>0)return;if(inAsh()){ashAttack();return;}if(inEclipse()){ecAttack();return;}if(inShadow()){shadowAttack();return;}if(inPalace()){palaceAttack();return;}if(inFrost()){frostAttack();return;}if(inNight()){nightAttack();return;}if(inPrologue()){proAttack();return;}if(room>=15){cinderAttack();return;}if(room>=7){waterAttack();return;}player.cd=.43;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;const d=Math.max(1,dist(player,e));move(e,(e.x-player.x)/d*10,(e.y-player.y)/d*10);sfx(e.type==='guard'?'guardHit':'hit');burst(e.x,e.y,e.type==='guard'?'#c3b6cf':'#85d8be',8);if(e.hp===0){stats.kills++;if(stats.kills%3===0)drop(e.x,e.y,'heart');else if(stats.kills%5===0)drop(e.x,e.y,'potion');}}
  const b=world.boss;if(b&&b.hp>0&&strikeTarget(b)){if(b.state==='recover'){b.hp=Math.max(0,b.hp-2);b.recoverHits=(b.recoverHits||0)+1;b.hit=.2;sfx('guardHit');burst(b.x,b.y,'#d4b7ff',18);shake=3;if(b.hp<=0){stats.kills++;burst(b.x,b.y,'#f8daa0',60);world.bullets=[];world.hazards=[];world.cleared=true;world.opened=true;say('Le Veilleur de nuit est vaincu ! Rejoins la porte de sortie au nord.',8);sfx('good');}else if(b.hp<=18&&b.phase===1){b.phase=2;b.state='shift';b.timer=2.8;b.shiftBurst=false;world.bullets=[];world.hazards=[];say('Phase II — le Veilleur de nuit libère sa colère !',5);sfx('transform');burst(b.x,b.y,'#caa4ff',35);}else if(b.recoverHits>=2){b.state='idle';b.timer=b.phase===1?1.2:.7;}}else {say('Son armure résiste. Attends qu’il soit vulnérable !',1.2);sfx('shield');}}
 }
 function puzzleSolved(){if(world.solved)return;world.solved=true;sfx('good');say('Le sceau ancien est brisé !',4);burst(W/2,50,'#f5d18b',25);}
@@ -373,8 +373,8 @@ function checkPlates(){return world.plates.every(p=>world.blocks.some(b=>b.gx===
 function resetBlocks(){for(const b of world.blocks){b.gx=b.ox;b.gy=b.oy;}if(blocked(player.x,player.y,player.r)){Object.assign(player,pt(9.5,10));}say('Les pierres ont repris leur place.',2);sfx('push');}
 function pushBlock(b){if(world.solved)return;const c=pt(b.gx,b.gy),dx=c.x-player.x,dy=c.y-player.y;let sx=0,sy=0;if(Math.abs(dx)>Math.abs(dy))sx=Math.sign(dx);else sy=Math.sign(dy);if(!sx&&!sy)return;const gx=b.gx+sx,gy=b.gy+sy, p=pt(gx,gy);if(gx<1||gx>18||gy<1||gy>10||world.blocks.some(o=>o!==b&&o.gx===gx&&o.gy===gy)||world.walls.some(w=>circleRect(p.x,p.y,11,w))){say('La pierre est bloquée. Le levier peut la remettre en place.',2.5);sfx('bad');return;}b.gx=gx;b.gy=gy;sfx('push');burst(c.x,c.y,'#9b9c9b',8);if(checkPlates())puzzleSolved();}
 function chestReady(){return room<4&&world.cleared&&(room===0||world.solved);}
-function nearest(){if(inEclipse())return ecNearby();if(inShadow())return shadowNearby();if(inPalace())return pNearby();if(inFrost())return frostNearby();if(inNight())return nightNearby();if(inPrologue())return proNearby();if(room>=15)return cinderNearby();if(room>=7)return waterNearby();if(room>=5)return world.objects.map(o=>({...o,ref:o})).filter(o=>dist(o,player)<29).sort((a,b)=>dist(a,player)-dist(b,player))[0];let a=[];for(const o of world.objects)a.push({...o,ref:o});for(const b of world.blocks)if(!world.solved)a.push({kind:'block',...pt(b.gx,b.gy),ref:b});if(chestReady()&&!world.chest)a.push({kind:'chest',...world.chestPos});a.push({kind:'door',...world.exit});return a.filter(o=>dist(o,player)<(o.kind==='door'?29:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
-function interact(){if(mode!=='playing')return;if(inEclipse()){ecInteract();return;}if(inShadow()){shadowInteract();return;}if(inPalace()){palaceInteract();return;}if(inFrost()){frostInteract();return;}if(inNight()){nightInteract();return;}if(inPrologue()){proInteract();return;}if(room>=15){cinderInteract();return;}if(room>=7){waterInteract();return;}if(room>=5){outsideInteract();return;}const o=nearest();if(!o){say('Approche-toi d’un objet, d’un coffre ou d’une porte.',1.8);return;}switch(o.kind){
+function nearest(){if(inAsh())return ashNearby();if(inEclipse())return ecNearby();if(inShadow())return shadowNearby();if(inPalace())return pNearby();if(inFrost())return frostNearby();if(inNight())return nightNearby();if(inPrologue())return proNearby();if(room>=15)return cinderNearby();if(room>=7)return waterNearby();if(room>=5)return world.objects.map(o=>({...o,ref:o})).filter(o=>dist(o,player)<29).sort((a,b)=>dist(a,player)-dist(b,player))[0];let a=[];for(const o of world.objects)a.push({...o,ref:o});for(const b of world.blocks)if(!world.solved)a.push({kind:'block',...pt(b.gx,b.gy),ref:b});if(chestReady()&&!world.chest)a.push({kind:'chest',...world.chestPos});a.push({kind:'door',...world.exit});return a.filter(o=>dist(o,player)<(o.kind==='door'?29:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
+function interact(){if(mode==='ashCine'){ashCineFinish();return;}if(mode!=='playing')return;if(inAsh()){ashInteract();return;}if(inEclipse()){ecInteract();return;}if(inShadow()){shadowInteract();return;}if(inPalace()){palaceInteract();return;}if(inFrost()){frostInteract();return;}if(inNight()){nightInteract();return;}if(inPrologue()){proInteract();return;}if(room>=15){cinderInteract();return;}if(room>=7){waterInteract();return;}if(room>=5){outsideInteract();return;}const o=nearest();if(!o){say('Approche-toi d’un objet, d’un coffre ou d’une porte.',1.8);return;}switch(o.kind){
  case'tablet':readTablet(o);break;
  case'rune':if(world.solved){say('Le sceau est déjà brisé.',2);break;}if(o.id===sequence[world.progress]){world.progress++;sfx('good');say(runeNames[o.id]+' — '+world.progress+'/5',2);burst(o.x,o.y,runeColors[o.id],12);if(world.progress===sequence.length)puzzleSolved();}else{world.progress=0;sfx('bad');say('L’écho se dissipe. Recommence depuis le premier signe.',3);}break;
  case'block':pushBlock(o.ref);break;
@@ -411,14 +411,14 @@ function update(dt){if(mode!=='playing')return;analyticsTick(dt);elapsed+=dt;gam
  const has=(...v)=>v.some(k=>keysHeld.has(k));let dx=Number(has('ArrowRight','arrowright','KeyD','d','JoyRight'))-Number(has('ArrowLeft','arrowleft','KeyA','KeyQ','q','a','JoyLeft')),dy=Number(has('ArrowDown','arrowdown','KeyS','s','JoyDown'))-Number(has('ArrowUp','arrowup','KeyW','KeyZ','z','w','JoyUp'));if(inPalace()||inFrost()){if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;}if(inPalace())palaceMove(dx,dy,dt);else frostMove(dx,dy,dt);}else if(dx||dy){const d=Math.hypot(dx,dy);dx/=d;dy/=d;player.fx=dx;player.fy=dy;move(player,dx*(room===PROLOGUE&&!proBandage?72:inShadow()?shadowSpeed():105)*dt,dy*(room===PROLOGUE&&!proBandage?72:inShadow()?shadowSpeed():105)*dt);player.walk+=dt*12;}else player.walk=0;
  if(pendingStrike&&(pendingStrike.player!==player||gameTime>pendingStrike.until))pendingStrike=null;
  if(has('Space',' ','MouseAttack')||pendingStrike){if(player.cd<=0){pendingStrike=null;attack();}}
- if(inEclipse())ecTick(dt);else if(inShadow())shadowTick(dt);else if(inPalace())palaceTick(dt);else if(inFrost())frostTick(dt);else if(inNight())nightTick(dt);else if(room>=15&&!inPrologue())cinderTick(dt);else if(room>=7&&!inPrologue())waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
+ if(inAsh())ashTick(dt);else if(inEclipse())ecTick(dt);else if(inShadow())shadowTick(dt);else if(inPalace())palaceTick(dt);else if(inFrost())frostTick(dt);else if(inNight())nightTick(dt);else if(room>=15&&!inPrologue())cinderTick(dt);else if(room>=7&&!inPrologue())waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
  if(room<5)waveCheck();if(mode!=='playing')return;updateBoss(dt);if(mode!=='playing')return;
  for(const b of world.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(blocked(b.x,b.y,b.r)||b.life<=0)b.life=0;else if(dist(b,player)<b.r+player.r){hurt(b);b.life=0;}}
  world.bullets=world.bullets.filter(b=>b.life>0);world.hazards=world.hazards.filter(h=>(h.life-=dt)>0);
  world.items=world.items.filter(it=>{it.age+=dt;if(dist(it,player)<15&&(it.kind!=='heart'||hp<5)){if(it.kind==='heart')hp=Math.min(5,hp+1);else potions++;sfx('good');burst(it.x,it.y,'#8fe6b3',9);return false;}return true;});
  for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*16;}particles=particles.filter(p=>p.life>0);updateHUD();
 }
-function updateHUD(force=false){if(!world)return;syncTools();if(inEclipse()){ecHUD(force);return;}if(inShadow()){shadowHUD(force);return;}if(inPalace()){palaceHUD(force);return;}if(inFrost()){frostHUD(force);return;}if(inNight()){nightHUD(force);return;}if(inPrologue()){proHUD(force);return;}if(room>=15){cinderHUD(force);return;}if(room>=7){waterHUD(force);return;}if(room>=5){outsideHUD(force);return;}const total=world.enemies.filter(e=>e.hp>0).length;let objective=room===4?(world.boss.hp>0?'Vaincre le Veilleur de nuit — phase '+world.boss.phase+'/2':'Rejoindre la sortie au nord'):world.chest?(world.opened?'Porte ouverte : rejoins la sortie au nord':'Utilise ta clé devant la porte au nord'):!world.cleared?'Élimine les créatures · '+total+' restantes · vague '+(world.wave+1)+'/2':room!==0&&!world.solved?['','Explore la chambre des échos','Explore le sanctuaire des poids','Explore le cercle des veilleurs'][room]:'Ouvre le coffre au nord avec Interagir';
+function updateHUD(force=false){if(!world)return;syncTools();if(inAsh()){ashHUD(force);return;}if(inEclipse()){ecHUD(force);return;}if(inShadow()){shadowHUD(force);return;}if(inPalace()){palaceHUD(force);return;}if(inFrost()){frostHUD(force);return;}if(inNight()){nightHUD(force);return;}if(inPrologue()){proHUD(force);return;}if(room>=15){cinderHUD(force);return;}if(room>=7){waterHUD(force);return;}if(room>=5){outsideHUD(force);return;}const total=world.enemies.filter(e=>e.hp>0).length;let objective=room===4?(world.boss.hp>0?'Vaincre le Veilleur de nuit — phase '+world.boss.phase+'/2':'Rejoindre la sortie au nord'):world.chest?(world.opened?'Porte ouverte : rejoins la sortie au nord':'Utilise ta clé devant la porte au nord'):!world.cleared?'Élimine les créatures · '+total+' restantes · vague '+(world.wave+1)+'/2':room!==0&&!world.solved?['','Explore la chambre des échos','Explore le sanctuaire des poids','Explore le cercle des veilleurs'][room]:'Ouvre le coffre au nord avec Interagir';
  let hint=msgTime>0?overlayText:room===4?'Évite les attaques rouges. Frappe le gardien quand il devient vert.':room===0?'Appuie sur Interagir près d’un objet.':room===1?'Observe les inscriptions et le décor.':room===2?'Observe les pierres et les inscriptions.':'Observe les inscriptions et le décor.';
  const state=[hp,found,potions,fmt(elapsed),room,objective,hint].join('|');if(!force&&hudCache===state)return;hudCache=state;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('hearts').setAttribute('aria-label',hp+' cœurs sur 5');$('keys').textContent=found+' / 4';$('clock').textContent=fmt(elapsed);$('potions').textContent=String(potions);$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=names.map((_,i)=>'<span class="step '+(i<room?'done':i===room?'active':'')+'">'+(i<room?'✓':i+1)+'</span>').join('');}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
@@ -438,7 +438,7 @@ function drawObject(o){const {x,y}=o;ellipse(x,y+8,12,4,'#10101888');
 function drawPlate(p){const {x,y}=pt(p.gx,p.gy),on=world.blocks.some(b=>b.gx===p.gx&&b.gy===p.gy);rect(x-11,y-11,22,22,'#151c21');rect(x-9,y-9,18,18,on?'#729f76':'#a88048');rect(x-7,y-7,14,14,on?'#426e55':'#534334');label('◇',x,y+4,on?'#c4ffba':'#ffe3a6',15);}
 function drawBlock(b){const {x,y}=pt(b.gx,b.gy),on=world.plates.some(p=>p.gx===b.gx&&p.gy===b.gy);rect(x-10,y-8,22,21,'#12141c');rect(x-10,y-11,20,20,on?'#668a72':'#6c7777');rect(x-9,y-10,18,3,'#b4c1b4');rect(x-9,y-7,3,15,'#8a998d');rect(x+6,y-7,3,15,'#424e4e');rect(x-7,y+6,14,2,'#3e474d');label('◆',x,y+3,on?'#ddffc0':'#c3c8b6',10);}
 function drawItem(o){let y=o.y+Math.sin(gameTime*4+o.x)*2,x=o.x;ellipse(x,o.y+6,6,2,'#10101888');if(o.kind==='heart'){rect(x-5,y-5,4,3,'#ff8a91');rect(x+1,y-5,4,3,'#ff8a91');rect(x-5,y-2,10,3,'#e85e72');rect(x-3,y+1,6,2,'#e85e72');rect(x-1,y+3,2,2,'#ff9ea0');}else{rect(x-2,y-7,4,3,'#e3bd78');rect(x-4,y-4,8,8,'#a3bfce');rect(x-3,y-1,6,4,'#70e9b1');rect(x-2,y-3,1,3,'#f2ffdf');}}
-function drawPlayer(){artHero();}
+function drawPlayer(){artHero();ashCarry();}
 function drawEnemy(e){artEnemy(e);}
 function drawBoss(b){if(b.hp<=0)return;const x=b.x,groundY=b.y,shifting=b.state==='shift',progress=shifting?clamp(1-b.timer/2.8,0,1):0,y=groundY-(shifting?Math.sin(Math.PI*progress)*19:0),green=b.state==='recover',warning=b.state==='warn';
  if(shifting){
@@ -450,7 +450,7 @@ function drawBoss(b){if(b.hp<=0)return;const x=b.x,groundY=b.y,shifting=b.state=
  ellipse(x,groundY+16,22,8,'#0c0c14b0');rect(x-16,y-9,32,24,'#231b31');rect(x-17,y-14,34,25,b.hit>0?'#f5dfff':green?'#578f83':b.phase===2?(shifting&&progress<.5?'#69627b':'#9162aa'):'#69627b');rect(x-18,y-16,9,12,'#aea0b1');rect(x+9,y-16,9,12,'#aea0b1');rect(x-10,y-20,20,19,'#33243f');rect(x-8,y-19,16,15,'#a79ab7');rect(x-14,y-26,6,12,'#d2b9a5');rect(x+8,y-26,6,12,'#d2b9a5');rect(x-9,y-10,18,5,'#2b1b36');rect(x-6,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x+2,y-9,4,2,green?'#adffe2':'#ff9f8c');rect(x-5,y+2,10,11,green?'#97efc4':'#c695d4');rect(x-2,y+5,4,5,green?'#e9ffe1':'#f8d8e9');rect(x-16,y+12,10,6,'#3b3048');rect(x+6,y+12,10,6,'#3b3048');if(green)label('VULNÉRABLE',x,y-31,'#a8f6c7',8);else if(shifting)label('PHASE II',x,y-31,'#f5b1d3',9);
 }
 function glow(x,y,r,color){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
-function render(){if(!world)return;updateVillageMap();if(inEclipse()){ecRender();return;}if(inShadow()){shadowRender();return;}if(inPalace()){palaceRender();return;}if(inFrost()){frostRender();return;}if(inNight()){nightRender();return;}if(inPrologue()){proRender();return;}if(room>=15){cinderRender();return;}if(room>=7){waterRender();return;}if(room>=5){renderOutside();nightVillageFX();truthVillageFX();loreForestFX();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
+function render(){if(!world)return;updateVillageMap();if(inAsh()){ashRender();return;}if(inEclipse()){ecRender();return;}if(inShadow()){shadowRender();return;}if(inPalace()){palaceRender();return;}if(inFrost()){frostRender();return;}if(inNight()){nightRender();return;}if(inPrologue()){proRender();return;}if(room>=15){cinderRender();return;}if(room>=7){waterRender();return;}if(room>=5){renderOutside();nightVillageFX();truthVillageFX();loreForestFX();return;}ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.round(rnd(-shake,shake)),Math.round(rnd(-shake,shake)));ctx.drawImage(floorCanvas,0,0);drawDoor();for(const p of world.plates)drawPlate(p);for(const o of world.objects)drawObject(o);if(chestReady()||world.chest)drawChest(world.chestPos,world.chest);for(const b of world.blocks)drawBlock(b);for(const it of world.items)drawItem(it);
  for(const e of world.enemies)if(e.hp>0)drawEnemy(e);for(const h of world.hazards){ctx.globalAlpha=h.life/.4;circle(h.x,h.y,h.r,'#f8ac7133');circle(h.x,h.y,h.r,'#fac18a',true);ctx.globalAlpha=1;}if(world.boss)drawBoss(world.boss);for(const b of world.bullets){circle(b.x,b.y,5,'#cd8ce55a');circle(b.x,b.y,3,'#f5bdff');rect(b.x-1,b.y-1,2,2,'#fff3ed');}drawPlayer();for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  // dark edges and warm animated torchlight
  const vignette=ctx.createRadialGradient(W/2,H/2,90,W/2,H/2,280);vignette.addColorStop(0,'#08081002');vignette.addColorStop(1,'#05050f80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
@@ -469,15 +469,15 @@ function render(){if(!world)return;updateVillageMap();if(inEclipse()){ecRender()
  if(room===4&&world.boss.hp>0){const b=world.boss;rect(126,255,228,23,'#15121fef');label('LE VEILLEUR DE NUIT · '+b.phase+'/2',240,264,'#dec0df',8);rect(138,269,204,5,'#4e304a');rect(138,269,204*b.hp/b.max,5,b.phase===2?'#c08be3':'#dc869b');}
  if(world.banner>0&&mode==='playing'){ctx.globalAlpha=Math.min(1,world.banner*2);rect(62,111,356,46,'#151522e8');rect(62,111,356,1,'#af8a59');rect(62,156,356,1,'#af8a59');label('SALLE '+(room+1)+' / 5',240,126,'#e2ba79',9);label(names[room],240,144,'#f0e5cd',14);ctx.globalAlpha=1;}
 }
-function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;else if(mode==='dialogue')talkTick(dt);else if(mode==='legend')legendTick(dt);music();render();requestAnimationFrame(loop);}
+function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='playing')update(dt);else if(mode==='menu')gameTime+=dt;else if(mode==='dialogue')talkTick(dt);else if(mode==='legend')legendTick(dt);else if(mode==='ashCine')ashCineTick(dt);music();render();requestAnimationFrame(loop);}
 // V1.1 — Au-delà des murs. Les deux cartes partagent les commandes du donjon.
 const SAVE_KEY='donjon-oublie-v11';
 let quest=0,herbs=[],coins=0;
-function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=61&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
-function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,proBandage,proSword,nightStage,frostStage,frostClues,frostRescued,frostFlowers,frostSide,frostIntro,frostPalaceSeen,solarys,solMode,fourthSeal,palaceFlags,aethronMet,shadowStage,shadowClues,shadowRescue,shadowFlowers,shadowSide,shadowIntro,shadowCache,eclipseFlags,prism,fifthSeal,truthStage,creatorFound,loreClues,loreWitness,loreSeen,kills:stats.kills}));return true;}catch{return false;}}
-function continueGame(){const s=getSave();if(!s){start();return;}analyticsStart(true);loreClues=(s.loreClues||0)&3;loreWitness=!!s.loreWitness;loreSeen=!!s.loreSeen;truthSceneIndex=-1;eclipseFlags=s.eclipseFlags||0;prism=!!s.prism;fifthSeal=!!s.fifthSeal;truthStage=s.truthStage||0;creatorFound=!!s.creatorFound;shadowStage=s.shadowStage||0;shadowClues=s.shadowClues||0;shadowRescue=s.shadowRescue||0;shadowFlowers=s.shadowFlowers||0;shadowSide=s.shadowSide||0;shadowIntro=!!s.shadowIntro;shadowCache=!!s.shadowCache;nightStage=s.nightStage||0;solarys=!!s.solarys;solMode=s.solMode==='cold'?'cold':'warm';fourthSeal=!!s.fourthSeal;palaceFlags=s.palaceFlags||0;aethronMet=!!s.aethronMet;frostStage=s.frostStage||0;frostClues=s.frostClues||0;frostRescued=s.frostRescued||0;frostFlowers=s.frostFlowers||0;frostSide=s.frostSide||0;frostIntro=!!s.frostIntro;frostPalaceSeen=!!s.frostPalaceSeen;proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=53)enterEclipse(s.room,true);else if(s.room>=47)enterShadow(s.room,true);else if(s.room>=39)enterPalace(s.room,true);else if(s.room>=33)enterFrost(s.room,true);else if(s.room>=29)enterNight(s.room,true);else if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
+function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=65&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
+function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,proBandage,proSword,nightStage,frostStage,frostClues,frostRescued,frostFlowers,frostSide,frostIntro,frostPalaceSeen,solarys,solMode,fourthSeal,palaceFlags,aethronMet,shadowStage,shadowClues,shadowRescue,shadowFlowers,shadowSide,shadowIntro,shadowCache,eclipseFlags,prism,fifthSeal,truthStage,creatorFound,loreClues,loreWitness,loreSeen,ashFlags,ashMemories,kills:stats.kills}));return true;}catch{return false;}}
+function continueGame(){const s=getSave();if(!s){start();return;}analyticsStart(true);ashFlags=s.ashFlags||0;ashMemories=(s.ashMemories||0)&3;ashStory='';loreClues=(s.loreClues||0)&3;loreWitness=!!s.loreWitness;loreSeen=!!s.loreSeen;truthSceneIndex=-1;eclipseFlags=s.eclipseFlags||0;prism=!!s.prism;fifthSeal=!!s.fifthSeal;truthStage=s.truthStage||0;creatorFound=!!s.creatorFound;shadowStage=s.shadowStage||0;shadowClues=s.shadowClues||0;shadowRescue=s.shadowRescue||0;shadowFlowers=s.shadowFlowers||0;shadowSide=s.shadowSide||0;shadowIntro=!!s.shadowIntro;shadowCache=!!s.shadowCache;nightStage=s.nightStage||0;solarys=!!s.solarys;solMode=s.solMode==='cold'?'cold':'warm';fourthSeal=!!s.fourthSeal;palaceFlags=s.palaceFlags||0;aethronMet=!!s.aethronMet;frostStage=s.frostStage||0;frostClues=s.frostClues||0;frostRescued=s.frostRescued||0;frostFlowers=s.frostFlowers||0;frostSide=s.frostSide||0;frostIntro=!!s.frostIntro;frostPalaceSeen=!!s.frostPalaceSeen;proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=62)enterAsh(s.room,true);else if(s.room>=53)enterEclipse(s.room,true);else if(s.room>=47)enterShadow(s.room,true);else if(s.room>=39)enterPalace(s.room,true);else if(s.room>=33)enterFrost(s.room,true);else if(s.room>=29)enterNight(s.room,true);else if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
 function outsideDialog(title,body,icon='✧',buttons=[['Continuer',resume,true]]){mode='reading';keysHeld.clear();$('pause').disabled=true;modal(title,body,buttons,'Le temps est suspendu · E ou Échap pour fermer',icon);$('overlay').classList.add('tablet-reading');}
-function enterOutside(i,from=0){
+function enterOutside(i,from=0){if(i===5&&ashFound()){enterAsh(65,false,from);return;}
  room=i;world=makeRoom(0);Object.assign(world,{walls:[],enemies:[],objects:[],items:[],torches:[],cleared:true,solved:true,opened:true,banner:0});
  const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra});
  const wall=(x,y,w,h)=>world.walls.push({x,y,w,h});
@@ -604,7 +604,7 @@ function drawHouse(h){artHouse(h);}
 // V1.3 — mini-carte d'Vaelorn, dérivée des coordonnées réelles du village.
 const villageMap=$('villageMap'),villageMapCanvas=$('villageMapCanvas'),villageMapCtx=villageMapCanvas.getContext('2d');
 let villageMapVisible=false,villageMapCache='';
-function updateVillageMap(){if(room===48&&world&&player){shadowMiniMap();return;}if(room===5)shadowMapTitle(false);
+function updateVillageMap(){if(room===65&&world&&player){ashMiniMap();return;}if(room===48&&world&&player){shadowMiniMap();return;}if(room===5)shadowMapTitle(false);
  const visible=room===5&&!!world&&!!player;
  if(visible!==villageMapVisible){villageMapVisible=visible;villageMap.hidden=!visible;$('steps').hidden=visible;}
  if(!visible){villageMapCache='';return;}
@@ -724,7 +724,7 @@ function waterInteract(target=null){
  }
 }
 let hookReady=0;
-function useHook(){if(mode!=='playing'||room<7||!grapple)return;if(inEclipse()){ecHook();return;}if(inShadow()){say('Aucun anneau à portée.',1.5);return;}if(inPalace()){say('Aucun anneau à portée.',1.5);return;}if(inFrost()){say('Aucun anneau à portée.',1.5);return;}if(inNight()){nightHook();return;}if(room>=15){cinderHook();return;}if(gameTime<hookReady){say('Grappin en recharge.',1);return;}const w=world,b=w.waterBoss;if(b&&b.hp>0&&b.phase>=2&&b.state==='recover'&&!b.hooked&&dist(b,player)<170){hookReady=gameTime+1.5;b.hooked=true;b.timer=3.15;grappleLine={x:b.x,y:b.y,t:.5};sfx('push');burst(b.x,b.y,'#ffe3a3',24);say('Carapace arrachée !',2);return;}const o=waterNearby();if(o&&(o.kind==='statue'||o.kind==='anchor')){hookReady=gameTime+1.5;waterInteract(o);}else say('Aucune cible de grappin à portée.',1.5);}
+function useHook(){if(mode!=='playing'||room<7||!grapple)return;if(inAsh()){ashHook();return;}if(inEclipse()){ecHook();return;}if(inShadow()){say('Aucun anneau à portée.',1.5);return;}if(inPalace()){say('Aucun anneau à portée.',1.5);return;}if(inFrost()){say('Aucun anneau à portée.',1.5);return;}if(inNight()){nightHook();return;}if(room>=15){cinderHook();return;}if(gameTime<hookReady){say('Grappin en recharge.',1);return;}const w=world,b=w.waterBoss;if(b&&b.hp>0&&b.phase>=2&&b.state==='recover'&&!b.hooked&&dist(b,player)<170){hookReady=gameTime+1.5;b.hooked=true;b.timer=3.15;grappleLine={x:b.x,y:b.y,t:.5};sfx('push');burst(b.x,b.y,'#ffe3a3',24);say('Carapace arrachée !',2);return;}const o=waterNearby();if(o&&(o.kind==='statue'||o.kind==='anchor')){hookReady=gameTime+1.5;waterInteract(o);}else say('Aucune cible de grappin à portée.',1.5);}
 function waterAttack(){
  player.cd=.43;player.attack=.21;sfx('attack');const w=world;
  for(const b of w.cracked){if(b.hp>0&&strikeTarget({...b,r:13})){b.hp--;sfx('hit');burst(b.x,b.y,'#a9e0db',12);}}
@@ -926,8 +926,8 @@ function chapterTalk(id){
  if(id==='smith'){showTalk('smith','Je peux te préparer une potion pour 10 pièces. Les minerais de Cendralis m’intéressent aussi.',[['Acheter une potion · 10',()=>{if(coins>=10){coins-=10;potions++;saveCheckpoint();showTalk('smith','Voilà de quoi te soigner.',[['Merci.',closeTalk]]);}else showTalk('smith','Il te manque des pièces.',[['D’accord.',closeTalk]]);}],['Livrer les minerais',()=>{if(ore>=3&&!delivered){delivered=true;coins+=35;potions+=2;saveCheckpoint();showTalk('smith','Magnifique ! Voici 35 pièces et deux potions.',[['Merci.',closeTalk]]);}else showTalk('smith',delivered?'J’ai déjà reçu ton minerai.':'Il me faut trois fragments de minerai.',[['Je continue.',closeTalk]]);}],['À bientôt.',closeTalk]]);return true;}
  return false;
 }
-function journal(){if(mode!=='playing')return;if(inEclipse()){ecJournal();return;}if(inShadow()){shadowJournal();return;}if(inPalace()){palaceJournal();return;}if(inFrost()){frostJournal();return;}if(inPrologue()){outsideDialog('Journal de voyage',proObjective()+'\nInventaire : '+(proSword?'épée du voyageur':'aucune arme')+' · '+(proBandage?'blessures pansées':'blessé'),'◇');return;}outsideDialog('Journal de voyage',
- (waterSeal?chapterObjective():'Retrouve les cinq sceaux. Explore les salles et parle aux habitants.')+(fifthSeal&&truthStage>=3?'\n\nEnquête : '+((loreClues&1?1:0)+(loreClues&2?1:0))+'/2 vestiges'+(loreWitness?' · Témoignage de Soren ✓':'')+(loreSeen?'\nSélénor : la lame brisée repose au-delà des ruines de Cendralis.':''):'')+'\n\nQuête secondaire : '+(delivered?'Minerais livrés ✓':'Minerais '+ore+'/3 à rapporter à Kael')+'\nInventaire : épée · '+(grapple?'grappin · ':'')+(ember?'cœur de braise · ':'')+(nightStage>=3?'Œil d’Astral · ':'')+(solarys?'Solarys · ':'')+(prism?'Prisme d’Éclipse · ':'')+potions+' potion(s) · '+coins+' pièces\nSceaux : '+(fifthSeal?5:fourthSeal?4:thirdSeal?3:waterSeal?2:room>=5?1:0)+'/5','✧');}
+function journal(){if(mode!=='playing')return;if(inAsh()){ashJournal();return;}if(inEclipse()){ecJournal();return;}if(inShadow()){shadowJournal();return;}if(inPalace()){palaceJournal();return;}if(inFrost()){frostJournal();return;}if(inPrologue()){outsideDialog('Journal de voyage',proObjective()+'\nInventaire : '+(proSword?'épée du voyageur':'aucune arme')+' · '+(proBandage?'blessures pansées':'blessé'),'◇');return;}outsideDialog('Journal de voyage',
+ (waterSeal?chapterObjective():'Retrouve les cinq sceaux. Explore les salles et parle aux habitants.')+(fifthSeal&&truthStage>=3?'\n\nEnquête : '+((loreClues&1?1:0)+(loreClues&2?1:0))+'/2 vestiges'+(loreWitness?' · Témoignage de Soren ✓':'')+(loreSeen?'\nSélénor : la lame brisée repose au-delà des ruines de Cendralis.':''):'')+'\n\nQuête secondaire : '+(delivered?'Minerais livrés ✓':'Minerais '+ore+'/3 à rapporter à Kael')+'\nInventaire : épée · '+(ashFound()?'Sélénor brisée (non équipée) · ':'')+(grapple?'grappin · ':'')+(ember?'cœur de braise · ':'')+(nightStage>=3?'Œil d’Astral · ':'')+(solarys?'Solarys · ':'')+(prism?'Prisme d’Éclipse · ':'')+potions+' potion(s) · '+coins+' pièces\nSceaux : '+(fifthSeal?5:fourthSeal?4:thirdSeal?3:waterSeal?2:room>=5?1:0)+'/5','✧');}
 function cinderEnemy(type,x,y){const t=forgeTypes[type];return {type,x,y,hp:t.hp,max:t.hp,r:t.r,speed:t.speed,state:'idle',timer:1.1,hit:0,angle:0,phase:0,stun:0};}
 function enterCinder(n,restoring=false){
  room=n;const s=n-17;world=makeRoom(0);Object.assign(world,{stage:s,walls:[],enemies:[],objects:[],items:[],bullets:[],hazards:[],blocks:[],plates:[],cracked:[],statues:[],solved:false,opened:false,chest:false,key:false,boss:null,forgeBoss:null,banner:2.1,torches:[],chestPos:{x:240,y:62},puzzle:[],progress:0,fx:0,bridge:0}); 
@@ -947,7 +947,7 @@ function enterCinder(n,restoring=false){
   if(s===8){wall(24,111,432,35);world.bridge=1;add('anchor',240,84);add('anchor',240,176);enemy('caster',132,64);enemy('sentinel',354,67);enemy('emberling',360,192);}
   if(s===9){world.forgeBoss={x:240,y:92,hp:96,max:96,r:23,phase:1,state:'idle',timer:1,attack:0,angle:0,hit:0,emberHeat:0,tiles:[],volley:0};world.objects=world.objects.filter(o=>o.kind!=='door');}
  }
- player={x:n===15?45:n===16?65:240,y:n<=16?150:216,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};particles=[];shake=flash=0;msgTime=0;grappleLine=null;hookReady=forgeCooldown=0;mode='playing';keysHeld.clear();$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';if(!restoring){hp=n<=16?5:Math.min(5,hp+1);if(s===4||s===9){hp=5;potions=Math.max(potions,2);}}
+ ashCinderObjects();player={x:n===15?45:n===16?65:240,y:n<=16?150:216,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};particles=[];shake=flash=0;msgTime=0;grappleLine=null;hookReady=forgeCooldown=0;mode='playing';keysHeld.clear();$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';if(!restoring){hp=n<=16?5:Math.min(5,hp+1);if(s===4||s===9){hp=5;potions=Math.max(potions,2);}}
  saveCheckpoint();updateHUD(true);C.focus();
  let unseen=[...new Set(world.enemies.map(e=>e.type))].filter(t=>!forgeSeen.has(t));
  if(unseen.length){const next=()=>{if(!unseen.length){resume();return;}let t=unseen.shift();forgeSeen.add(t);outsideDialog(forgeTypes[t].name,forgeTypes[t].body,'✦',[['Continuer',next,true]]);};next();}
@@ -955,9 +955,9 @@ function enterCinder(n,restoring=false){
 }
 function cinderNearby(){let a=world.objects.filter(o=>o.kind!=='anchor').map(o=>({...o,ref:o}));if(room>=17&&world.stage!==9&&world.solved&&!world.chest)a.push({kind:'chest',...world.chestPos});if(world.stage===9&&world.solved)a.push({kind:'seal',...world.chestPos});return a.filter(o=>dist(o,player)<(o.kind==='door'?33:28)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
 function forgeProgress(){if(room<17||world.solved)return;const w=world,s=w.stage,dead=w.enemies.every(e=>e.hp<=0);let ok=dead; if(s===1)ok&&=w.progress===4;if(s===2)ok&&=w.puzzle.every(p=>p.v===1);if(s===5)ok&&=w.puzzle.every(p=>p.on);if(s===6)ok&&=w.puzzle.every(p=>p.on);if(s===7)ok&&=w.cracked.every(p=>!p.hp);if(s===9)ok=w.forgeBoss.hp<=0;if(ok){w.solved=true;sfx('good');burst(240,62,'#ffcb8a',24);say(s===9?'La Forge se tait…':'Le verrou de la salle cède.',3);}}
-function cinderInteract(){const o=cinderNearby(),w=world;if(!o){say('Approche d’un objet.',1.5);return;}switch(o.kind){
+function cinderInteract(){const o=cinderNearby(),w=world;if(!o){say('Approche d’un objet.',1.5);return;}if(ashCinderInteract(o))return;switch(o.kind){
  case'back':if(room===15)enterOutside(5);else enterCinder(15);break;
- case'ruins':if(evidence!==3){say('Il reste des traces à examiner sur la route.',2);return;}chapter=Math.max(chapter,3);enterCinder(16);break;
+ case'ruins':if(evidence!==3&&!fifthSeal){say('Il reste des traces à examiner sur la route.',2);return;}chapter=Math.max(chapter,3);enterCinder(16);break;
  case'evidence':evidence|=o.id;world.objects=world.objects.filter(p=>p!==o.ref);saveCheckpoint();outsideDialog(o.title,o.text,'◇');break;
  case'ore':ore++;world.objects=world.objects.filter(p=>p!==o.ref);if(room===15&&ore===1)w.objects.push({kind:'ore',x:264,y:63});saveCheckpoint();sfx('good');say('Minerai récupéré · '+ore+'/3',2);break;
  case'prisoner':if(w.enemies.some(e=>e.hp>0)){say('Les gardiens empêchent Soren de sortir.',2);return;}if(chapter<4){chapter=4;coins+=20;saveCheckpoint();outsideDialog('Soren est libre !','« Merci ! Une silhouette masquée m’a enfermé ici. Elle a réactivé la Forge et cherche quelque chose sous le volcan. Je rentre à Vaelorn. » Soren te remet 20 pièces et la porte de la Forge s’ouvre.','✦');}else say('Soren est déjà rentré au village.',2);break;
@@ -973,7 +973,7 @@ function cinderInteract(){const o=cinderNearby(),w=world;if(!o){say('Approche d�
  case'seal':if(!w.solved)return;if(!thirdSeal)analyticsSend('victoire-donjon-3','Troisième boss vaincu');thirdSeal=true;chapter=5;coins+=70;hp=5;saveCheckpoint(5);mode='won';$('pause').disabled=true;modal('Troisième sceau libéré','Varkhan s’effondre. Une silhouette masquée surgit et emporte un fragment inconnu. Au loin, les cloches de Vaelorn sonnent. Le royaume vient de changer.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'3 / 5 sceaux · Chapitre III terminé · +70 pièces','♛');break;
  }}
 function cinderHook(){const w=world;if(!w.bridge){say('Aucun anneau à portée.',1);return;}const target=w.objects.filter(o=>o.kind==='anchor'&&Math.abs(o.y-player.y)>50&&dist(o,player)<175).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(!target){say('Approche d’un anneau.',1);return;}if(gameTime<hookReady)return;hookReady=gameTime+1;grappleLine={x:target.x,y:target.y,t:.45};player.x=target.x;player.y=target.y;player.inv=1;sfx('push');burst(player.x,player.y,'#ffd59b',15);}
-function useEmber(){if(mode!=='playing'||!ember)return;if(inEclipse()){ecEmber();return;}if(inShadow()){shadowEmber();return;}if(inPalace()){say('Le givre ne réagit pas à la braise.',1.5);return;}if(inFrost()){frostEmber();return;}if(inNight()){nightEmber();return;}if(room<15){say('Le cœur de braise reste silencieux ici.',1.5);return;}if(gameTime<forgeCooldown)return;forgeCooldown=gameTime+1.2;world.fx=.45; sfx('slam');burst(player.x,player.y,'#ffb761',20);
+function useEmber(){if(mode!=='playing'||!ember)return;if(inAsh()){sfx('slam');burst(player.x,player.y,'#ffb761',15);say('Le cœur de braise reste éveillé.',1.5);return;}if(inEclipse()){ecEmber();return;}if(inShadow()){shadowEmber();return;}if(inPalace()){say('Le givre ne réagit pas à la braise.',1.5);return;}if(inFrost()){frostEmber();return;}if(inNight()){nightEmber();return;}if(room<15){say('Le cœur de braise reste silencieux ici.',1.5);return;}if(gameTime<forgeCooldown)return;forgeCooldown=gameTime+1.2;world.fx=.45; sfx('slam');burst(player.x,player.y,'#ffb761',20);
  for(const p of world.puzzle)if(p.kind==='conduit'&&dist(p,player)<68)p.on=true;
  for(const b of world.cracked)if(b.hp>0&&dist(b,player)<65){b.hp=0;burst(b.x,b.y,'#ff9c55',20);}
  let b=world.forgeBoss;if(b&&b.hp>0&&b.state!=='shift'&&dist(b,player)<92){b.emberHeat=2.4;forgeCooldown=gameTime+4;burst(b.x,b.y,'#ffe1a3',24);say('La braise fragilise son armure !',1.8);sfx('good');}
@@ -1079,12 +1079,12 @@ function drawForgeBoss(b){
  else if(open){label(b.emberHeat>0?'✦ BRAISE':'✦',x,y-45,'#e2ffd1',10);circle(x,y+6,10,'#d7ffb8',true);}
  rect(104,5,272,18,'#25151eee');rect(114,8,252,5,'#57332e');rect(114,8,252*b.hp/b.max,5,edge);for(let i=1;i<3;i++)rect(114+i*84,7,2,7,'#261b24');label('VARKHAN · '+b.phase+'/3',240,22,'#ffddb2',10);
 }
-function cinderHUD(force){const w=world;let objective=room<17?chapterObjective():w.stage===9?(w.solved?'Prends le sceau':'Varkhan · Phase '+w.forgeBoss.phase+'/3'):w.opened?'Porte ouverte · Interagir':w.chest?'Utilise ta clé au nord':w.solved?'Ouvre le coffre':w.enemies.some(e=>e.hp>0)?'Créatures restantes : '+w.enemies.filter(e=>e.hp>0).length:'Explore le mécanisme ancien';const hint=msgTime>0?overlayText:room<17?'Cendralis · '+coins+' pièces':forgeNames[w.stage]+' · '+(w.stage+1)+'/10';const k=[hp,potions,fmt(elapsed),room,objective,hint,w.key].join('|');if(!force&&hudCache===k)return;hudCache=k;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('keys').textContent=room<17?(thirdSeal?3:2)+' / 5':w.key?'1 clé':'0 clé';$('clock').textContent=fmt(elapsed);$('potions').textContent=potions;$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=room<17?'':forgeNames.map((_,i)=>'<span class="step '+(i<w.stage?'done':i===w.stage?'active':'')+'">'+(i<w.stage?'✓':i+1)+'</span>').join('');}
+function cinderHUD(force){const w=world;let objective=room<17?chapterObjective():w.stage===9?(w.solved?'Prends le sceau':'Varkhan · Phase '+w.forgeBoss.phase+'/3'):w.opened?'Porte ouverte · Interagir':w.chest?'Utilise ta clé au nord':w.solved?'Ouvre le coffre':w.enemies.some(e=>e.hp>0)?'Créatures restantes : '+w.enemies.filter(e=>e.hp>0).length:'Explore le mécanisme ancien';const hint=msgTime>0?overlayText:room<17?'Cendralis · '+coins+' pièces':forgeNames[w.stage]+' · '+(w.stage+1)+'/10';const k=[hp,potions,fmt(elapsed),room,objective,hint,w.key].join('|');if(!force&&hudCache===k)return;hudCache=k;$('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('keys').textContent=room<17?(fifthSeal?5:fourthSeal?4:thirdSeal?3:2)+' / 5':w.key?'1 clé':'0 clé';$('clock').textContent=fmt(elapsed);$('potions').textContent=potions;$('objective').textContent=objective;$('hint').textContent=hint;$('steps').innerHTML=room<17?'':forgeNames.map((_,i)=>'<span class="step '+(i<w.stage?'done':i===w.stage?'active':'')+'">'+(i<w.stage?'✓':i+1)+'</span>').join('');}
 function cinderRender(){const w=world,out=room<17;ctx.clearRect(0,0,W,H);artBackdrop('forge');artAtmosphere('forge');
  if(w.bridge)for(const r of w.walls){rect(r.x,r.y,r.w,r.h,'#4b252a');for(let x=r.x+4;x<r.x+r.w-8;x+=18){rect(x,r.y+8+Math.sin(gameTime*4+x)*5,12,3,'#f49b42');glow(x,r.y+r.h/2,15,'#ed742744');}rect(r.x,r.y,r.w,3,'#ce6944');}
  for(const [x,y] of [[45,49],[435,49],[45,221],[435,221]]){glow(x,y,44,'#ff8b3a50');rect(x-3,y+3,6,9,'#664332');rect(x-4,y-4,8,8,'#f39741');rect(x-2,y-8-Math.sin(gameTime*9+x)*3,4,9,'#ffdc7e');}
  for(let i=0;i<20;i++){let x=(i*71+Math.sin(i+gameTime)*9)%W,y=(H+(i*37-gameTime*12)%H)%H;rect(x,y,1+(i%2),1,'#e8a16a80');}
- for(const o of w.objects){const {x,y}=o;const symbol={tablet:'◇',back:'←',ruins:'→',forgeGate:'↑',prisoner:'!',ore:'◆',evidence:'?',rune:['❄','☀','◆'][o.id],dial:['○','◐','●'][o.v],anvil:o.on?'✦':'◇',conduit:o.on?'✦':'○',reset:'↺',anchor:'◎',door:w.opened?'↑':'▥'}[o.kind];rect(x-12,y-11,24,22,'#3b2930');rect(x-11,y-10,22,3,'#936d58');if(o.kind==='anchor'||o.on||o.kind==='evidence')glow(x,y,20,'#ff9a5266');label(symbol||'◇',x,y+5,o.on?'#ffec93':'#e4bd91',15);}
+ for(const o of w.objects){const {x,y}=o;if(ashCinderDraw(o))continue;const symbol={tablet:'◇',back:'←',ruins:'→',forgeGate:'↑',prisoner:'!',ore:'◆',evidence:'?',rune:['❄','☀','◆'][o.id],dial:['○','◐','●'][o.v],anvil:o.on?'✦':'◇',conduit:o.on?'✦':'○',reset:'↺',anchor:'◎',door:w.opened?'↑':'▥'}[o.kind];rect(x-12,y-11,24,22,'#3b2930');rect(x-11,y-10,22,3,'#936d58');if(o.kind==='anchor'||o.on||o.kind==='evidence')glow(x,y,20,'#ff9a5266');label(symbol||'◇',x,y+5,o.on?'#ffec93':'#e4bd91',15);}
  for(const b of w.cracked)if(b.hp){rect(b.x-13,b.y-13,26,26,'#5d4240');label('ϟ',b.x,b.y+5,'#ff9b51',19);}
  if(room>=17&&w.stage!==9&&(w.solved||w.chest))drawChest(w.chestPos,w.chest);if(w.stage===9&&w.solved){glow(240,62,40,'#ffb55d80');label('✦',240,71,'#fff1c2',28);}
  for(const h of w.hazards){circle(h.x,h.y,h.r,'#ff744977');circle(h.x,h.y,h.r,'#ff9e60',true);}
@@ -1184,7 +1184,7 @@ const ambientProfiles={snow:{filter:940,gain:.047,event:[2,5]},snowVillage:{filt
 let ambient=null,ambientNext=0;
 function ambientZone(){
  if(!audioOn||!world||document.hidden||['menu','opening','legend','paused','won','lost'].includes(mode))return '';
- if(inEclipse())return 'shadow';if(inShadow())return 'shadow';if(inPalace())return 'iceCave';if(inFrost())return room===34?'snowVillage':room===36?'iceCave':'snow';if(inNight()||room===5&&nightActive())return 'dungeon';if(inPrologue())return 'refuge';if(room<5)return 'dungeon';if(room===5)return 'village';if(room===6)return 'forest';if(room<=14)return 'water';if(room===15)return 'cinder';if(room===16)return 'ruins';return 'forge';
+ if(mode==='ashCine')return '';if(inAsh())return 'shadow';if(inEclipse())return 'shadow';if(inShadow())return 'shadow';if(inPalace())return 'iceCave';if(inFrost())return room===34?'snowVillage':room===36?'iceCave':'snow';if(inNight()||room===5&&nightActive())return 'dungeon';if(inPrologue())return 'refuge';if(room<5)return 'dungeon';if(room===5)return 'village';if(room===6)return 'forest';if(room<=14)return 'water';if(room===15)return 'cinder';if(room===16)return 'ruins';return 'forge';
 }
 function ambientBuffer(){
  if(!noiseBuffer){const len=Math.ceil(ac.sampleRate*2);noiseBuffer=ac.createBuffer(1,len,ac.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;}return noiseBuffer;
@@ -1498,7 +1498,7 @@ function analyticsTick(dt){
  analyticsSeconds+=dt;
  const minutes=Math.floor(analyticsSeconds/60);
  if(minutes>analyticsMinutes){analyticsMinutes=minutes;analyticsSend('minute-active','Minute de jeu active');}
- const zone=room<5?'donjon-1':room>=7&&room<=14?'temple-2':room>=17&&room<=26?'temple-3':room>=53?'temple-5':room>=47?'noctharyn':room>=39?'temple-4':room>=33?'nivareth':room>=29?'retour-donjon':null;
+ const zone=room<5?'donjon-1':room>=7&&room<=14?'temple-2':room>=17&&room<=26?'temple-3':room>=62?'champ-serments':room>=53?'temple-5':room>=47?'noctharyn':room>=39?'temple-4':room>=33?'nivareth':room>=29?'retour-donjon':null;
  if(zone&&!analyticsZones.has(zone)){analyticsZones.add(zone);analyticsSend('zone-'+zone,'Zone atteinte : '+zone);}
 }
 function analyticsEnd(win){
@@ -1800,7 +1800,7 @@ function palaceInteract(){const o=pNearby();if(!o){say('Approche-toi d’un méc
  case 'preturn':if(!fourthSeal){say('Le sanctuaire recèle encore un fragment.',2);return;}outsideDialog('Retour à Vaelorn','Le quatrième sceau brille dans ta main. Les terres de Noctharyn restent à découvrir.','✧',[['Revenir à Vaelorn',()=>enterOutside(5,33),true],['Rester ici',resume,false]]);return;
 }}
 function toggleSolarys(){if(mode!=='playing'||!solarys)return;solMode=solMode==='warm'?'cold':'warm';sfx('ring');say('Solarys · '+(solMode==='warm'?'Chaleur':'Froid'),1.4);syncTools();}
-function castSolarys(){if(mode!=='playing'||!solarys)return;if(inEclipse()){ecThermal();return;}if(!inPalace()){if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;const hot=solMode==='warm';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);say('Solarys · '+(hot?'Chaleur':'Froid')+' — aucune cible sensible à proximité.',1.5);return;}const w=world;if(w.castCD>0)return;w.castCD=1.15;w.heatFX=.55;const hot=solMode==='warm';w.heatColor=hot?'#ffc4a5':'#c1f3ff';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);
+function castSolarys(){if(mode!=='playing'||!solarys)return;if(inAsh()){if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;sfx(solMode==='warm'?'thermalHot':'thermalCold');burst(player.x,player.y,solMode==='warm'?'#ffb68c':'#a6efff',19);say('Solarys · '+(solMode==='warm'?'Chaleur':'Froid'),1.5);return;}if(inEclipse()){ecThermal();return;}if(!inPalace()){if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;const hot=solMode==='warm';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);say('Solarys · '+(hot?'Chaleur':'Froid')+' — aucune cible sensible à proximité.',1.5);return;}const w=world;if(w.castCD>0)return;w.castCD=1.15;w.heatFX=.55;const hot=solMode==='warm';w.heatColor=hot?'#ffc4a5':'#c1f3ff';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);
  const targets=[...w.thermal,...(w.puzzle?.final&&!w.puzzle.solved&&!w.puzzle.slide?w.puzzle.sockets.map(o=>({kind:'socket',...o,ref:o})):[])].filter(o=>dist(o,player)<72).sort((a,b)=>dist(a,player)-dist(b,player));const o=targets[0];
  if(o){const t=o.ref||o,desired=o.kind==='water'||o.kind==='socket'?!hot:!hot;if(o.kind==='socket'&&desired&&dist(o,w.puzzle.block)<24){say('La borne est occupée.',2);return;}if(desired!==t.on&&desired&&o.kind!=='water'&&dist(o,player)<22){say('Éloigne-toi du mécanisme.',1.5);return;}if(o.kind==='water'&&!desired&&player.y>158&&player.y<208&&player.x>192&&player.x<288){say('Il faut quitter le pont avant de le faire fondre.',2);return;}t.on=desired;if(o.kind==='seal')t.on=!hot;if(w.stage===4&&w.thermal[0].on&&!w.thermal[1].on){palaceFlags|=P_CROSS;saveCheckpoint();}sfx('good');}
  for(const e of w.enemies){if(e.hp&&dist(e,player)<72){if(hot){e.hp=Math.max(0,e.hp-1);if(!e.hp)stats.kills++;}else e.timer+=.5;e.hit=.2;}}
@@ -2036,7 +2036,7 @@ const shadowMusic=[
 ];for(const [name,bpm,chords,m] of shadowMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8).map(n=>n?n-5:0)]};soundPalettes[name]={lead:name==='shadowFight'?'triangle':'sine',pad:name==='shadowGate'?'sawtooth':'triangle',cut:name==='shadowFight'?1380:790,attack:name==='shadowFight'?.025:.17,echo:.095,bell:true,drums:name==='shadowFight',brass:name==='shadowGate'};}
 ambientProfiles.shadow={filter:460,gain:.05,event:[2,5]};
 
-// V2.5.1 — The Eclipse Sanctuary. Durable progression, reversible phase geometry.
+// V2.6 — The Eclipse Sanctuary. Durable progression, reversible phase geometry.
 let eclipseFlags=0,prism=false,fifthSeal=false,truthStage=0,creatorFound=false;
 const EC={gallery:1,mirrors:2,warden:4,prism:8,maze:16,braze:32,frost:64,hook:128,altar:256,boss:512};
 const ecNames=['Vestibule des disparus','Galerie des silhouettes','Chambre des reflets','Crypte du gardien','Reliquaire de l’éclipse','Labyrinthe des deux mondes','Autel des quatre reliques','Cœur de l’éclipse','Sanctuaire du cinquième sceau'];
@@ -2080,7 +2080,7 @@ function ecVisible(o){return o.dim===undefined||o.dim===-1||o.dim===world.dimens
 function ecNearby(){return world.objects.filter(o=>ecVisible(o)&&o.kind!=='ecStatue'&&dist(o,player)<(o.kind==='ecDoor'?32:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
 function ecToggle(){
  if(mode!=='playing'||!prism)return;
- if(!inEclipse()){sfx('ring');burst(player.x,player.y,'#bd9bf1',15);say('Aucune frontière entre les mondes à cet endroit.',1.8);return;}
+ if(inAsh()){ashToggle();return;}if(!inEclipse()){sfx('ring');burst(player.x,player.y,'#bd9bf1',15);say('Aucune frontière entre les mondes à cet endroit.',1.8);return;}
  const w=world;if(gameTime<w.prismReady)return;const next=1-w.dimension;
  if(ecWalls(next).some(b=>circleRect(player.x,player.y,player.r,b))){sfx('bad');say('La matière occupe cette place dans l’autre monde.',2);return;}
  w.dimension=next;w.prismReady=gameTime+.65;w.phaseFX=.65;sfx('ring');burst(player.x,player.y,next?'#ac82ff':'#efdaba',25);say(next?'Monde des ombres':'Monde réel',2);updateHUD(true);
@@ -2249,7 +2249,7 @@ const ecMusic=[
  ['aethronTruth',58,[[36,43,51],[37,44,52],[35,42,50],[32,39,47]],[60,0,0,61,0,0,64,0,59,0,0,63,0,0,56,0]]
 ];for(const [name,bpm,chords,m] of ecMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8).map(n=>n?n-7:0)]};const fight=['eclipseFight','velkor','nyxar1','nyxar2','nyxar3'].includes(name);soundPalettes[name]={lead:name==='nyxar3'?'square':fight?'triangle':'sine',pad:name==='eclipseOther'?'sine':fight?'sawtooth':'triangle',cut:fight?1350:690,attack:fight?.035:.18,echo:.095,bell:true,drums:fight,brass:name.startsWith('nyxar')||name==='aethronTruth'};}
 function ecScore(){const b=world.bossE;if(b?.hp)return b.state==='shift'?'':b.mini?'velkor':'nyxar'+b.phase;if(world.enemies.some(e=>e.hp))return 'eclipseFight';return world.stage===8?'eclipseSeal':world.dimension?'eclipseOther':[2,5,6].includes(world.stage)?'eclipsePuzzle':'eclipseTemple';}
-// V2.5.1 — Les chroniques de Sélénor : enquête, cinématique et point de reprise.
+// V2.6 — Les chroniques de Sélénor : enquête, cinématique et point de reprise.
 let loreClues=0,loreWitness=false,loreSeen=false,legendIndex=0,legendClock=0,legendAuto=true,truthSceneIndex=-1;
 npcTitles.soren='Soren · Messager';npcVoices.soren=184;
 const loreActive=()=>fifthSeal&&truthStage>=3&&!loreSeen;
@@ -2275,7 +2275,7 @@ function truthObjective(){
  if(truthStage===0)return 'Retourne auprès d’Aethron à Vaelorn';
  if(truthStage===1)return 'Enquête auprès des habitants de Vaelorn';
  if(truthStage===2)return 'Consulte Kael, le forgeron';
- if(loreSeen)return 'Sélénor · La légende révélée — À suivre';
+ if(loreSeen)return ashObjective();
  if(loreClues!==3)return 'Recherche les vestiges anciens dans le Sentier des brumes';
  if(!loreWitness)return 'Montre tes découvertes à Soren';
  return 'Retrouve Benjos à Vaelorn';
@@ -2349,7 +2349,7 @@ function legendShow(){
  const o=$('overlay');o.classList.add('opening-story','legend-story');
  const crest=o.children[0].children[0];crest.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(legendArt(legendIndex))+'")';
 }
-function legendNext(){if(mode!=='legend')return;if(legendIndex<legendPages.length-1){legendIndex++;legendShow();return;}loreSeen=true;saveCheckpoint();resume();updateHUD(true);say('La légende de Sélénor est inscrite dans ton journal. À suivre…',6);}
+function legendNext(){if(mode!=='legend')return;if(legendIndex<legendPages.length-1){legendIndex++;legendShow();return;}loreSeen=true;saveCheckpoint();resume();updateHUD(true);say('La légende est inscrite dans ton journal. Rejoins les ruines de Cendralis.',6);}
 function legendBack(){if(mode==='legend'&&legendIndex>0){legendIndex--;legendShow();}}
 function legendTick(dt){if(!legendAuto||document.hidden)return;legendClock+=dt;if(legendClock>=legendPages[legendIndex].time)legendNext();}
 function legendKey(e){if(e.repeat)return;const k=e.key.toLowerCase();if(['enter',' ','e','arrowright'].includes(k)){e.preventDefault();legendNext();}else if(k==='arrowleft'){e.preventDefault();legendBack();}else if(k==='escape'){e.preventDefault();legendAuto=!legendAuto;legendShow();}}
@@ -2358,6 +2358,276 @@ const loreMusic=[
  ['loreSearch',72,[[43,50,58],[46,53,60],[41,48,57],[45,52,60]],[67,0,70,0,72,0,0,0,65,0,69,0,67,0,0,0]],
  ['selenorLegend',66,[[45,52,60],[41,48,57],[43,50,59],[48,55,64]],[69,72,76,0,74,72,69,0,65,69,72,0,76,74,72,0]]
 ];for(const [name,bpm,chords,m] of loreMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8)]};soundPalettes[name]={lead:'triangle',pad:'sine',cut:690,attack:.16,echo:.12,bell:true,drums:false,brass:false};}
+
+// V2.6 — Le Champ des serments. All permanent quest state is checkpointed.
+let ashFlags=0,ashMemories=0,ashStory='',ashStoryT=0,ashStoryPaused=false;
+const AS={quest:1,bridge:2,medal:4,trust:8,banners:16,guardians:32,blade:64,arrival:128,benjos:256};
+const ashHas=f=>(ashFlags&f)===f;
+const ashNames=['Les archives ensevelies','Le Champ des serments','Le refuge du dernier serment','Vaelorn sous occupation'];
+const ashFound=()=>ashHas(AS.blade);
+const ashReady=()=>fifthSeal&&loreSeen;
+function inAsh(){return room>=62&&room<=65;}
+function ashSet(f){ashFlags|=f;saveCheckpoint();sfx('good');updateHUD(true);}
+function ashObjective(){
+ if(ashHas(AS.benjos))return 'Benjos retrouvé · L’espoir demeure — À suivre';
+ if(ashFound())return room===65?'Retrouve Benjos dans les décombres':'Retourne à Vaelorn';
+ if(!ashHas(AS.quest))return 'Retourne aux ruines de Cendralis';
+ if(!ashHas(AS.medal))return 'Retrouve le médaillon des gardiens';
+ if(!ashHas(AS.trust))return 'Rapporte le médaillon à Ilyan';
+ if(room===63&&!ashHas(AS.banners))return 'Observe les échos du champ de bataille';
+ if(room===64&&!ashHas(AS.guardians))return 'Affronte les derniers gardiens';
+ if(room===64)return 'Approche-toi de la lame brisée';
+ return 'Rejoins le Champ des serments';
+}
+npcTitles.ilyan='Ilyan · Le dernier veilleur';npcVoices.ilyan=130;
+function ashCinderObjects(){
+ if(room!==16||!ashReady())return;
+ world.objects.push({kind:'ashKeeper',x:151,y:208,id:'ilyan',name:'Ilyan',color:'#b2a078'});
+ if(ashHas(AS.quest))world.objects.push({kind:'ashArchive',x:240,y:246});
+ world.objects.push({kind:'ashField',x:435,y:150});
+}
+function ashKeeper(){
+ let body,choices;
+ if(!ashHas(AS.quest)){body='Je reconnais l’emblème de Benjos. Le champ n’est pas un lieu de pèlerinage : les gardiens y ont laissé une part de leur vie. Si tu veux passer, aide-moi à retrouver le médaillon de ma famille dans les archives effondrées. Les ombres s’y souviennent de choses que le monde a oubliées.';choices=[['Je te ramènerai le médaillon.',()=>{ashSet(AS.quest);if(!world.objects.some(o=>o.kind==='ashArchive'))world.objects.push({kind:'ashArchive',x:240,y:246});closeTalk();}],['Plus tard.',closeTalk]];}
+ else if(!ashHas(AS.medal)){body='Le médaillon est quelque part sous les archives, au sud des ruines. Je n’ai jamais réussi à traverser seul le gouffre.';choices=[['Je vais chercher.',closeTalk]];}
+ else if(!ashHas(AS.trust)){body='Tu… l’as retrouvé. Ce symbole protégeait les familles des gardiens. J’ai eu tort de te juger. Sélénor n’a pas été forgée pour tuer Aethron, mais pour lui reprendre ce qu’il avait volé. Le passage oriental est à toi.';choices=[['Je respecterai leur serment.',()=>{ashSet(AS.trust);hp=5;potions++;saveCheckpoint();closeTalk();sfx('ring');}]];}
+ else {body=ashFound()?'Garde la lame près de toi. Sa mémoire n’est pas morte.':'Le champ conserve des traces de l’affrontement. Écoute les souvenirs, pas seulement la pierre.';choices=[['Merci, Ilyan.',closeTalk]];}
+ showTalk('ilyan',body,choices);
+}
+function ashCinderInteract(o){
+ if(o.kind==='ashKeeper'){ashKeeper();return true;}
+ if(o.kind==='ashArchive'){if(ashHas(AS.quest))enterAsh(62,false,16);return true;}
+ if(o.kind==='ashField'){if(ashHas(AS.trust))enterAsh(63,false,16);else say('Ilyan garde le passage.',2.5);return true;}
+ return false;
+}
+function ashCinderDraw(o){
+ const {x,y}=o;
+ if(o.kind==='ashKeeper'){artNpc(o);return true;}
+ if(o.kind==='ashArchive'||o.kind==='ashField'){rect(x-14,y-10,28,21,'#54404a');rect(x-12,y-8,24,3,'#b09976');label(o.kind==='ashArchive'?'↓':ashHas(AS.trust)?'→':'×',x,y+5,'#f1d7af',15);label(o.kind==='ashArchive'?'ARCHIVES':'CHAMP',x,y-15,'#edc9a0',9);return true;}
+ return false;
+}
+function ashEnemy(type,x,y,patrol=null){return {type,x,y,r:11,hp:type==='spear'?6:5,max:type==='spear'?6:5,state:patrol?'patrol':'seek',timer:1.2,hit:0,phase:0,stun:0,a:0,mark:null,patrol,index:1,alert:0};}
+function ashSolids(){return room===62&&!ashHas(AS.bridge)?[{x:215,y:111,w:50,h:31}]:[];}
+function ashNearby(){return world.objects.filter(o=>(o.dim===undefined||o.dim===world.dimension)&&!o.hidden&&dist(o,player)<(o.kind==='ashExit'?32:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
+function enterAsh(n,restoring=false,from=0){
+ room=n;const s=n-62;world=makeRoom(0);Object.assign(world,{stage:s,walls:[],enemies:[],objects:[],items:[],torches:[],cracked:[],blocks:[],plates:[],statues:[],bullets:[],hazards:[],boss:null,cleared:true,solved:true,opened:true,banner:2,houses:[],dimension:0,ashSequence:0,phaseFX:0,prismReady:0});
+ const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra}),wall=(x,y,w,h)=>world.walls.push({x,y,w,h});
+ const exit=(x,y,to,name,flag=0)=>add('ashExit',x,y,{to,name,flag});
+ let pos={x:240,y:226};
+ if(n===62){
+  exit(240,247,16,'Ruines');wall(24,111,191,31);wall(265,111,191,31);
+  add('ashChain',240,154);wall(92,54,36,32);wall(350,52,36,32);
+  add('ashRecord',90,199,{id:1,dim:1,title:'Une voix sous la poussière',body:'Une femme serre un médaillon. « Ilyan, quand le ciel se brisera, ne laisse pas notre serment disparaître avec nous. »'});
+  add('ashRecord',340,70,{id:2,dim:1,title:'La dernière promesse',body:'Le premier rayon n’avait pas encore touché la plaine. Les gardiens se sont réfugiés dans les ombres, puis ils ont attendu l’aube. Leurs armes se sont finalement embrasées.'});
+  if(!ashHas(AS.medal))add('ashMedal',240,60);
+  add('ashStone',63,62,{title:'La pierre du serment',body:'« Le médaillon est la mémoire de ceux qui n’ont pas fui. Les ombres gardent leur voix. »'});
+ }else if(n===63){
+  exit(46,150,16,'Ruines');exit(433,150,64,'Mémorial',AS.banners);pos={x:from===64?410:70,y:150};
+  for(const [x,y,w,h] of [[115,47,38,38],[301,48,42,38],[188,194,44,31],[380,196,26,34]])wall(x,y,w,h);
+  add('ashStone',78,89,{title:'Le récit des gardiens',body:'« Ils quittèrent la lumière pour se cacher sous un ciel sans soleil. Lorsque l’horizon pâlit, ils reprirent leurs armes. De leur dernier affrontement, il ne resta que des braises. »'});
+  add('ashStone',398,77,{title:'Les trois étendards',body:'« Leurs emblèmes n’ont pas la même mémoire. Le Prisme fait réapparaître les marques qu’ils portaient au combat. »'});
+  for(const [id,x,y,symbol] of [[0,157,150,'☀'],[1,240,92,'☾'],[2,323,150,'✦']])add('ashBanner',x,y,{id,symbol});
+  add('ashReset',240,235);add('ashRest',70,225);
+ }else if(n===64){
+  exit(240,247,63,'Champ des serments');pos={x:240,y:225};
+  for(const x of [90,360]){wall(x,68,31,42);wall(x,190,31,28);}
+  if(!ashHas(AS.guardians)){world.enemies.push(ashEnemy('spear',150,130),ashEnemy('watch',330,130));}
+  add('ashSword',240,75);add('ashRest',60,233);
+ }else{
+  // Preserve the recognizable footprint of the original village.
+  world.houses=[{x:46,y:42,w:92,h:62,c:'#6d493e'},{x:330,y:42,w:92,h:62,c:'#796044'},{x:46,y:176,w:80,h:55,c:'#785544'}];
+  world.houses.forEach(h=>wall(h.x,h.y,h.w,h.h));wall(214,100,52,42);
+  wall(184,198,28,14);wall(275,65,21,29);wall(356,179,30,12);
+  add('ashBenjos',330,216,{id:'benjos',name:'Benjos',color:'#58a7a5'});
+  exit(420,238,15,'Cendralis');exit(432,150,6,'Sentier');exit(240,39,33,'Nivareth');exit(240,248,47,'Noctharyn');
+  add('ashRest',415,202);add('ashStone',150,121,{title:'Une maison abandonnée',body:'Les habitants ont dû s’enfuir précipitamment. Une empreinte de pas mène vers les maisons au sud-est.'});
+  add('ashStone',295,226,{title:'Une barricade renversée',body:'Un morceau de tissu turquoise est coincé entre les planches. Quelqu’un a essayé de se réfugier ici.'});
+  world.enemies.push(ashEnemy('spear',155,156,[{x:155,y:156},{x:325,y:156}]),ashEnemy('watch',160,78,[{x:160,y:78},{x:205,y:78}]),ashEnemy('spear',340,125,[{x:340,y:125},{x:414,y:125}]));
+  pos={x:from===6?405:from===33?240:from===47?240:405,y:from===6?150:from===33?63:from===47?225:238};
+ }
+ player={...pos,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.2,walk:0,vx:0,vy:0};if(blocked(player.x,player.y,7)){player.x=240;player.y=224;}
+ particles=[];shake=flash=0;msgTime=0;grappleLine=null;forgeCooldown=hookReady=0;keysHeld.clear();mode='playing';ashStory='';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';if(n===65&&!restoring)hp=5;
+ saveCheckpoint();updateHUD(true);C.focus();
+ if(n===65&&!ashHas(AS.arrival))ashCineStart('arrival');
+ else if(n===64&&!restoring&&!ashHas(AS.guardians))outsideDialog('Les gardiens du dernier serment','Ces veilleurs ne reconnaissent plus les visages des vivants. Les lances dessinent leur trajectoire avant de frapper ; les vigies projettent des éclats de cendre.','◇');
+}
+function ashInteract(){
+ const o=ashNearby();if(!o){say('Approche-toi d’un vestige.',1.5);return;}
+ if(o.kind==='ashExit'){
+  if(o.flag&&!ashHas(o.flag)){say('Le passage est encore fermé.',2);return;}
+  if(o.to===16){enterCinder(16,true);player.x=240;player.y=224;return;}
+  if(o.to===15){enterCinder(15,true);return;}
+  if(o.to===6){enterOutside(6,5);return;}
+  if(o.to===33){enterFrost(33,false,5);return;}
+  if(o.to===47){enterShadow(47,false,5);return;}
+  enterAsh(o.to,false,room);return;
+ }
+ if(o.kind==='ashStone'){outsideDialog(o.title,o.body,'◇');return;}
+ if(o.kind==='ashChain'){say(ashHas(AS.bridge)?'Le pont est en place.':'Une chaîne retient encore le pont.',2);return;}
+ if(o.kind==='ashRecord'){
+  ashMemories|=o.id;saveCheckpoint();sfx('ring');outsideDialog(o.title,o.body,'☾');return;
+ }
+ if(o.kind==='ashMedal'){
+  if(ashMemories!==3){say('Ce médaillon ne réagit pas encore. Les archives conservent autre chose.',3);return;}
+  ashFlags|=AS.medal;world.objects=world.objects.filter(v=>v!==o);saveCheckpoint();sfx('good');outsideDialog('Médaillon des gardiens','Une lueur ancienne traverse l’emblème. Ilyan attend toujours aux ruines.', '◇');$('overlay').classList.add('treasure-reveal');return;
+ }
+ if(o.kind==='ashBanner'){
+  if(ashHas(AS.banners)){say('Le serment est réveillé.',2);return;}
+  if(!world.dimension){say('Les marques de l’étendard sont effacées.',2);return;}
+  const order=[1,0,2];if(o.id===order[world.ashSequence]){world.ashSequence++;sfx('ring');burst(o.x,o.y,'#e5c7a6',15);if(world.ashSequence===3){ashSet(AS.banners);say('Le passage s’ouvre.',3);}}
+  else {world.ashSequence=0;sfx('bad');say('Les échos se dispersent.',2);}return;
+ }
+ if(o.kind==='ashReset'){world.ashSequence=0;sfx('push');say('Les étendards retrouvent le silence.',2);return;}
+ if(o.kind==='ashRest'){hp=5;saveCheckpoint();sfx('good');say('Tu reprends des forces.',2);return;}
+ if(o.kind==='ashSword'){
+  if(!ashHas(AS.guardians)){say('Les gardiens protègent encore le mémorial.',2);return;}
+  if(ashFound()){say('Le socle est vide.',2);return;}ashCineStart('blade');return;
+ }
+ if(o.kind==='ashBenjos'){
+  if(!ashHas(AS.benjos)){showTalk('benjos','Tu es revenu… J’ai essayé de protéger les autres, mais je n’ai pas pu les arrêter. Ils occupent les rues. Certains se sont cachés dans les souterrains. Je suis trop blessé pour les rejoindre…', [['Je vais trouver de l’aide.',()=>{ashSet(AS.benjos);closeTalk();outsideDialog('LES CENDRES DE VAELORN','Benjos serre ta main. Au loin, les patrouilles continuent de traverser les rues. Sélénor est brisée, mais l’espoir n’a pas disparu.\n\nLa reconquête de Vaelorn commencera au prochain chapitre.','☾');}]]);}
+  else showTalk('benjos','Ne prends pas de risques inutiles. Les habitants ont besoin de toi.',[['Je reviendrai.',closeTalk]]);return;
+ }
+}
+function ashToggle(){if(room===65){sfx('ring');say('Aucun écho ancien ne se manifeste ici.',2);return;}if(gameTime<world.prismReady)return;world.dimension=1-world.dimension;world.prismReady=gameTime+.65;world.phaseFX=.65;sfx('ring');burst(player.x,player.y,'#bca9f0',18);say(world.dimension?'Les échos du passé':'Le monde présent',2);updateHUD(true);}
+function ashHook(){if(room!==62){say('Aucun anneau à portée.',1.5);return;}if(ashHas(AS.bridge)){say('Le pont est déjà abaissé.',2);return;}const o=world.objects.find(p=>p.kind==='ashChain');if(dist(o,player)>70){say('Approche de la chaîne.',1.5);return;}grappleLine={x:o.x,y:o.y,t:.7};ashSet(AS.bridge);burst(240,128,'#d7c3a7',25);say('Le pont s’abaisse !',2.5);}
+function ashSwordHit(e){return strikeTarget(e)&&!ashSolids().some(b=>{for(let j=1;j<5;j++)if(circleRect(player.x+(e.x-player.x)*j/5,player.y+(e.y-player.y)*j/5,1,b))return true;return false;});}
+function ashAttack(){
+ player.cd=.42;player.attack=.21;sfx('attack');
+ for(const e of world.enemies){if(!e.hp||!ashSwordHit(e))continue;e.hp=Math.max(0,e.hp-1);e.hit=.2;e.stun=.16;e.alert=6;if(e.state==='patrol'){e.state='seek';e.timer=.6;}burst(e.x,e.y,'#d2b2a2',9);sfx('hit');if(!e.hp){stats.kills++;if(room===64&&stats.kills%2===0)drop(e.x,e.y,'heart');}}
+ if(room===64&&!ashHas(AS.guardians)&&world.enemies.every(e=>!e.hp)){ashSet(AS.guardians);hp=Math.max(hp,3);saveCheckpoint();say('Le mémorial est enfin silencieux.',3);}
+}
+function ashLOS(e,p){for(let j=1;j<12;j++){if(blocked(e.x+(p.x-e.x)*j/12,e.y+(p.y-e.y)*j/12,1))return false;}return true;}
+function ashDetect(e){const a=Math.atan2(player.y-e.y,player.x-e.x),dot=Math.cos(a-e.a);return dist(e,player)<95&&dot>.73&&ashLOS(e,player)||dist(e,player)<20&&ashLOS(e,player);}
+function ashEnemyTick(e,dt){
+ if(!e.hp)return;e.hit=Math.max(0,e.hit-dt);if(e.stun>0){e.stun-=dt;return;}
+ const d=dist(e,player),a=Math.atan2(player.y-e.y,player.x-e.x);e.timer-=dt;
+ if(e.patrol){
+  if(e.state==='patrol'){
+   const t=e.patrol[e.index],q=dist(e,t);if(q<4){e.index=1-e.index;}else {e.a=Math.atan2(t.y-e.y,t.x-e.x);const prev={x:e.x,y:e.y};move(e,Math.cos(e.a)*40*dt,Math.sin(e.a)*40*dt);if(dist(e,prev)<.2){for(const turn of [Math.PI/2,-Math.PI/2]){move(e,Math.cos(e.a+turn)*36*dt,Math.sin(e.a+turn)*36*dt);if(dist(e,prev)>.2)break;}}}
+   if(ashDetect(e)){e.state='seek';e.alert=6;e.timer=.6;sfx('warn');say('Une patrouille t’a repéré !',2);}return;
+  }
+  e.alert=(d<90&&ashLOS(e,player))?6:e.alert-dt;
+  if(e.alert<=0&&e.state==='seek'){e.state='patrol';e.index=dist(e,e.patrol[0])<dist(e,e.patrol[1])?0:1;return;}
+ }
+ if(e.state==='seek'){
+  const want=e.type==='spear'?30:78;if(d>want&&ashLOS(e,player))move(e,Math.cos(a)*43*dt,Math.sin(a)*43*dt);
+  else if(d>want&&!ashLOS(e,player)){let old={x:e.x,y:e.y};for(const ang of [a,a+Math.PI/2,a-Math.PI/2]){move(e,Math.cos(ang)*30*dt,Math.sin(ang)*30*dt);if(dist(e,old)>.7)break;}}
+  if(e.timer<=0&&d<(e.type==='spear'?55:125)&&ashLOS(e,player)){e.state='warn';e.timer=.72;e.a=a;e.mark={x:player.x,y:player.y};sfx('warn');}
+ }else if(e.state==='warn'&&e.timer<=0){
+  if(e.type==='spear'){for(let i=0;i<8;i++){move(e,Math.cos(e.a)*5,Math.sin(e.a)*5);if(dist(e,player)<20)hurt(e);}}
+  else for(let j=-1;j<=1;j++)ecBullet(e.x,e.y,e.a+j*.22,115);
+  e.state='rest';e.timer=1.15;burst(e.x,e.y,'#a8a0b7',12);
+ }else if(e.state==='rest'&&e.timer<=0){e.state='seek';e.timer=.65;}
+}
+function ashTick(dt){if(grappleLine&&(grappleLine.t-=dt)<=0)grappleLine=null;world.phaseFX=Math.max(0,world.phaseFX-dt);for(const e of world.enemies){ashEnemyTick(e,dt);if(mode!=='playing')return;}}
+function ashHUD(force){
+ const obj=ashObjective(),hint=msgTime>0?overlayText:ashNames[room-62]+(room===62||room===63?' · '+(world.dimension?'Échos':'Présent'):'')+(ashFound()?' · Sélénor brisée':'');
+ const key=[room,hp,potions,fmt(elapsed),obj,hint,ashFlags,world.dimension].join('|');if(!force&&hudCache===key)return;hudCache=key;
+ $('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('hearts').setAttribute('aria-label',hp+' cœurs sur 5');$('keys').textContent='5 / 5';$('clock').textContent=fmt(elapsed);$('potions').textContent=potions;$('objective').textContent=obj;$('hint').textContent=hint;$('steps').innerHTML=ashNames.map((_,i)=>'<span class="step '+(i<room-62?'done':i===room-62?'active':'')+'">'+(i<room-62?'✓':i+1)+'</span>').join('');
+}
+function ashJournal(){outsideDialog('Journal · Le Champ des serments',ashObjective()+'\n\nMédaillon : '+(ashHas(AS.medal)?'retrouvé':'à retrouver')+'\nSélénor : '+(ashFound()?'lame brisée récupérée · épée actuelle conservée':'pas encore retrouvée')+'\nÉquipement : Épée · Grappin · Braise · Solarys · Prisme\nPotions : '+potions+' · Pièces : '+coins,'◇');}
+function ashBrokenSword(x,y,scale=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ artPoly([[-5,-19],[-2,-23],[1,-17],[5,-21],[5,7],[-5,7]],'#658f9e');
+ artPoly([[0,-16],[5,-21],[5,7],[0,7]],'#c5e0dc');
+ rect(-3,-8,2,10,'#97dce6');artPoly([[-13,4],[-5,7],[5,7],[13,4],[12,10],[4,13],[-4,13],[-12,10]],'#c7a167');rect(-3,12,6,12,'#405f77');rect(-5,23,10,4,'#c7a167');rect(-2,-3,4,4,'#68bfce');ctx.restore();
+}
+function ashCarry(){
+ if(!ashFound()||mode==='menu'||!player)return;const x=player.x+(player.fx<-.15?10:-10),y=player.y-1;ctx.save();ctx.translate(x,y);ctx.rotate(-.30);glow(0,-7,11,'#76d4dd40');ashBrokenSword(0,-3,.46);ctx.restore();
+}
+function ashMiniMap(){
+ if(shadowMapMode!=='ash'){shadowMapMode='ash';const h=villageMap.querySelector('.village-map-head'),l=villageMap.querySelector('.village-map-legend');if(h)h.innerHTML='<span>VAELORN OCCUPÉE</span><span>Sorties</span>';if(l)l.innerHTML='<span>● Toi</span><span>■ Passages</span><span>■ Décombres</span>';}if(!villageMapVisible){villageMapVisible=true;villageMap.hidden=false;$('steps').hidden=true;}
+ const key=['ash-city',Math.round(player.x),Math.round(player.y),ashFlags].join('|');if(villageMapCache===key)return;villageMapCache=key;const c=villageMapCtx;if(!c)return;
+ const f=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*.5,y*.5,w*.5,h*.5);};
+ f(0,0,W,H,'#302831');f(24,24,432,240,'#5b494b');f(24,140,432,27,'#86706b');f(226,24,28,240,'#86706b');
+ for(const b of world.walls)f(b.x,b.y,b.w,b.h,'#3d333a');
+ for(const o of world.objects)if(o.kind==='ashExit'){f(o.x-6,o.y-6,12,12,'#bba08a');}
+ if(ashHas(AS.benjos)){f(324,210,12,12,'#79b8ae');}
+ f(player.x-5,player.y-5,10,10,'#f8dfbf');
+}
+function ashGround(){
+ const city=room===65,dim=world.dimension,rand=artRandom(2600+room*131+dim*14);
+ rect(0,0,W,H,city?'#201c2b':dim?'#29243c':'#2d2930');rect(24,24,432,240,city?'#43373b':dim?'#413753':'#514449');
+ for(let y=24;y<264;y+=16)for(let x=24;x<456;x+=16){rect(x,y,15,15,city?['#554247','#4a3c42','#514047'][Math.floor(rand()*3)]:dim?['#483952','#40364b','#4a3d55'][Math.floor(rand()*3)]:['#59484b','#504348','#61514e'][Math.floor(rand()*3)]);if(rand()<.4){rect(x+3,y+rand()*12,5,1,'#83717a66');rect(x+9,y+8,2,2,'#2623316a');}}
+ if(room===63||room===64){
+ const grass=dim?'#3f394c':room===63?'#454941':'#49463e';rect(24,24,432,240,grass);
+ for(let i=0;i<220;i++){const x=24+rand()*432,y=24+rand()*240;rect(x,y,3+rand()*12,1+rand()*4,dim?['#554862','#383345','#625573'][i%3]:['#53584b','#383c38','#666356'][i%3]);}
+ for(let i=0;i<45;i++){const x=30+rand()*418,y=35+rand()*220;if(blocked(x,y,4))continue;rect(x,y,1,6,'#7f7964');rect(x-2,y+2,1,4,'#625f50');rect(x+2,y+3,1,3,'#999079');}
+ for(let x=28;x<452;x+=20){const y=room===63?145+Math.sin(x*.021)*26:133+Math.sin(x*.02)*9;rect(x,y,21,5,dim?'#5c5264':'#74665c');}
+ for(const [x,y] of [[37,42],[435,52],[43,245],[434,239]]){ellipse(x,y+7,11,4,'#26262b');rect(x-2,y-14,4,22,'#4b403c');artPoly([[x-1,y-6],[x-12,y-17],[x-9,y-19],[x+2,y-9]],'#68594d');artPoly([[x+2,y-1],[x+12,y-14],[x+15,y-14],[x+4,y+2]],'#68594d');}
+ }
+ if(city){rect(24,140,432,27,'#695456');rect(226,24,28,240,'#695456');for(const h of world.houses){const {x,y,w,h:hh}=h;rect(x,y+14,w,hh-14,'#79645d');artPoly([[x-4,y+21],[x+w*.48,y-5],[x+w+4,y+19],[x+w*.83,y+22],[x+w*.65,y+7],[x+w*.5,y+24],[x+w*.36,y+10],[x+8,y+28]],'#4e3a42');rect(x+10,y+hh-16,16,16,'#29222b');rect(x+w-24,y+31,13,9,'#29222b');for(let j=0;j<10;j++){const xx=x+rand()*w,yy=y+25+rand()*(hh-22);rect(xx,yy,7,3,'#a08775');}glow(x+w*.7,y+hh*.6,34,'#ca64442e');}rect(213,101,54,42,'#51454c');ellipse(240,121,22,14,'#302d39');rect(220,111,14,3,'#988279');for(const b of world.walls.slice(4)){rect(b.x,b.y,b.w,b.h,'#4e4048');rect(b.x,b.y,b.w,3,'#917b76');for(let j=0;j<4;j++)rect(b.x+rand()*b.w,b.y+rand()*b.h,5,3,'#a18c7c');}}
+ else for(const b of world.walls){if(room===62&&b.y===111){rect(b.x,b.y,b.w,b.h,'#181725');rect(b.x,b.y,b.w,3,'#a08a7b');rect(b.x,b.y+b.h-3,b.w,3,'#6c5964');}else {rect(b.x+3,b.y+5,b.w,b.h,'#211d2b77');rect(b.x,b.y,b.w,b.h,'#696067');rect(b.x,b.y,b.w,4,'#9b8a85');for(let j=0;j<6;j++)rect(b.x+rand()*b.w,b.y+rand()*b.h,5,2,'#49434e');}}
+ if(room===62){if(ashHas(AS.bridge)){rect(215,111,50,31,'#765c53');for(let y=112;y<141;y+=6)rect(215,y,50,2,'#b89b78');rect(216,112,3,29,'#c9ad8a');rect(262,112,3,29,'#c9ad8a');}else rect(215,111,50,31,'#181725');}
+ for(let i=0;i<31;i++){const x=34+rand()*411,y=45+rand()*209;if(blocked(x,y,3))continue;if(city){rect(x,y,4+rand()*9,3,'#8b7771');}else {ctx.save();ctx.translate(x,y);ctx.rotate(rand()*TAU);rect(-1,-8,2,17,'#aba29a');rect(-5,4,10,2,'#8a6e63');rect(-1,6,2,4,'#514653');ctx.restore();if(i%3===0){ellipse(x+8,y,7,4,'#403843');rect(x+3,y-3,10,4,'#77717a');}}}
+ for(let x=0;x<W;x+=24){rect(x,0,23,24,'#252231');rect(x,264,23,24,'#252231');rect(x,22,23,2,'#75616a');}for(let y=24;y<264;y+=24){rect(0,y,24,23,'#252231');rect(456,y,24,23,'#252231');}
+ for(let i=0;i<28;i++)rect((i*73+gameTime*8)%W,(i*49+gameTime*4)%H,2,1,city?'#d89d8470':'#bcb0bd60');
+}
+function ashDrawObject(o){
+ if(o.dim!==undefined&&o.dim!==world.dimension)return;const {x,y}=o;
+ if(o.kind==='ashExit'){rect(x-13,y-12,26,22,'#4e414e');rect(x-11,y-10,22,3,'#9b8583');label(o.flag&&!ashHas(o.flag)?'×':o.to===16?'←':'↟',x,y+5,'#ebcba5',14);label(o.name,clamp(x,50,430),y-17,'#e8cbb1',8);}
+ else if(o.kind==='ashChain'){circle(x,y,11,'#b69a77',true);circle(x,y,7,'#a18c7b',true);rect(x-1,y-22,2,13,'#c2af90');}
+ else if(o.kind==='ashRecord'){glow(x,y,31,'#cab6f455');rect(x-7,y-14,14,24,'#ab9cc67c');label('◇',x,y+3,'#e1d3ff',15);}
+ else if(o.kind==='ashStone'||o.kind==='ashReset'){rect(x-8,y-11,16,19,'#80747b');rect(x-6,y-9,12,2,'#d2bca9');label(o.kind==='ashReset'?'↺':'◇',x,y+3,'#f0d7b6',11);}
+ else if(o.kind==='ashRest'){circle(x,y,12,'#625460');label('♥',x,y+4,'#e3adad',15);}
+ else if(o.kind==='ashMedal'){glow(x,y,28,'#f8d78e4f');circle(x,y,10,'#b9975a');circle(x,y,6,'#ebd3a0',true);label('✦',x,y+3,'#fff0bb',12);}
+ else if(o.kind==='ashBanner'){const n=[1,0,2].indexOf(o.id),on=ashHas(AS.banners)||n<world.ashSequence;rect(x-2,y-23,4,38,'#9b897c');artPoly([[x+2,y-22],[x+24,y-22],[x+24,y-5],[x+14,y-10],[x+2,y-5]],on?'#c3a879':world.dimension?'#8a70aa':'#51454d');if(world.dimension||on)label(o.symbol,x+13,y-11,'#f3dbb8',13);if(on)glow(x,y,24,'#dac39955');}
+ else if(o.kind==='ashSword'){rect(x-22,y+9,44,13,'#918185');rect(x-18,y+4,36,8,'#b6a19b');if(!ashFound()&&!(mode==='ashCine'&&ashStory==='blade'&&ashStoryT>=9.3)){glow(x,y-7,35+5*Math.sin(gameTime*3),'#82c4ce55');ashBrokenSword(x,y-8,.83);}}
+ else if(o.kind==='ashBenjos'){ellipse(x,y+5,18,8,'#241f2b');rect(x-17,y-2,28,8,'#497d7e');rect(x-15,y,8,6,'#cbbcac');rect(x+8,y-7,10,12,'#3b2e3b');rect(x+8,y-4,9,7,'#af7953');rect(x+8,y-8,10,5,'#302731');rect(x-15,y+4,7,4,'#433744');label('Benjos',x,y-15,'#e7d5bb',9);}
+}
+function ashDrawEnemy(e){
+ if(!e.hp)return;
+ if(e.patrol&&e.state==='patrol'){ctx.save();ctx.globalAlpha=.16;artPoly([[e.x,e.y],[e.x+Math.cos(e.a-.75)*90,e.y+Math.sin(e.a-.75)*90],[e.x+Math.cos(e.a)*94,e.y+Math.sin(e.a)*94],[e.x+Math.cos(e.a+.75)*90,e.y+Math.sin(e.a+.75)*90]],'#f6c18a');ctx.restore();}
+ if(e.state==='warn'){if(e.type==='spear')ecLine({x:e.x,y:e.y,x2:e.x+Math.cos(e.a)*70,y2:e.y+Math.sin(e.a)*70},'#f0a27a88',4);else circle(e.mark.x,e.mark.y,19,'#ec9aa966',true);}
+ ellipse(e.x,e.y+7,13,5,'#221b2c');ctx.save();ctx.translate(e.x,e.y);artPoly([[-11,8],[-9,-10],[0,-17],[9,-10],[11,8]],e.hit?'#fff5dc':room===65?'#5c4d6c':'#817480');rect(-7,-8,14,6,'#272331');rect(-4,-6,8,2,'#f4b790');rect(-8,7,5,4,'#413746');rect(3,7,5,4,'#413746');if(e.type==='spear'){rect(10,-16,3,29,'#c9b3a5');artPoly([[8,-15],[11,-24],[15,-15]],'#e0c6b0');}else {circle(0,-12,6,'#bd8da9',true);rect(0,-17,1,10,'#f6c1ca');}ctx.restore();rect(e.x-11,e.y-25,22*e.hp/e.max,2,'#e2a99c');
+}
+function ashRender(){
+ ctx.clearRect(0,0,W,H);ctx.save();if(shake)ctx.translate(rnd(-shake,shake),rnd(-shake,shake));ashGround();
+ for(const o of world.objects)ashDrawObject(o);for(const e of world.enemies)ashDrawEnemy(e);for(const b of world.bullets){circle(b.x,b.y,6,'#d399b377');circle(b.x,b.y,3,'#efd2c3');}for(const it of world.items)drawItem(it);drawPlayer();if(grappleLine)ecLine({x:player.x,y:player.y,x2:grappleLine.x,y2:grappleLine.y},'#dbb780',2);for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
+ if(world.phaseFX>0){rect(0,0,W,H,'#c3a1ff25');circle(player.x,player.y,130*(1-world.phaseFX/.65),'#d9c6eb',true);}
+ rect(24,25,Math.max(145,ashNames[room-62].length*5.2),15,'#231d30ed');label(ashNames[room-62].toUpperCase(),24+Math.max(145,ashNames[room-62].length*5.2)/2,36,'#e4cab8',9);
+ const o=ashNearby();if(o&&mode==='playing'){const x=clamp(o.x,60,420),y=clamp(o.y+24,50,254);rect(x-48,y-9,96,13,'#231d30ed');label('E · '+({ashExit:'Passer',ashSword:'Approcher',ashBenjos:'Parler',ashStone:'Lire',ashRecord:'Écouter',ashMedal:'Prendre',ashBanner:'Réveiller'}[o.kind]||'Examiner'),x,y,'#ffe9c9',9);}
+ if(flash>0)rect(0,0,W,H,'#ed52652a');ctx.restore();
+ if(mode==='ashCine')ashCineRender();
+}
+function ashCineStart(kind){
+ ashStory=kind;ashStoryT=0;ashStoryPaused=false;mode='ashCine';keysHeld.clear();if(typeof joyPointer!=='undefined')joyPointer=null;if(typeof clearJoy==='function')clearJoy();$('overlay').classList.add('hidden');$('pause').disabled=true;initAudio();sfx(kind==='blade'?'ring':'transform');
+}
+function ashCineLength(){return ashStory==='blade'?12:7.5;}
+function ashCineFinish(){
+ if(mode!=='ashCine')return;const kind=ashStory;ashStory='';ashStoryPaused=false;
+ if(kind==='blade'){ashFlags|=AS.blade;saveCheckpoint();sfx('good');resume();updateHUD(true);say('Sélénor · Lame brisée récupérée. Ton épée actuelle reste équipée.',6);burst(player.x,player.y,'#a0e7eb',32);}
+ else {ashFlags|=AS.arrival;saveCheckpoint();resume();updateHUD(true);say('Vaelorn est occupée. Retrouve Benjos.',4);}
+}
+function ashCineTick(dt){if(ashStoryPaused||document.hidden)return;let prev=ashStoryT;ashStoryT+=dt;if(ashStory==='blade'&&prev<7.2&&ashStoryT>=7.2)sfx('transform');if(ashStoryT>=ashCineLength())ashCineFinish();}
+function ashCineKey(e){if(e.repeat)return;const k=e.key.toLowerCase();if(['enter','e',' '].includes(k)){e.preventDefault();ashCineFinish();}else if(k==='escape'){e.preventDefault();ashStoryPaused=!ashStoryPaused;}}
+function ashCineCaption(title,body){rect(0,0,W,30,'#0c0b14f5');rect(0,224,W,64,'#0c0b14f5');label(title,240,20,'#ebd4b8',13);label(body,240,245,'#f5e6d3',10);label(ashStoryPaused?'PAUSE · Échap pour reprendre':'Interagir / E pour passer',240,268,'#b7a99e',9);rect(24,279,432*ashStoryT/ashCineLength(),2,'#bba785');}
+function ashSilhouette(x,y,dir,hero=true){
+ ctx.save();ctx.translate(x,y);ctx.scale(dir,1);artPoly([[-13,17],[-12,-5],[-5,-15],[6,-15],[13,-4],[17,17]],hero?'#8391a9':'#49324e');rect(-7,-24,14,13,hero?'#899aab':'#76516f');rect(-4,-21,8,2,hero?'#d6e0d5':'#e6a3d4');rect(-9,17,7,11,'#302c3c');rect(3,17,7,11,'#302c3c');ctx.restore();
+}
+function ashCineRender(){
+ const t=ashStoryT;
+ if(ashStory==='arrival'){rect(0,0,W,H,'#191220'+(t<2?'dd':'45'));if(t<2.1){rect(0,0,W,H,'#11101bd5');label('VAELORN',240,130,'#d5bbad',25);label('QUELQUES HEURES PLUS TARD',240,153,'#a89a9d',10);}else{for(let i=0;i<65;i++)rect((i*57+t*22)%W,(i*29+t*9)%H,2,1,'#e7a08488');}ashCineCaption('VAELORN · LE SILENCE',''+(t<2.6?'Le vent se lève. Les rues ne résonnent plus.':t<5?'Les portes ont cédé. Des patrouilles occupent la ville.':'Où sont les habitants ? Où est Benjos ?'));return;}
+ if(t<2.1){rect(0,0,W,H,'#1b2437'+Math.round(clamp(t/2.1,0,1)*200).toString(16).padStart(2,'0'));circle(240,70,26+t*45,'#aadee2',true);ashCineCaption('SÉLÉNOR · L’ÉCHO','Au contact de la lame, le monde s’efface…');return;}
+ if(t<9.3){
+  rect(0,0,W,H,'#443347');rect(0,144,W,144,'#51434e');for(let i=0;i<8;i++)artPoly([[i*77-50,144],[i*77-10,75+(i*19)%45],[i*77+40,144]],'#675263');for(let i=0;i<48;i++)rect((i*79+t*11)%480,36+(i*37)%175,2,1,'#e2c1a977');
+  circle(240,94,34,'#d9bf9f11');for(let i=0;i<5;i++){circle(240+Math.cos(i*TAU/5+t)*38,94+Math.sin(i*TAU/5+t)*21,5,'#d8a4c4');}
+  const a=clamp((t-2.2)/4.3,0,1),hx=111+a*85,ex=375-a*88;ashSilhouette(hx,163,1,true);ashSilhouette(ex,163,-1,false);
+  if(t<7.2){ctx.save();ctx.translate(hx+18,149);ctx.rotate(-.95+Math.sin(t*4)*.55);rect(-30,-2,60,5,'#dcebd8');rect(-2,-9,4,18,'#d6b376');ctx.restore();if(t>5.7){circle(240,155,25+Math.sin(t*10)*6,'#c3dfea',true);rect(235,143,10,24,'#f9e7d499');}}
+  else {const b=t-7.2;ctx.save();ctx.translate(240,154);ctx.rotate(b*1.6);rect(-22-b*14,-2,18,5,'#d5e7db');rect(5+b*20,-1,18,5,'#a8d1d6');ctx.restore();for(let i=0;i<19;i++){const a=i*TAU/19,rr=b*44+7;rect(240+Math.cos(a)*rr,154+Math.sin(a)*rr,3,2,'#dfd0ba');}rect(0,0,W,H,'#e8d1e4'+Math.round(Math.max(0,.35-b*.3)*255).toString(16).padStart(2,'0'));}
+  ashCineCaption('LE DERNIER AFFRONTEMENT',t<5?'Des silhouettes semblent se souvenir de leur serment.':t<7.2?'La lame s’oppose au pouvoir d’Aethron.':'Sélénor se brise. Les cinq pouvoirs sont séparés.');return;
+ }
+ rect(0,0,W,H,'#0f203a55');glow(player.x,player.y-20,28+Math.sin(t*7)*4,'#8de0e97a');ashBrokenSword(player.x-15,player.y-17,.7);ashCineCaption('SÉLÉNOR · LAME BRISÉE','Le présent revient. Une faible pulsation subsiste.');
+}
+function ashScore(){if(mode==='ashCine')return ashStory==='blade'?(ashStoryT>=9.3?'':'selenorLegend'):'vaelornFall';if(room===65)return world.enemies.some(e=>e.hp&&e.state!=='patrol'&&e.alert>0)?'occupationFight':'vaelornFall';if(room===64&&world.enemies.some(e=>e.hp))return 'oathFight';return room===62?'ashArchives':world.dimension?'oathEcho':'oathField';}
+const ashMusic=[
+ ['ashArchives',65,[[43,50,58],[42,49,57],[39,46,54],[41,48,57]],[67,0,0,0,70,0,65,0,67,0,0,0,62,0,0,0]],
+ ['oathEcho',54,[[45,52,60],[41,48,57],[43,50,59],[40,47,56]],[69,0,72,0,76,0,0,0,74,0,72,0,69,0,0,0]],
+ ['oathField',70,[[45,52,60],[41,48,57],[43,50,59],[40,47,56]],[69,72,0,0,76,0,72,0,65,0,69,0,72,0,0,0]],
+ ['oathFight',116,[[43,50,58],[41,48,57],[39,46,54],[42,49,57]],[67,74,70,0,65,72,69,0,63,70,66,0,66,73,69,0]],
+ ['vaelornFall',46,[[45,52,60],[41,48,57],[43,50,58],[40,47,56]],[69,0,0,0,64,0,0,0,67,0,65,0,64,0,0,0]],
+ ['occupationFight',104,[[38,45,53],[41,48,56],[39,46,54],[40,47,55]],[62,0,69,65,0,62,0,69,65,0,68,64,0,66,0,0]]
+];for(const [name,bpm,chords,m] of ashMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8)]};const fight=name.includes('Fight');soundPalettes[name]={lead:fight?'triangle':'sine',pad:'triangle',cut:fight?1300:640,attack:fight?.04:.2,echo:.12,bell:true,drums:fight,brass:false};}
 
 if(analyticsAccount&&analyticsChoice()==='oui')analyticsEnable();
 menu();requestAnimationFrame(loop);

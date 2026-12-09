@@ -1,5 +1,13 @@
 # Le Donjon oublié — Historique
 
+## V2.6 — Le Champ des serments
+- Nouvelle quête scénarisée à Cendralis avec Ilyan, le médaillon des gardiens et des souvenirs à découvrir.
+- Quatre zones : archives, champ de bataille, mémorial et Vaelorn occupée.
+- Énigmes utilisant le Grappin et le Prisme, gardiens et patrouilles avec détection visuelle.
+- Cinématique originale de la mémoire de Sélénor, lame brisée visible sur le héros, arme actuelle conservée.
+- Retour à Vaelorn, cinématique de découverte, Benjos blessé, carte adaptée et six nouvelles ambiances musicales.
+- Sauvegardes compatibles ; la reconquête de Vaelorn débute au prochain chapitre.
+
 ## V2.5.1 — Panneau de Vaelorn
 - Le panneau du village affiche uniquement son nom, sans indication ni fenêtre de lecture.
 
