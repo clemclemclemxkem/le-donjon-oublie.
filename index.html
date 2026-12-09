@@ -98,7 +98,7 @@ button{border-color:#675d63;background:linear-gradient(145deg,#303648,#222737);c
 </head>
 <body class="mobile">
 <main class="shell">
-<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V2.7</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
+<header class="mast"><div class="brand"><div class="seal"><span>✧</span></div><div><div class="eyebrow">Édition mobile · V3.0</div><h1>Le Donjon oublié</h1></div></div><div class="actions"><button id="sound" aria-label="Activer ou couper le son" aria-pressed="true">♫ Son</button><button id="journal" aria-label="Journal et inventaire">Journal</button><button id="pause">Pause</button></div></header>
 <section class="hud" aria-label="Statistiques">
 <div><label>Vitalité</label><div id="hearts" class="hearts"></div></div><div><label>Clés</label><div id="keys" class="value">0 / 4</div></div><div><label>Chrono</label><div id="clock" class="value">00:00</div></div><div><label>Potions</label><div id="potions" class="value">0</div></div>
 </section>
@@ -173,13 +173,13 @@ function makeRoom(i){
 }
 function beginRoom(i){room=i;world=makeRoom(i);player={...pt(9.5,10),r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.1,walk:0};if(i>0){hp=Math.min(5,hp+1);if(i===4){hp=5;potions=Math.max(potions,1);}}
  particles=[];shake=0;flash=0;msgTime=0;overlayText='';makeFloor();updateHUD(true);if(i===4)say('Le Veilleur de nuit se réveille… Observe ses attaques !',5);else say(names[i],2.8);introduceMonsters();if(mode!=='menu')saveCheckpoint();}
-function start(){analyticsStart(false);ashFlags=ashMemories=rebFlags=0;echoPending=null;echoReady=echoVisual=0;ashStory='';loreClues=0;loreWitness=loreSeen=false;truthSceneIndex=-1;eclipseFlags=truthStage=0;prism=fifthSeal=creatorFound=false;shadowStage=shadowClues=shadowRescue=shadowFlowers=shadowSide=0;shadowIntro=shadowCache=false;solarys=fourthSeal=aethronMet=false;solMode='warm';palaceFlags=0;nightStage=0;frostStage=frostClues=frostRescued=frostFlowers=frostSide=0;frostIntro=frostPalaceSeen=false;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
+function start(){analyticsStart(false);ashFlags=ashMemories=rebFlags=finFlags=finPillars=0;finPhase=1;finEchoing=false;echoPending=null;echoReady=echoVisual=0;ashStory='';loreClues=0;loreWitness=loreSeen=false;truthSceneIndex=-1;eclipseFlags=truthStage=0;prism=fifthSeal=creatorFound=false;shadowStage=shadowClues=shadowRescue=shadowFlowers=shadowSide=0;shadowIntro=shadowCache=false;solarys=fourthSeal=aethronMet=false;solMode='warm';palaceFlags=0;nightStage=0;frostStage=frostClues=frostRescued=frostFlowers=frostSide=0;frostIntro=frostPalaceSeen=false;proBandage=false;proSword=false;chapter=0;evidence=0;ember=false;thirdSeal=false;ore=0;delivered=false;forgeSeen.clear();hookReady=forgeCooldown=0;grapple=false;waterSeal=false;waterKeys=0;waterSeen.clear();quest=0;herbs=[];coins=0;introduced.clear();introQueue=[];$('pause').disabled=false;$('pause').textContent='Pause';hp=5;found=0;potions=0;elapsed=0;gameTime=0;stats.kills=0;stats.deaths=0;keysHeld.clear();mode='playing';$('overlay').classList.add('hidden');enterPrologue(PROLOGUE);initAudio();C.focus();}
 function fmt(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');}
 function modal(title,body,buttons,sub='',icon='✧'){joyPointer=null;clearJoy();const el=$('overlay');el.classList.remove('legend-story','truth-reveal','hidden','tablet-reading','treasure-reveal','npc-talk','opening-story','opening-0','opening-1','opening-2');el.replaceChildren();const m=document.createElement('div');m.className='modal';const d=document.createElement('div');d.className='crest';d.textContent=icon;m.append(d);const h=document.createElement('h2');h.textContent=title;m.append(h);const p=document.createElement('p');p.textContent=body;m.append(p);const b=document.createElement('div');b.className='modal-buttons';for(const [label,fn,primary] of buttons){const x=document.createElement('button');x.textContent=label;x.className=primary?'primary':'';x.addEventListener('click',fn);b.append(x);}m.append(b);const s=document.createElement('p');s.className='sub';s.textContent=sub;m.append(s);el.append(m);}
-function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V2.7 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
+function menu(){analyticsPlaying=false;$('pause').disabled=true;mode='menu';hp=5;found=0;potions=0;elapsed=0;beginRoom(0);const saved=getSave();const buttons=saved?[['Continuer l’aventure',continueGame,true],['Nouvelle partie',confirmNew,false]]:[['Commencer l’aventure',openStory,true]];buttons.push(['Récit du royaume',()=>openStory(true),false]);if(analyticsAccount)buttons.push(['Statistiques facultatives',analyticsSettings,false]);modal('Le Donjon oublié','Les Cinq Sceaux · Une aventure à travers un royaume oublié.',buttons,'V3.0 · Sauvegarde locale par salle · Aventure solo','✧');if(analyticsAccount&&analyticsChoice()===null)analyticsSettings();}
 function confirmNew(){modal('Nouvelle partie ?','Ta sauvegarde actuelle sera remplacée.',[['Annuler',menu,true],['Recommencer',openStory,false]],'Une seule sauvegarde par navigateur','◇');}
 function pause(){if(mode==='playing'){pendingStrike=null;mode='paused';$('pause').textContent='Reprendre';keysHeld.clear();modal('En pause','Le temps et les créatures se sont arrêtés.',[['Reprendre',resume,true],['Retour au menu',menu,false]],'Appuie sur Reprendre','Ⅱ');}else if(mode==='paused')resume();}
-function resume(){pendingStrike=null;$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
+function resume(){if(world)world.finConfirm=false;pendingStrike=null;$('pause').disabled=false;$('pause').textContent='Pause';mode='playing';$('overlay').classList.add('hidden');keysHeld.clear();initAudio();C.focus();}
 function finish(win){analyticsEnd(win);$('pause').disabled=true;mode=win?'won':'lost';keysHeld.clear();if(win){hp=5;saveCheckpoint(5);modal('Premier sceau libéré','Le Veilleur de nuit est vaincu. La lumière du jour révèle un chemin vers Vaelorn… ton aventure ne fait que commencer.',[['Découvrir le village',()=>enterOutside(5),true]],'Temps : '+fmt(elapsed)+' · Premier donjon terminé','♛');}else{modal('Les ténèbres t’ont saisi','Ton dernier cœur s’est éteint. Reprends au début de ta dernière salle sauvegardée.',[['Réessayer',continueGame,true],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills,'◇');}updateHUD(true);}
 function readTablet(o){
  world.clue=true;mode='reading';keysHeld.clear();$('pause').disabled=true;
@@ -326,7 +326,7 @@ function scoreBeat(name,bus,t,i){
 }
 function desiredScore(){
  if(document.hidden||mode==='paused'||mode==='menu'||!world)return '';
- if(mode==='ashCine')return ashScore();if(inAsh()&&mode!=='won'&&mode!=='lost')return ashScore();if(mode==='legend')return 'selenorLegend';if(truthSceneIndex>=0)return 'aethronTruth';if(mode==='opening')return 'prologue';if(mode==='won')return 'victory';if(mode==='lost')return 'defeat';if(inEclipse())return ecScore();if(room===5&&fifthSeal&&truthStage>=1)return 'vaelornUnease';if(room===5&&fifthSeal&&truthStage===0)return 'aethronTruth';if(room===6&&loreActive())return 'loreSearch';if(inShadow())return mode==='playing'&&world.enemies.some(e=>e.hp&&dist(e,player)<90)?'shadowFight':shadowMusic[world.stage][0];if(inPalace()){if(world.king?.hp>0)return world.king.state==='shift'?'':world.king.phase===3?'vaelkris3':world.king.phase===2?'vaelkris2':'vaelkris';if(world.guardian?.hp>0)return 'orvyss';if(mode==='reading'&&room===39)return '';return world.enemies.some(e=>e.hp&&dist(e,player)<90)?'palaceFight':room===46?'palaceSeal':[41,43,44].includes(room)?'palacePuzzle':'palace';}if(inFrost())return world.frostBoss?.hp>0?'frostBoss':mode==='playing'&&world.enemies.some(e=>e.hp>0&&dist(e,player)<100)?'frostFight':room===34?'frostVillage':room===36?'frostCave':room===38?'frostPalace':'frostTrail';if(inNight())return world.nightBoss?.hp>0?(world.nightBoss.state==='shift'?'':world.nightBoss.phase===2?'fury':'boss'):world.enemies.some(e=>e.hp>0)?'combat':'ruins';if(room===5&&nightActive())return 'ruins';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'prologueFight':'prologue';
+ if(mode==='ashCine')return ashScore();if(inAsh()&&mode!=='won'&&mode!=='lost')return ashScore();if(mode==='legend')return 'selenorLegend';if(truthSceneIndex>=0)return 'aethronTruth';if(mode==='opening')return 'prologue';if(mode==='won')return finSealed()?'finCredits':'victory';if(mode==='lost')return 'defeat';if(inEclipse())return ecScore();if(room===5&&fifthSeal&&truthStage>=1)return 'vaelornUnease';if(room===5&&fifthSeal&&truthStage===0)return 'aethronTruth';if(room===6&&loreActive())return 'loreSearch';if(inShadow())return mode==='playing'&&world.enemies.some(e=>e.hp&&dist(e,player)<90)?'shadowFight':shadowMusic[world.stage][0];if(inPalace()){if(world.king?.hp>0)return world.king.state==='shift'?'':world.king.phase===3?'vaelkris3':world.king.phase===2?'vaelkris2':'vaelkris';if(world.guardian?.hp>0)return 'orvyss';if(mode==='reading'&&room===39)return '';return world.enemies.some(e=>e.hp&&dist(e,player)<90)?'palaceFight':room===46?'palaceSeal':[41,43,44].includes(room)?'palacePuzzle':'palace';}if(inFrost())return world.frostBoss?.hp>0?'frostBoss':mode==='playing'&&world.enemies.some(e=>e.hp>0&&dist(e,player)<100)?'frostFight':room===34?'frostVillage':room===36?'frostCave':room===38?'frostPalace':'frostTrail';if(inNight())return world.nightBoss?.hp>0?(world.nightBoss.state==='shift'?'':world.nightBoss.phase===2?'fury':'boss'):world.enemies.some(e=>e.hp>0)?'combat':'ruins';if(room===5&&nightActive())return 'ruins';if(inPrologue())return world.enemies.some(e=>e.hp>0)?'prologueFight':'prologue';
  if(room===15||room===16)return world.enemies.some(e=>e.hp>0)?'cinderFight':room===15?'cinder':'ruins';if(room>=17){if(world.forgeBoss?.hp>0)return world.forgeBoss.state==='shift'?'':world.forgeBoss.phase===3?'forgeFury':'forgeBoss';return mode==='reading'?'forge':world.enemies.some(e=>e.hp>0)?'forgeFight':'forge';}if(room>=7){if(mode==='reading')return 'water';if(world.waterBoss?.hp>0)return world.waterBoss.state==='shift'?'':world.waterBoss.phase===3?'waterFury':'leviathan';return world.enemies.some(e=>e.hp>0)?'waterFight':'water';}if(room===6)return 'forest';if(room===5)return 'village';if(mode==='reading')return 'puzzle';
  if(room===4&&world.boss?.hp>0)return world.boss.state==='shift'?'':world.boss.phase===2?'fury':'boss';
  if(world.enemies.some(e=>e.hp>0)|| (room<4&&!world.cleared))return 'combat';
@@ -356,7 +356,7 @@ function music(){
  }
 }
 $('sound').onclick=()=>{audioOn=!audioOn;$('sound').textContent=audioOn?'♫ Son':'♪ Muet';$('sound').setAttribute('aria-pressed',String(audioOn));if(audioOn){initAudio();if(master)master.gain.value=.30;}else if(master)master.gain.value=0;};$('pause').onclick=pause;
-function down(e){if(mode==='ashCine'){ashCineKey(e);return;}if(mode==='legend'){legendKey(e);return;}if(mode==='reading'&&truthSceneIndex>=0){if(!e.repeat&&['enter',' ','e','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();truthNext();}return;}if(mode==='opening'){if(!e.repeat){const key=e.key.toLowerCase();if(['enter',' ','e','arrowright'].includes(key)){e.preventDefault();openingNext();}else if(key==='arrowleft'){e.preventDefault();openingBack();}else if(key==='escape'){e.preventDefault();menu();}}return;}if(mode==='dialogue'){talkKey(e);return;}let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='KeyF'||k.toLowerCase()==='f')useHook();if(code==='KeyG'||k.toLowerCase()==='g')useEmber();if(code==='KeyJ'||k.toLowerCase()==='j')journal();if(code==='KeyT'||k.toLowerCase()==='t')toggleSolarys();if(code==='KeyC'||k.toLowerCase()==='c')castSolarys();if(code==='KeyV'||k.toLowerCase()==='v')ecToggle();if(code==='Space'||k===' ')requestStrike();}}
+function down(e){if(mode==='reading'&&room===74&&world.finConfirm){if(!e.repeat){const k=e.key.toLowerCase();if(k==='escape'){e.preventDefault();resume();}else if(['e','enter'].includes(k)){e.preventDefault();finConfirmSeal();}}return;}if(mode==='ashCine'){ashCineKey(e);return;}if(mode==='legend'){legendKey(e);return;}if(mode==='reading'&&truthSceneIndex>=0){if(!e.repeat&&['enter',' ','e','arrowright'].includes(e.key.toLowerCase())){e.preventDefault();truthNext();}return;}if(mode==='opening'){if(!e.repeat){const key=e.key.toLowerCase();if(['enter',' ','e','arrowright'].includes(key)){e.preventDefault();openingNext();}else if(key==='arrowleft'){e.preventDefault();openingBack();}else if(key==='escape'){e.preventDefault();menu();}}return;}if(mode==='dialogue'){talkKey(e);return;}let k=e.key,code=e.code||k;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Escape','KeyE','KeyR','KeyZ','KeyQ','KeyS','KeyD','KeyW','KeyA'].includes(code)||['z','q','s','d','e','r',' '].includes(k.toLowerCase()))e.preventDefault();if(mode==='reading'){if(!e.repeat&&(code==='Escape'||code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();resume();}return;}if(mode==='intro'){if(!e.repeat&&(code==='Enter'||code==='Space'||code==='KeyE'||k.toLowerCase()==='e')){e.preventDefault();if(room>=7)nextWaterIntro();else nextIntro();}return;}if(code==='Escape'&&!e.repeat){pause();return;}if(mode!=='playing')return;keysHeld.add(code);keysHeld.add(k.toLowerCase());if(!e.repeat){if(k.toLowerCase()==='e'||code==='KeyE')interact();if(k.toLowerCase()==='r'||code==='KeyR')heal();if(code==='KeyF'||k.toLowerCase()==='f')useHook();if(code==='KeyG'||k.toLowerCase()==='g')useEmber();if(code==='KeyJ'||k.toLowerCase()==='j')journal();if(code==='KeyT'||k.toLowerCase()==='t')toggleSolarys();if(code==='KeyC'||k.toLowerCase()==='c')castSolarys();if(code==='KeyV'||k.toLowerCase()==='v')ecToggle();if(code==='Space'||k===' ')requestStrike();}}
 function up(e){keysHeld.delete(e.code);keysHeld.delete(e.key.toLowerCase());}
 // Clic gauche sur le terrain : même attaque et même délai que la barre espace.
 C.addEventListener('pointerdown',e=>{
@@ -398,7 +398,7 @@ function heal(){if(mode!=='playing')return;if(potions<1){say('Aucune potion disp
 function strikeTarget(e){const dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy),dot=(dx*player.fx+dy*player.fy)/Math.max(1,d);return d<=(e.r+(restored()?36:29))&&(dot>-.18||d<e.r+10)&&!world.walls.some(b=>{for(let j=1;j<5;j++){let t=j/5;if(circleRect(player.x+dx*t,player.y+dy*t,1,b))return true;}return false;});}
 let pendingStrike=null;
 function requestStrike(){if(mode!=='playing')return;if(player.cd>0){pendingStrike={player,until:gameTime+.22};return;}pendingStrike=null;attack();}
-function attack(){if(mode!=='playing'||player.cd>0)return;rbEchoPrepare();if(restored())tone(540,.17,'triangle',.035,1140);if(inAsh()){ashAttack();return;}if(inEclipse()){ecAttack();return;}if(inShadow()){shadowAttack();return;}if(inPalace()){palaceAttack();return;}if(inFrost()){frostAttack();return;}if(inNight()){nightAttack();return;}if(inPrologue()){proAttack();return;}if(room>=15){cinderAttack();return;}if(room>=7){waterAttack();return;}player.cd=.43;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;const d=Math.max(1,dist(player,e));move(e,(e.x-player.x)/d*10,(e.y-player.y)/d*10);sfx(e.type==='guard'?'guardHit':'hit');burst(e.x,e.y,e.type==='guard'?'#c3b6cf':'#85d8be',8);if(e.hp===0){stats.kills++;if(stats.kills%3===0)drop(e.x,e.y,'heart');else if(stats.kills%5===0)drop(e.x,e.y,'potion');}}
+function attack(){if(mode!=='playing'||player.cd>0||finSealed())return;rbEchoPrepare();if(restored())tone(540,.17,'triangle',.035,1140);if(inAsh()){ashAttack();return;}if(inEclipse()){ecAttack();return;}if(inShadow()){shadowAttack();return;}if(inPalace()){palaceAttack();return;}if(inFrost()){frostAttack();return;}if(inNight()){nightAttack();return;}if(inPrologue()){proAttack();return;}if(room>=15){cinderAttack();return;}if(room>=7){waterAttack();return;}player.cd=.43;player.attack=.21;sfx('attack');for(const e of world.enemies){if(e.hp<=0||!strikeTarget(e))continue;e.hp--;e.hit=.17;e.stun=.38;e.wind=0;const d=Math.max(1,dist(player,e));move(e,(e.x-player.x)/d*10,(e.y-player.y)/d*10);sfx(e.type==='guard'?'guardHit':'hit');burst(e.x,e.y,e.type==='guard'?'#c3b6cf':'#85d8be',8);if(e.hp===0){stats.kills++;if(stats.kills%3===0)drop(e.x,e.y,'heart');else if(stats.kills%5===0)drop(e.x,e.y,'potion');}}
  const b=world.boss;if(b&&b.hp>0&&strikeTarget(b)){if(b.state==='recover'){b.hp=Math.max(0,b.hp-2);b.recoverHits=(b.recoverHits||0)+1;b.hit=.2;sfx('guardHit');burst(b.x,b.y,'#d4b7ff',18);shake=3;if(b.hp<=0){stats.kills++;burst(b.x,b.y,'#f8daa0',60);world.bullets=[];world.hazards=[];world.cleared=true;world.opened=true;say('Le Veilleur de nuit est vaincu ! Rejoins la porte de sortie au nord.',8);sfx('good');}else if(b.hp<=18&&b.phase===1){b.phase=2;b.state='shift';b.timer=2.8;b.shiftBurst=false;world.bullets=[];world.hazards=[];say('Phase II — le Veilleur de nuit libère sa colère !',5);sfx('transform');burst(b.x,b.y,'#caa4ff',35);}else if(b.recoverHits>=2){b.state='idle';b.timer=b.phase===1?1.2:.7;}}else {say('Son armure résiste. Attends qu’il soit vulnérable !',1.2);sfx('shield');}}
 }
 function puzzleSolved(){if(world.solved)return;world.solved=true;sfx('good');say('Le sceau ancien est brisé !',4);burst(W/2,50,'#f5d18b',25);}
@@ -446,7 +446,7 @@ function update(dt){if(mode!=='playing')return;analyticsTick(dt);elapsed+=dt;gam
  if(has('Space',' ','MouseAttack')||pendingStrike){if(player.cd<=0){pendingStrike=null;attack();}}
  if(inAsh())ashTick(dt);else if(inEclipse())ecTick(dt);else if(inShadow())shadowTick(dt);else if(inPalace())palaceTick(dt);else if(inFrost())frostTick(dt);else if(inNight())nightTick(dt);else if(room>=15&&!inPrologue())cinderTick(dt);else if(room>=7&&!inPrologue())waterTick(dt);else for(const e of world.enemies)if(e.hp>0&&mode==='playing')updateEnemy(e,dt);if(mode!=='playing')return;
  if(room<5)waveCheck();if(mode!=='playing')return;updateBoss(dt);if(mode!=='playing')return;
- for(const b of world.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(blocked(b.x,b.y,b.r)||b.life<=0)b.life=0;else if(dist(b,player)<b.r+player.r){hurt(b);b.life=0;}}
+ for(const b of world.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(blocked(b.x,b.y,b.r)||b.life<=0)b.life=0;else if((b.dim===undefined||b.dim===world.dimension)&&dist(b,player)<b.r+player.r){hurt(b);b.life=0;}}
  world.bullets=world.bullets.filter(b=>b.life>0);world.hazards=world.hazards.filter(h=>(h.life-=dt)>0);
  world.items=world.items.filter(it=>{it.age+=dt;if(dist(it,player)<15&&(it.kind!=='heart'||hp<5)){if(it.kind==='heart')hp=Math.min(5,hp+1);else potions++;sfx('good');burst(it.x,it.y,'#8fe6b3',9);return false;}return true;});
  for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*16;}particles=particles.filter(p=>p.life>0);rbEchoTick(dt);updateHUD();
@@ -506,9 +506,9 @@ function loop(t){let dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mode==='pla
 // V1.1 — Au-delà des murs. Les deux cartes partagent les commandes du donjon.
 const SAVE_KEY='donjon-oublie-v11';
 let quest=0,herbs=[],coins=0;
-function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=69&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
-function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,proBandage,proSword,nightStage,frostStage,frostClues,frostRescued,frostFlowers,frostSide,frostIntro,frostPalaceSeen,solarys,solMode,fourthSeal,palaceFlags,aethronMet,shadowStage,shadowClues,shadowRescue,shadowFlowers,shadowSide,shadowIntro,shadowCache,eclipseFlags,prism,fifthSeal,truthStage,creatorFound,loreClues,loreWitness,loreSeen,ashFlags,ashMemories,rebFlags,kills:stats.kills}));return true;}catch{return false;}}
-function continueGame(){const s=getSave();if(!s){start();return;}analyticsStart(true);rebFlags=s.rebFlags||0;echoPending=null;echoReady=echoVisual=0;ashFlags=s.ashFlags||0;ashMemories=(s.ashMemories||0)&3;ashStory='';loreClues=(s.loreClues||0)&3;loreWitness=!!s.loreWitness;loreSeen=!!s.loreSeen;truthSceneIndex=-1;eclipseFlags=s.eclipseFlags||0;prism=!!s.prism;fifthSeal=!!s.fifthSeal;truthStage=s.truthStage||0;creatorFound=!!s.creatorFound;shadowStage=s.shadowStage||0;shadowClues=s.shadowClues||0;shadowRescue=s.shadowRescue||0;shadowFlowers=s.shadowFlowers||0;shadowSide=s.shadowSide||0;shadowIntro=!!s.shadowIntro;shadowCache=!!s.shadowCache;nightStage=s.nightStage||0;solarys=!!s.solarys;solMode=s.solMode==='cold'?'cold':'warm';fourthSeal=!!s.fourthSeal;palaceFlags=s.palaceFlags||0;aethronMet=!!s.aethronMet;frostStage=s.frostStage||0;frostClues=s.frostClues||0;frostRescued=s.frostRescued||0;frostFlowers=s.frostFlowers||0;frostSide=s.frostSide||0;frostIntro=!!s.frostIntro;frostPalaceSeen=!!s.frostPalaceSeen;proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=62)enterAsh(s.room,true);else if(s.room>=53)enterEclipse(s.room,true);else if(s.room>=47)enterShadow(s.room,true);else if(s.room>=39)enterPalace(s.room,true);else if(s.room>=33)enterFrost(s.room,true);else if(s.room>=29)enterNight(s.room,true);else if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
+function getSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&s.v===1&&Number.isInteger(s.room)&&s.room>=0&&s.room<=75&&Number.isInteger(s.hp)&&s.hp>=1&&s.hp<=5&&Array.isArray(s.herbs)?s:null;}catch{return null;}}
+function saveCheckpoint(r=room){try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,room:r,hp:Math.max(1,hp),found,potions,elapsed,quest,herbs,coins,grapple,waterSeal,chapter,evidence,ember,thirdSeal,ore,delivered,proBandage,proSword,nightStage,frostStage,frostClues,frostRescued,frostFlowers,frostSide,frostIntro,frostPalaceSeen,solarys,solMode,fourthSeal,palaceFlags,aethronMet,shadowStage,shadowClues,shadowRescue,shadowFlowers,shadowSide,shadowIntro,shadowCache,eclipseFlags,prism,fifthSeal,truthStage,creatorFound,loreClues,loreWitness,loreSeen,ashFlags,ashMemories,rebFlags,finFlags,finPhase,finPillars,kills:stats.kills}));return true;}catch{return false;}}
+function continueGame(){const s=getSave();if(!s){start();return;}analyticsStart(true);finFlags=s.finFlags||0;finPhase=Math.min(6,Math.max(1,s.finPhase||1));finPillars=(s.finPillars||0)&31;finEchoing=false;rebFlags=s.rebFlags||0;echoPending=null;echoReady=echoVisual=0;ashFlags=s.ashFlags||0;ashMemories=(s.ashMemories||0)&3;ashStory='';loreClues=(s.loreClues||0)&3;loreWitness=!!s.loreWitness;loreSeen=!!s.loreSeen;truthSceneIndex=-1;eclipseFlags=s.eclipseFlags||0;prism=!!s.prism;fifthSeal=!!s.fifthSeal;truthStage=s.truthStage||0;creatorFound=!!s.creatorFound;shadowStage=s.shadowStage||0;shadowClues=s.shadowClues||0;shadowRescue=s.shadowRescue||0;shadowFlowers=s.shadowFlowers||0;shadowSide=s.shadowSide||0;shadowIntro=!!s.shadowIntro;shadowCache=!!s.shadowCache;nightStage=s.nightStage||0;solarys=!!s.solarys;solMode=s.solMode==='cold'?'cold':'warm';fourthSeal=!!s.fourthSeal;palaceFlags=s.palaceFlags||0;aethronMet=!!s.aethronMet;frostStage=s.frostStage||0;frostClues=s.frostClues||0;frostRescued=s.frostRescued||0;frostFlowers=s.frostFlowers||0;frostSide=s.frostSide||0;frostIntro=!!s.frostIntro;frostPalaceSeen=!!s.frostPalaceSeen;proBandage=!!s.proBandage;proSword=!!s.proSword;chapter=s.chapter||0;evidence=s.evidence||0;ember=!!s.ember;thirdSeal=!!s.thirdSeal;ore=s.ore||0;delivered=!!s.delivered;hookReady=forgeCooldown=0;grapple=!!s.grapple;waterSeal=!!s.waterSeal;quest=s.quest||0;herbs=s.herbs||[];coins=s.coins||0;hp=s.hp;found=s.found||0;potions=s.potions||0;elapsed=s.elapsed||0;stats.kills=s.kills||0;stats.deaths=0;introduced.clear();mode='playing';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';keysHeld.clear();if(s.room>=62)enterAsh(s.room,true);else if(s.room>=53)enterEclipse(s.room,true);else if(s.room>=47)enterShadow(s.room,true);else if(s.room>=39)enterPalace(s.room,true);else if(s.room>=33)enterFrost(s.room,true);else if(s.room>=29)enterNight(s.room,true);else if(s.room>=27)enterPrologue(s.room,true);else if(s.room>=15)enterCinder(s.room,true);else if(s.room>=7)enterWater(s.room-7,true);else if(s.room>=5)enterOutside(s.room);else{beginRoom(s.room);hp=s.hp;potions=s.potions||0;saveCheckpoint();}initAudio();C.focus();}
 function outsideDialog(title,body,icon='✧',buttons=[['Continuer',resume,true]]){mode='reading';keysHeld.clear();$('pause').disabled=true;modal(title,body,buttons,'Le temps est suspendu · E ou Échap pour fermer',icon);$('overlay').classList.add('tablet-reading');}
 function enterOutside(i,from=0){if(i===5&&ashFound()){enterAsh(65,false,from);return;}
  room=i;world=makeRoom(0);Object.assign(world,{walls:[],enemies:[],objects:[],items:[],torches:[],cleared:true,solved:true,opened:true,banner:0});
@@ -637,7 +637,7 @@ function drawHouse(h){artHouse(h);}
 // V1.3 — mini-carte d'Vaelorn, dérivée des coordonnées réelles du village.
 const villageMap=$('villageMap'),villageMapCanvas=$('villageMapCanvas'),villageMapCtx=villageMapCanvas.getContext('2d');
 let villageMapVisible=false,villageMapCache='';
-function updateVillageMap(){if(room===65&&world&&player){ashMiniMap();return;}if(room===48&&world&&player){shadowMiniMap();return;}if(room===5)shadowMapTitle(false);
+function updateVillageMap(){if((room===65||room===75)&&world&&player){ashMiniMap();return;}if(room===48&&world&&player){shadowMiniMap();return;}if(room===5)shadowMapTitle(false);
  const visible=room===5&&!!world&&!!player;
  if(visible!==villageMapVisible){villageMapVisible=visible;villageMap.hidden=!visible;$('steps').hidden=visible;}
  if(!visible){villageMapCache='';return;}
@@ -757,7 +757,7 @@ function waterInteract(target=null){
  }
 }
 let hookReady=0;
-function useHook(){if(mode!=='playing'||room<7||!grapple)return;if(inAsh()){if(rbForgeHook())return;ashHook();return;}if(inEclipse()){ecHook();return;}if(inShadow()){say('Aucun anneau à portée.',1.5);return;}if(inPalace()){say('Aucun anneau à portée.',1.5);return;}if(inFrost()){say('Aucun anneau à portée.',1.5);return;}if(inNight()){nightHook();return;}if(room>=15){cinderHook();return;}if(gameTime<hookReady){say('Grappin en recharge.',1);return;}const w=world,b=w.waterBoss;if(b&&b.hp>0&&b.phase>=2&&b.state==='recover'&&!b.hooked&&dist(b,player)<170){hookReady=gameTime+1.5;b.hooked=true;b.timer=3.15;grappleLine={x:b.x,y:b.y,t:.5};sfx('push');burst(b.x,b.y,'#ffe3a3',24);say('Carapace arrachée !',2);return;}const o=waterNearby();if(o&&(o.kind==='statue'||o.kind==='anchor')){hookReady=gameTime+1.5;waterInteract(o);}else say('Aucune cible de grappin à portée.',1.5);}
+function useHook(){if(mode!=='playing'||room<7||!grapple)return;if(inAsh()){if(finHook()||rbForgeHook())return;ashHook();return;}if(inEclipse()){ecHook();return;}if(inShadow()){say('Aucun anneau à portée.',1.5);return;}if(inPalace()){say('Aucun anneau à portée.',1.5);return;}if(inFrost()){say('Aucun anneau à portée.',1.5);return;}if(inNight()){nightHook();return;}if(room>=15){cinderHook();return;}if(gameTime<hookReady){say('Grappin en recharge.',1);return;}const w=world,b=w.waterBoss;if(b&&b.hp>0&&b.phase>=2&&b.state==='recover'&&!b.hooked&&dist(b,player)<170){hookReady=gameTime+1.5;b.hooked=true;b.timer=3.15;grappleLine={x:b.x,y:b.y,t:.5};sfx('push');burst(b.x,b.y,'#ffe3a3',24);say('Carapace arrachée !',2);return;}const o=waterNearby();if(o&&(o.kind==='statue'||o.kind==='anchor')){hookReady=gameTime+1.5;waterInteract(o);}else say('Aucune cible de grappin à portée.',1.5);}
 function waterAttack(){
  player.cd=.43;player.attack=.21;sfx('attack');const w=world;
  for(const b of w.cracked){if(b.hp>0&&strikeTarget({...b,r:13})){b.hp--;sfx('hit');burst(b.x,b.y,'#a9e0db',12);}}
@@ -1006,7 +1006,7 @@ function cinderInteract(){const o=cinderNearby(),w=world;if(!o){say('Approche d�
  case'seal':if(!w.solved)return;if(!thirdSeal)analyticsSend('victoire-donjon-3','Troisième boss vaincu');thirdSeal=true;chapter=5;coins+=70;hp=5;saveCheckpoint(5);mode='won';$('pause').disabled=true;modal('Troisième sceau libéré','Varkhan s’effondre. Une silhouette masquée surgit et emporte un fragment inconnu. Au loin, les cloches de Vaelorn sonnent. Le royaume vient de changer.',[['Retour à Vaelorn',()=>enterOutside(5),true]],'3 / 5 sceaux · Chapitre III terminé · +70 pièces','♛');break;
  }}
 function cinderHook(){const w=world;if(!w.bridge){say('Aucun anneau à portée.',1);return;}const target=w.objects.filter(o=>o.kind==='anchor'&&Math.abs(o.y-player.y)>50&&dist(o,player)<175).sort((a,b)=>dist(a,player)-dist(b,player))[0];if(!target){say('Approche d’un anneau.',1);return;}if(gameTime<hookReady)return;hookReady=gameTime+1;grappleLine={x:target.x,y:target.y,t:.45};player.x=target.x;player.y=target.y;player.inv=1;sfx('push');burst(player.x,player.y,'#ffd59b',15);}
-function useEmber(){if(mode!=='playing'||!ember)return;if(inAsh()){if(rbForgeEmber())return;sfx('slam');burst(player.x,player.y,'#ffb761',15);say('Le cœur de braise reste éveillé.',1.5);return;}if(inEclipse()){ecEmber();return;}if(inShadow()){shadowEmber();return;}if(inPalace()){say('Le givre ne réagit pas à la braise.',1.5);return;}if(inFrost()){frostEmber();return;}if(inNight()){nightEmber();return;}if(room<15){say('Le cœur de braise reste silencieux ici.',1.5);return;}if(gameTime<forgeCooldown)return;forgeCooldown=gameTime+1.2;world.fx=.45; sfx('slam');burst(player.x,player.y,'#ffb761',20);
+function useEmber(){if(mode!=='playing'||!ember)return;if(inAsh()){if(finEmber()||rbForgeEmber())return;sfx('slam');burst(player.x,player.y,'#ffb761',15);say('Le cœur de braise reste éveillé.',1.5);return;}if(inEclipse()){ecEmber();return;}if(inShadow()){shadowEmber();return;}if(inPalace()){say('Le givre ne réagit pas à la braise.',1.5);return;}if(inFrost()){frostEmber();return;}if(inNight()){nightEmber();return;}if(room<15){say('Le cœur de braise reste silencieux ici.',1.5);return;}if(gameTime<forgeCooldown)return;forgeCooldown=gameTime+1.2;world.fx=.45; sfx('slam');burst(player.x,player.y,'#ffb761',20);
  for(const p of world.puzzle)if(p.kind==='conduit'&&dist(p,player)<68)p.on=true;
  for(const b of world.cracked)if(b.hp>0&&dist(b,player)<65){b.hp=0;burst(b.x,b.y,'#ff9c55',20);}
  let b=world.forgeBoss;if(b&&b.hp>0&&b.state!=='shift'&&dist(b,player)<92){b.emberHeat=2.4;forgeCooldown=gameTime+4;burst(b.x,b.y,'#ffe1a3',24);say('La braise fragilise son armure !',1.8);sfx('good');}
@@ -1217,7 +1217,7 @@ const ambientProfiles={snow:{filter:940,gain:.047,event:[2,5]},snowVillage:{filt
 let ambient=null,ambientNext=0;
 function ambientZone(){
  if(!audioOn||!world||document.hidden||['menu','opening','legend','paused','won','lost'].includes(mode))return '';
- if(mode==='ashCine')return '';if(inAsh())return 'shadow';if(inEclipse())return 'shadow';if(inShadow())return 'shadow';if(inPalace())return 'iceCave';if(inFrost())return room===34?'snowVillage':room===36?'iceCave':'snow';if(inNight()||room===5&&nightActive())return 'dungeon';if(inPrologue())return 'refuge';if(room<5)return 'dungeon';if(room===5)return 'village';if(room===6)return 'forest';if(room<=14)return 'water';if(room===15)return 'cinder';if(room===16)return 'ruins';return 'forge';
+ if(mode==='ashCine')return '';if(room===75)return 'village';if(inAsh())return 'shadow';if(inEclipse())return 'shadow';if(inShadow())return 'shadow';if(inPalace())return 'iceCave';if(inFrost())return room===34?'snowVillage':room===36?'iceCave':'snow';if(inNight()||room===5&&nightActive())return 'dungeon';if(inPrologue())return 'refuge';if(room<5)return 'dungeon';if(room===5)return 'village';if(room===6)return 'forest';if(room<=14)return 'water';if(room===15)return 'cinder';if(room===16)return 'ruins';return 'forge';
 }
 function ambientBuffer(){
  if(!noiseBuffer){const len=Math.ceil(ac.sampleRate*2);noiseBuffer=ac.createBuffer(1,len,ac.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;}return noiseBuffer;
@@ -1531,12 +1531,12 @@ function analyticsTick(dt){
  analyticsSeconds+=dt;
  const minutes=Math.floor(analyticsSeconds/60);
  if(minutes>analyticsMinutes){analyticsMinutes=minutes;analyticsSend('minute-active','Minute de jeu active');}
- const zone=room<5?'donjon-1':room>=7&&room<=14?'temple-2':room>=17&&room<=26?'temple-3':room>=66?'renaissance':room>=62?'champ-serments':room>=53?'temple-5':room>=47?'noctharyn':room>=39?'temple-4':room>=33?'nivareth':room>=29?'retour-donjon':null;
+ const zone=room<5?'donjon-1':room>=7&&room<=14?'temple-2':room>=17&&room<=26?'temple-3':room>=70?'finale':room>=66?'renaissance':room>=62?'champ-serments':room>=53?'temple-5':room>=47?'noctharyn':room>=39?'temple-4':room>=33?'nivareth':room>=29?'retour-donjon':null;
  if(zone&&!analyticsZones.has(zone)){analyticsZones.add(zone);analyticsSend('zone-'+zone,'Zone atteinte : '+zone);}
 }
 function analyticsEnd(win){
  if(win)analyticsSend('victoire-donjon-1','Premier boss vaincu');
- else{const boss=({4:'veilleur',14:'nereos',26:'varkhan',31:'morthen',37:'kryos',42:'orvyss',45:'vaelkris',56:'velkor',60:'nyxar'})[room];analyticsSend(boss?'defaite-'+boss:'defaite-hors-boss',boss?'Défaite : '+boss:'Défaite hors boss');}
+ else{const boss=({4:'veilleur',14:'nereos',26:'varkhan',31:'morthen',37:'kryos',42:'orvyss',45:'vaelkris',56:'velkor',60:'nyxar',68:'draeven',73:'aethron',74:'puits'})[room];analyticsSend(boss?'defaite-'+boss:'defaite-hors-boss',boss?'Défaite : '+boss:'Défaite hors boss');}
 }
 
 // V2.0 — moteur graphique. Le monde de jeu et ses collisions ne changent pas.
@@ -1609,7 +1609,7 @@ function artHero(){
  artPoly([[-7,-12],[-6,-16],[-2,-18],[4,-17],[7,-14],[6,-10],[3,-12],[0,-11],[-3,-13],[-5,-10]],'#50382f');rect(-3,-16,6,2,'#9b684a');rect(-5,-14,2,3,'#80543c');
  if(back){rect(-5,-12,10,6,'#604536');rect(-3,-11,6,2,'#90654c');}else{rect(-3,-10,2,2,'#263039');rect(2,-10,2,2,'#263039');rect(-3,-10,1,1,'#e9ebd9');rect(1,-6,3,1,'#ac755f');}
  if(inPrologue()&&!proBandage){rect(-4,-7,7,2,'#dfd4b8');rect(-4,-7,2,1,'#a0907b');}
- if(p.attack<=0&&(!inPrologue()||proSword)){if(restored()){rbSword(10,-2,.39);}else{rect(7,-8,3,14,'#273b48');rect(8,-7,2,11,'#96b6bd');rect(9,-7,1,10,'#eaf1dd');rect(6,4,6,2,'#e3b46b');rect(8,6,2,4,'#946d50');}}
+ if(p.attack<=0&&!finSealed()&&(!inPrologue()||proSword)){if(restored()){rbSword(10,-2,.39);}else{rect(7,-8,3,14,'#273b48');rect(8,-7,2,11,'#96b6bd');rect(9,-7,1,10,'#eaf1dd');rect(6,4,6,2,'#e3b46b');rect(8,6,2,4,'#946d50');}}
  ctx.restore();
  if(echoVisual>0&&restored()){circle(x,y,18+echoVisual*45,'#9be9ef99',true);}if(p.attack>0){const t=1-clamp(p.attack/.21,0,1),a=Math.atan2(p.fy,p.fx);ctx.save();ctx.translate(x,y);ctx.rotate(a-.82+t*1.64);const rr=restored()?35:28;
   ctx.beginPath();ctx.arc(0,0,rr,-1.05,.32);ctx.arc(0,0,rr-8,.32,-1.05,true);ctx.closePath();ctx.fillStyle=restored()?'#70d6f188':'#ffcf8066';ctx.fill();ctx.beginPath();ctx.arc(0,0,rr,-.94,.26);ctx.strokeStyle=restored()?'#d7ffff':'#fff0c8';ctx.lineWidth=2;ctx.stroke();
@@ -1833,7 +1833,7 @@ function palaceInteract(){const o=pNearby();if(!o){say('Approche-toi d’un méc
  case 'preturn':if(!fourthSeal){say('Le sanctuaire recèle encore un fragment.',2);return;}outsideDialog('Retour à Vaelorn','Le quatrième sceau brille dans ta main. Les terres de Noctharyn restent à découvrir.','✧',[['Revenir à Vaelorn',()=>enterOutside(5,33),true],['Rester ici',resume,false]]);return;
 }}
 function toggleSolarys(){if(mode!=='playing'||!solarys)return;solMode=solMode==='warm'?'cold':'warm';sfx('ring');say('Solarys · '+(solMode==='warm'?'Chaleur':'Froid'),1.4);syncTools();}
-function castSolarys(){if(mode!=='playing'||!solarys)return;if(inAsh()){if(rbForgeThermal())return;if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;sfx(solMode==='warm'?'thermalHot':'thermalCold');burst(player.x,player.y,solMode==='warm'?'#ffb68c':'#a6efff',19);say('Solarys · '+(solMode==='warm'?'Chaleur':'Froid'),1.5);return;}if(inEclipse()){ecThermal();return;}if(!inPalace()){if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;const hot=solMode==='warm';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);say('Solarys · '+(hot?'Chaleur':'Froid')+' — aucune cible sensible à proximité.',1.5);return;}const w=world;if(w.castCD>0)return;w.castCD=1.15;w.heatFX=.55;const hot=solMode==='warm';w.heatColor=hot?'#ffc4a5':'#c1f3ff';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);
+function castSolarys(){if(mode!=='playing'||!solarys)return;if(inAsh()){if(finThermal()||rbForgeThermal())return;if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;sfx(solMode==='warm'?'thermalHot':'thermalCold');burst(player.x,player.y,solMode==='warm'?'#ffb68c':'#a6efff',19);say('Solarys · '+(solMode==='warm'?'Chaleur':'Froid'),1.5);return;}if(inEclipse()){ecThermal();return;}if(!inPalace()){if(gameTime<(player.solCooldown||0))return;player.solCooldown=gameTime+1.15;const hot=solMode==='warm';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);say('Solarys · '+(hot?'Chaleur':'Froid')+' — aucune cible sensible à proximité.',1.5);return;}const w=world;if(w.castCD>0)return;w.castCD=1.15;w.heatFX=.55;const hot=solMode==='warm';w.heatColor=hot?'#ffc4a5':'#c1f3ff';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);
  const targets=[...w.thermal,...(w.puzzle?.final&&!w.puzzle.solved&&!w.puzzle.slide?w.puzzle.sockets.map(o=>({kind:'socket',...o,ref:o})):[])].filter(o=>dist(o,player)<72).sort((a,b)=>dist(a,player)-dist(b,player));const o=targets[0];
  if(o){const t=o.ref||o,desired=o.kind==='water'||o.kind==='socket'?!hot:!hot;if(o.kind==='socket'&&desired&&dist(o,w.puzzle.block)<24){say('La borne est occupée.',2);return;}if(desired!==t.on&&desired&&o.kind!=='water'&&dist(o,player)<22){say('Éloigne-toi du mécanisme.',1.5);return;}if(o.kind==='water'&&!desired&&player.y>158&&player.y<208&&player.x>192&&player.x<288){say('Il faut quitter le pont avant de le faire fondre.',2);return;}t.on=desired;if(o.kind==='seal')t.on=!hot;if(w.stage===4&&w.thermal[0].on&&!w.thermal[1].on){palaceFlags|=P_CROSS;saveCheckpoint();}sfx('good');}
  for(const e of w.enemies){if(e.hp&&dist(e,player)<72){if(hot){e.hp=Math.max(0,e.hp-1);if(!e.hp)stats.kills++;}else e.timer+=.5;e.hit=.2;}}
@@ -2069,7 +2069,7 @@ const shadowMusic=[
 ];for(const [name,bpm,chords,m] of shadowMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8).map(n=>n?n-5:0)]};soundPalettes[name]={lead:name==='shadowFight'?'triangle':'sine',pad:name==='shadowGate'?'sawtooth':'triangle',cut:name==='shadowFight'?1380:790,attack:name==='shadowFight'?.025:.17,echo:.095,bell:true,drums:name==='shadowFight',brass:name==='shadowGate'};}
 ambientProfiles.shadow={filter:460,gain:.05,event:[2,5]};
 
-// V2.7 — The Eclipse Sanctuary. Durable progression, reversible phase geometry.
+// V3.0 — The Eclipse Sanctuary. Durable progression, reversible phase geometry.
 let eclipseFlags=0,prism=false,fifthSeal=false,truthStage=0,creatorFound=false;
 const EC={gallery:1,mirrors:2,warden:4,prism:8,maze:16,braze:32,frost:64,hook:128,altar:256,boss:512};
 const ecNames=['Vestibule des disparus','Galerie des silhouettes','Chambre des reflets','Crypte du gardien','Reliquaire de l’éclipse','Labyrinthe des deux mondes','Autel des quatre reliques','Cœur de l’éclipse','Sanctuaire du cinquième sceau'];
@@ -2282,7 +2282,7 @@ const ecMusic=[
  ['aethronTruth',58,[[36,43,51],[37,44,52],[35,42,50],[32,39,47]],[60,0,0,61,0,0,64,0,59,0,0,63,0,0,56,0]]
 ];for(const [name,bpm,chords,m] of ecMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8).map(n=>n?n-7:0)]};const fight=['eclipseFight','velkor','nyxar1','nyxar2','nyxar3'].includes(name);soundPalettes[name]={lead:name==='nyxar3'?'square':fight?'triangle':'sine',pad:name==='eclipseOther'?'sine':fight?'sawtooth':'triangle',cut:fight?1350:690,attack:fight?.035:.18,echo:.095,bell:true,drums:fight,brass:name.startsWith('nyxar')||name==='aethronTruth'};}
 function ecScore(){const b=world.bossE;if(b?.hp)return b.state==='shift'?'':b.mini?'velkor':'nyxar'+b.phase;if(world.enemies.some(e=>e.hp))return 'eclipseFight';return world.stage===8?'eclipseSeal':world.dimension?'eclipseOther':[2,5,6].includes(world.stage)?'eclipsePuzzle':'eclipseTemple';}
-// V2.7 — Les chroniques de Sélénor : enquête, cinématique et point de reprise.
+// V3.0 — Les chroniques de Sélénor : enquête, cinématique et point de reprise.
 let loreClues=0,loreWitness=false,loreSeen=false,legendIndex=0,legendClock=0,legendAuto=true,truthSceneIndex=-1;
 npcTitles.soren='Soren · Messager';npcVoices.soren=184;
 const loreActive=()=>fifthSeal&&truthStage>=3&&!loreSeen;
@@ -2392,14 +2392,14 @@ const loreMusic=[
  ['selenorLegend',66,[[45,52,60],[41,48,57],[43,50,59],[48,55,64]],[69,72,76,0,74,72,69,0,65,69,72,0,76,74,72,0]]
 ];for(const [name,bpm,chords,m] of loreMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8)]};soundPalettes[name]={lead:'triangle',pad:'sine',cut:690,attack:.16,echo:.12,bell:true,drums:false,brass:false};}
 
-// V2.7 — Le Champ des serments. All permanent quest state is checkpointed.
+// V3.0 — Le Champ des serments. All permanent quest state is checkpointed.
 let ashFlags=0,ashMemories=0,ashStory='',ashStoryT=0,ashStoryPaused=false;
 const AS={quest:1,bridge:2,medal:4,trust:8,banners:16,guardians:32,blade:64,arrival:128,benjos:256};
 const ashHas=f=>(ashFlags&f)===f;
-const ashNames=['Les archives ensevelies','Le Champ des serments','Le refuge du dernier serment','Vaelorn sous occupation','Le refuge souterrain','Les geôles du bastion','Le bastion de Draeven','La Forge du serment'];
+const ashNames=['Les archives ensevelies','Le Champ des serments','Le refuge du dernier serment','Vaelorn sous occupation','Le refuge souterrain','Les geôles du bastion','Le bastion de Draeven','La Forge du serment','Les terres de l’Éclipse','Le parvis des quatre veilles','La garde du trône','Le trône d’Aethron','Le Puits de l’Éternité','Vaelorn restaurée'];
 const ashFound=()=>ashHas(AS.blade);
 const ashReady=()=>fifthSeal&&loreSeen;
-function inAsh(){return room>=62&&room<=69;}
+function inAsh(){return room>=62&&room<=75;}
 function ashSet(f){ashFlags|=f;saveCheckpoint();sfx('good');updateHUD(true);}
 function ashObjective(){
  if(ashHas(AS.benjos))return rbObjective();
@@ -2440,9 +2440,9 @@ function ashCinderDraw(o){
  return false;
 }
 function ashEnemy(type,x,y,patrol=null){return {type,x,y,r:11,hp:type==='spear'?6:5,max:type==='spear'?6:5,state:patrol?'patrol':'seek',timer:1.2,hit:0,phase:0,stun:0,a:0,mark:null,patrol,index:1,alert:0};}
-function ashSolids(){return room===62&&!ashHas(AS.bridge)?[{x:215,y:111,w:50,h:31}]:[];}
-function ashNearby(){return world.objects.filter(o=>(o.dim===undefined||o.dim===world.dimension)&&!o.hidden&&dist(o,player)<(o.kind==='ashExit'?32:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
-function enterAsh(n,restoring=false,from=0){if(n>=66)return rbEnter(n,restoring,from);
+function ashSolids(){if(room>=70)return finSolids();return room===62&&!ashHas(AS.bridge)?[{x:215,y:111,w:50,h:31}]:[];}
+function ashNearby(){return world.objects.filter(o=>(o.dim===undefined||o.dim===world.dimension)&&!o.hidden&&dist(o,player)<(o.kind==='ashExit'||o.kind==='finExit'||o.kind==='finDeparture'?32:27)).sort((a,b)=>dist(a,player)-dist(b,player))[0];}
+function enterAsh(n,restoring=false,from=0){if(n>=70||finSealed())return finEnter(finSealed()?75:n,restoring,from);if(n>=66)return rbEnter(n,restoring,from);
  room=n;const s=n-62;world=makeRoom(0);Object.assign(world,{stage:s,walls:[],enemies:[],objects:[],items:[],torches:[],cracked:[],blocks:[],plates:[],statues:[],bullets:[],hazards:[],boss:null,cleared:true,solved:true,opened:true,banner:2,houses:[],dimension:0,ashSequence:0,phaseFX:0,prismReady:0});
  const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra}),wall=(x,y,w,h)=>world.walls.push({x,y,w,h});
  const exit=(x,y,to,name,flag=0)=>add('ashExit',x,y,{to,name,flag});
@@ -2476,7 +2476,7 @@ function enterAsh(n,restoring=false,from=0){if(n>=66)return rbEnter(n,restoring,
   add('ashRest',415,202);add('ashStone',150,121,{title:'Une maison abandonnée',body:'Les habitants ont dû s’enfuir précipitamment. Une empreinte de pas mène vers les maisons au sud-est.'});
   add('ashStone',295,226,{title:'Une barricade renversée',body:'Un morceau de tissu turquoise est coincé entre les planches. Quelqu’un a essayé de se réfugier ici.'});
   world.enemies.push(ashEnemy('spear',155,156,[{x:155,y:156},{x:325,y:156}]),ashEnemy('watch',160,78,[{x:160,y:78},{x:205,y:78}]),ashEnemy('spear',340,125,[{x:340,y:125},{x:414,y:125}]));
-  rbCityObjects();pos={x:from===6?405:from===33?240:from===47?240:405,y:from===6?150:from===33?63:from===47?225:238};
+  rbCityObjects();finCityObjects();pos={x:from===6?405:from===33?240:from===47?240:405,y:from===6?150:from===33?63:from===47?225:238};
  }
  player={...pos,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.2,walk:0,vx:0,vy:0};if(blocked(player.x,player.y,7)){player.x=240;player.y=224;}
  particles=[];shake=flash=0;msgTime=0;grappleLine=null;forgeCooldown=hookReady=0;keysHeld.clear();mode='playing';ashStory='';$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';if(n===65&&!restoring)hp=5;
@@ -2486,7 +2486,7 @@ function enterAsh(n,restoring=false,from=0){if(n>=66)return rbEnter(n,restoring,
 }
 function ashInteract(){
  const o=ashNearby();if(!o){say('Approche-toi d’un vestige.',1.5);return;}
- if(rbInteract(o))return;
+ if(finInteract(o)||rbInteract(o))return;
  if(o.kind==='ashExit'){
   if(o.need&&!rbHas(o.need)){say('Le passage est encore fermé.',2);return;}
   if(o.flag&&!ashHas(o.flag)){say('Le passage est encore fermé.',2);return;}
@@ -2523,13 +2523,13 @@ function ashInteract(){
   else rbBenjos();return;
  }
 }
-function ashToggle(){if(room===65){sfx('ring');say('Aucun écho ancien ne se manifeste ici.',2);return;}if(gameTime<world.prismReady)return;world.dimension=1-world.dimension;world.prismReady=gameTime+.65;world.phaseFX=.65;sfx('ring');burst(player.x,player.y,'#bca9f0',18);say(world.dimension?'Les échos du passé':'Le monde présent',2);updateHUD(true);}
+function ashToggle(){if(finToggle())return;if(room===65){sfx('ring');say('Aucun écho ancien ne se manifeste ici.',2);return;}if(gameTime<world.prismReady)return;world.dimension=1-world.dimension;world.prismReady=gameTime+.65;world.phaseFX=.65;sfx('ring');burst(player.x,player.y,'#bca9f0',18);say(world.dimension?'Les échos du passé':'Le monde présent',2);updateHUD(true);}
 function ashHook(){if(room!==62){say('Aucun anneau à portée.',1.5);return;}if(ashHas(AS.bridge)){say('Le pont est déjà abaissé.',2);return;}const o=world.objects.find(p=>p.kind==='ashChain');if(dist(o,player)>70){say('Approche de la chaîne.',1.5);return;}grappleLine={x:o.x,y:o.y,t:.7};ashSet(AS.bridge);burst(240,128,'#d7c3a7',25);say('Le pont s’abaisse !',2.5);}
 function ashSwordHit(e){return strikeTarget(e)&&!ashSolids().some(b=>{for(let j=1;j<5;j++)if(circleRect(player.x+(e.x-player.x)*j/5,player.y+(e.y-player.y)*j/5,1,b))return true;return false;});}
 function ashAttack(){
  player.cd=.42;player.attack=.21;sfx('attack');
  for(const e of world.enemies){if(!e.hp||!ashSwordHit(e))continue;e.hp=Math.max(0,e.hp-1);e.hit=.2;e.stun=.16;e.alert=6;if(e.state==='patrol'){e.state='seek';e.timer=.6;}burst(e.x,e.y,'#d2b2a2',9);sfx('hit');if(!e.hp){stats.kills++;if(room===64&&stats.kills%2===0)drop(e.x,e.y,'heart');}}
- rbCommanderHit();if(room===64&&!ashHas(AS.guardians)&&world.enemies.every(e=>!e.hp)){ashSet(AS.guardians);hp=Math.max(hp,3);saveCheckpoint();say('Le mémorial est enfin silencieux.',3);}
+ finBossHit();rbCommanderHit();if(room===64&&!ashHas(AS.guardians)&&world.enemies.every(e=>!e.hp)){ashSet(AS.guardians);hp=Math.max(hp,3);saveCheckpoint();say('Le mémorial est enfin silencieux.',3);}
 }
 function ashLOS(e,p){for(let j=1;j<12;j++){if(blocked(e.x+(p.x-e.x)*j/12,e.y+(p.y-e.y)*j/12,1))return false;}return true;}
 function ashDetect(e){const a=Math.atan2(player.y-e.y,player.x-e.x),dot=Math.cos(a-e.a);return dist(e,player)<95&&dot>.73&&ashLOS(e,player)||dist(e,player)<20&&ashLOS(e,player);}
@@ -2554,13 +2554,13 @@ function ashEnemyTick(e,dt){
   e.state='rest';e.timer=1.15;burst(e.x,e.y,'#a8a0b7',12);
  }else if(e.state==='rest'&&e.timer<=0){e.state='seek';e.timer=.65;}
 }
-function ashTick(dt){if(grappleLine&&(grappleLine.t-=dt)<=0)grappleLine=null;world.phaseFX=Math.max(0,world.phaseFX-dt);for(const e of world.enemies){ashEnemyTick(e,dt);if(mode!=='playing')return;}rbCommanderTick(dt);}
+function ashTick(dt){if(grappleLine&&(grappleLine.t-=dt)<=0)grappleLine=null;world.phaseFX=Math.max(0,world.phaseFX-dt);for(const e of world.enemies){if(room>=70)finEnemyTick(e,dt);else ashEnemyTick(e,dt);if(mode!=='playing')return;}rbCommanderTick(dt);finTick(dt);}
 function ashHUD(force){
- const obj=ashObjective(),hint=msgTime>0?overlayText:(room===65&&rbFreed()?'Vaelorn libérée':ashNames[room-62])+(room===62||room===63||room===69?' · '+(world.dimension?'Échos':'Présent'):'')+(restored()?' · Sélénor éveillée':ashFound()?' · Sélénor brisée':'');
- const key=[room,hp,potions,fmt(elapsed),obj,hint,ashFlags,rebFlags,world.dimension].join('|');if(!force&&hudCache===key)return;hudCache=key;
+ const obj=ashObjective(),hint=msgTime>0?overlayText:(room===65&&rbFreed()?'Vaelorn libérée':ashNames[room-62])+(room===62||room===63||room===69||room===71||room===73?' · '+(world.dimension?'Échos':'Présent'):'')+(finSealed()?' · Le serment demeure':restored()?' · Sélénor éveillée':ashFound()?' · Sélénor brisée':'');
+ const key=[room,hp,potions,fmt(elapsed),obj,hint,ashFlags,rebFlags,finFlags,finPhase,finPillars,world.dimension].join('|');if(!force&&hudCache===key)return;hudCache=key;
  $('hearts').innerHTML=Array.from({length:5},(_,i)=>'<span class="heart '+(i<hp?'full':'')+'"></span>').join('');$('hearts').setAttribute('aria-label',hp+' cœurs sur 5');$('keys').textContent='5 / 5';$('clock').textContent=fmt(elapsed);$('potions').textContent=potions;$('objective').textContent=obj;$('hint').textContent=hint;$('steps').innerHTML=ashNames.map((_,i)=>'<span class="step '+(i<room-62?'done':i===room-62?'active':'')+'">'+(i<room-62?'✓':i+1)+'</span>').join('');
 }
-function ashJournal(){outsideDialog('Journal · Le Champ des serments',ashObjective()+'\n\nMédaillon : '+(ashHas(AS.medal)?'retrouvé':'à retrouver')+'\nSélénor : '+(restored()?'lame éveillée · écho spectral':ashFound()?'lame brisée récupérée · épée actuelle conservée':'pas encore retrouvée')+'\nÉquipement : Épée · Grappin · Braise · Solarys · Prisme\nPotions : '+potions+' · Pièces : '+coins,'◇');}
+function ashJournal(){outsideDialog('Journal · Le Champ des serments',ashObjective()+'\n\nMédaillon : '+(ashHas(AS.medal)?'retrouvé':'à retrouver')+'\nSélénor : '+(finSealed()?'gardienne du Puits de l’Éternité':restored()?'lame éveillée · écho spectral':ashFound()?'lame brisée récupérée · épée actuelle conservée':'pas encore retrouvée')+'\nÉquipement : Épée · Grappin · Braise · Solarys · Prisme\nPotions : '+potions+' · Pièces : '+coins,'◇');}
 function ashBrokenSword(x,y,scale=1){
  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
  artPoly([[-5,-19],[-2,-23],[1,-17],[5,-21],[5,7],[-5,7]],'#658f9e');
@@ -2568,16 +2568,16 @@ function ashBrokenSword(x,y,scale=1){
  rect(-3,-8,2,10,'#97dce6');artPoly([[-13,4],[-5,7],[5,7],[13,4],[12,10],[4,13],[-4,13],[-12,10]],'#c7a167');rect(-3,12,6,12,'#405f77');rect(-5,23,10,4,'#c7a167');rect(-2,-3,4,4,'#68bfce');ctx.restore();
 }
 function ashCarry(){
- if(restored()||!ashFound()||mode==='menu'||!player)return;const x=player.x+(player.fx<-.15?10:-10),y=player.y-1;ctx.save();ctx.translate(x,y);ctx.rotate(-.30);glow(0,-7,11,'#76d4dd40');ashBrokenSword(0,-3,.46);ctx.restore();
+ if(restored()||finSealed()||!ashFound()||mode==='menu'||!player)return;const x=player.x+(player.fx<-.15?10:-10),y=player.y-1;ctx.save();ctx.translate(x,y);ctx.rotate(-.30);glow(0,-7,11,'#76d4dd40');ashBrokenSword(0,-3,.46);ctx.restore();
 }
 function ashMiniMap(){
- if(shadowMapMode!==(rbFreed()?'ashFree':'ash')){shadowMapMode=rbFreed()?'ashFree':'ash';const h=villageMap.querySelector('.village-map-head'),l=villageMap.querySelector('.village-map-legend');if(h)h.innerHTML='<span>'+ (rbFreed()?'VAELORN LIBÉRÉE':'VAELORN OCCUPÉE')+'</span><span>Sorties</span>';if(l)l.innerHTML='<span>● Toi</span><span>■ Passages</span><span>■ Décombres</span>';}if(!villageMapVisible){villageMapVisible=true;villageMap.hidden=false;$('steps').hidden=true;}
- const key=['ash-city',Math.round(player.x),Math.round(player.y),ashFlags,rebFlags].join('|');if(villageMapCache===key)return;villageMapCache=key;const c=villageMapCtx;if(!c)return;
+ if(shadowMapMode!==(finSealed()?'ashEnd':rbFreed()?'ashFree':'ash')){shadowMapMode=finSealed()?'ashEnd':rbFreed()?'ashFree':'ash';const h=villageMap.querySelector('.village-map-head'),l=villageMap.querySelector('.village-map-legend');if(h)h.innerHTML='<span>'+ (finSealed()?'VAELORN RESTAURÉE':rbFreed()?'VAELORN LIBÉRÉE':'VAELORN OCCUPÉE')+'</span><span>Sorties</span>';if(l)l.innerHTML='<span>● Toi</span><span>■ Passages</span><span>■ Décombres</span>';}if(!villageMapVisible){villageMapVisible=true;villageMap.hidden=false;$('steps').hidden=true;}
+ const key=['ash-city',Math.round(player.x),Math.round(player.y),ashFlags,rebFlags,finFlags].join('|');if(villageMapCache===key)return;villageMapCache=key;const c=villageMapCtx;if(!c)return;
  const f=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*.5,y*.5,w*.5,h*.5);};
  f(0,0,W,H,'#302831');f(24,24,432,240,'#5b494b');f(24,140,432,27,'#86706b');f(226,24,28,240,'#86706b');
  for(const b of world.walls)f(b.x,b.y,b.w,b.h,'#3d333a');
- for(const o of world.objects)if(o.kind==='ashExit'){f(o.x-6,o.y-6,12,12,'#bba08a');}
- if(ashHas(AS.benjos)){f(324,210,12,12,'#79b8ae');}
+ for(const o of world.objects)if(o.kind==='ashExit'||o.kind==='finDeparture'){f(o.x-6,o.y-6,12,12,'#bba08a');}
+ if(finSealed()){f(309,181,12,12,'#79b8ae');}else if(ashHas(AS.benjos)){f(324,210,12,12,'#79b8ae');}
  f(player.x-5,player.y-5,10,10,'#f8dfbf');
 }
 function ashGround(){
@@ -2599,7 +2599,7 @@ function ashGround(){
  for(let i=0;i<28;i++)rect((i*73+gameTime*8)%W,(i*49+gameTime*4)%H,2,1,city?'#d89d8470':'#bcb0bd60');
 }
 function ashDrawObject(o){
- if(o.dim!==undefined&&o.dim!==world.dimension)return;const {x,y}=o;if(rbDrawObject(o))return;
+ if(o.dim!==undefined&&o.dim!==world.dimension)return;const {x,y}=o;if(finDrawObj(o)||rbDrawObject(o))return;
  if(o.kind==='ashExit'){rect(x-13,y-12,26,22,'#4e414e');rect(x-11,y-10,22,3,'#9b8583');label((o.flag&&!ashHas(o.flag)||o.need&&!rbHas(o.need))?'×':o.to===16?'←':'↟',x,y+5,'#ebcba5',14);label(o.name,clamp(x,50,430),y-17,'#e8cbb1',8);}
  else if(o.kind==='ashChain'){circle(x,y,11,'#b69a77',true);circle(x,y,7,'#a18c7b',true);rect(x-1,y-22,2,13,'#c2af90');}
  else if(o.kind==='ashRecord'){glow(x,y,31,'#cab6f455');rect(x-7,y-14,14,24,'#ab9cc67c');label('◇',x,y+3,'#e1d3ff',15);}
@@ -2616,7 +2616,7 @@ function ashDrawEnemy(e){
  if(e.state==='warn'){if(e.type==='spear')ecLine({x:e.x,y:e.y,x2:e.x+Math.cos(e.a)*70,y2:e.y+Math.sin(e.a)*70},'#f0a27a88',4);else circle(e.mark.x,e.mark.y,19,'#ec9aa966',true);}
  ellipse(e.x,e.y+7,13,5,'#221b2c');ctx.save();ctx.translate(e.x,e.y);artPoly([[-11,8],[-9,-10],[0,-17],[9,-10],[11,8]],e.hit?'#fff5dc':room===65?'#5c4d6c':'#817480');rect(-7,-8,14,6,'#272331');rect(-4,-6,8,2,'#f4b790');rect(-8,7,5,4,'#413746');rect(3,7,5,4,'#413746');if(e.type==='spear'){rect(10,-16,3,29,'#c9b3a5');artPoly([[8,-15],[11,-24],[15,-15]],'#e0c6b0');}else {circle(0,-12,6,'#bd8da9',true);rect(0,-17,1,10,'#f6c1ca');}ctx.restore();rect(e.x-11,e.y-25,22*e.hp/e.max,2,'#e2a99c');
 }
-function ashRender(){
+function ashRender(){if(room>=70){finRender();return;}
  ctx.clearRect(0,0,W,H);ctx.save();if(shake)ctx.translate(rnd(-shake,shake),rnd(-shake,shake));ashGround();
  rbDecor();for(const o of world.objects)ashDrawObject(o);rbDrawCommander();for(const e of world.enemies)ashDrawEnemy(e);for(const b of world.bullets){circle(b.x,b.y,6,'#d399b377');circle(b.x,b.y,3,'#efd2c3');}for(const it of world.items)drawItem(it);drawPlayer();if(grappleLine)ecLine({x:player.x,y:player.y,x2:grappleLine.x,y2:grappleLine.y},'#dbb780',2);for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
  if(world.phaseFX>0){rect(0,0,W,H,'#c3a1ff25');circle(player.x,player.y,130*(1-world.phaseFX/.65),'#d9c6eb',true);}
@@ -2628,9 +2628,9 @@ function ashRender(){
 function ashCineStart(kind){
  ashStory=kind;ashStoryT=0;ashStoryPaused=false;mode='ashCine';keysHeld.clear();if(typeof joyPointer!=='undefined')joyPointer=null;if(typeof clearJoy==='function')clearJoy();$('overlay').classList.add('hidden');$('pause').disabled=true;initAudio();sfx(kind==='blade'?'ring':'transform');
 }
-function ashCineLength(){return ashStory==='blade'||ashStory==='rebirth'?12:7.5;}
+function ashCineLength(){const l=finCineLength();if(l)return l;return ashStory==='blade'||ashStory==='rebirth'?12:7.5;}
 function ashCineFinish(){
- if(mode!=='ashCine')return;const kind=ashStory;ashStory='';ashStoryPaused=false;if(kind==='rebirth'){rbCineFinish();return;}
+ if(mode!=='ashCine')return;const kind=ashStory,isFinal=!!finCineLength();ashStory='';ashStoryPaused=false;if(isFinal){finCineFinish(kind);return;}if(kind==='rebirth'){rbCineFinish();return;}
  if(kind==='blade'){ashFlags|=AS.blade;saveCheckpoint();sfx('good');resume();updateHUD(true);say('Sélénor · Lame brisée récupérée. Ton épée actuelle reste équipée.',6);burst(player.x,player.y,'#a0e7eb',32);}
  else {ashFlags|=AS.arrival;saveCheckpoint();resume();updateHUD(true);say('Vaelorn est occupée. Retrouve Benjos.',4);}
 }
@@ -2641,7 +2641,7 @@ function ashSilhouette(x,y,dir,hero=true){
  ctx.save();ctx.translate(x,y);ctx.scale(dir,1);artPoly([[-13,17],[-12,-5],[-5,-15],[6,-15],[13,-4],[17,17]],hero?'#8391a9':'#49324e');rect(-7,-24,14,13,hero?'#899aab':'#76516f');rect(-4,-21,8,2,hero?'#d6e0d5':'#e6a3d4');rect(-9,17,7,11,'#302c3c');rect(3,17,7,11,'#302c3c');ctx.restore();
 }
 function ashCineRender(){
- if(ashStory==='rebirth'){rbBladeCine();return;}const t=ashStoryT;
+ if(finCineLength()){finCineRender();return;}if(ashStory==='rebirth'){rbBladeCine();return;}const t=ashStoryT;
  if(ashStory==='arrival'){rect(0,0,W,H,'#191220'+(t<2?'dd':'45'));if(t<2.1){rect(0,0,W,H,'#11101bd5');label('VAELORN',240,130,'#d5bbad',25);label('QUELQUES HEURES PLUS TARD',240,153,'#a89a9d',10);}else{for(let i=0;i<65;i++)rect((i*57+t*22)%W,(i*29+t*9)%H,2,1,'#e7a08488');}ashCineCaption('VAELORN · LE SILENCE',''+(t<2.6?'Le vent se lève. Les rues ne résonnent plus.':t<5?'Les portes ont cédé. Des patrouilles occupent la ville.':'Où sont les habitants ? Où est Benjos ?'));return;}
  if(t<2.1){rect(0,0,W,H,'#1b2437'+Math.round(clamp(t/2.1,0,1)*200).toString(16).padStart(2,'0'));circle(240,70,26+t*45,'#aadee2',true);ashCineCaption('SÉLÉNOR · L’ÉCHO','Au contact de la lame, le monde s’efface…');return;}
  if(t<9.3){
@@ -2654,7 +2654,7 @@ function ashCineRender(){
  }
  rect(0,0,W,H,'#0f203a55');glow(player.x,player.y-20,28+Math.sin(t*7)*4,'#8de0e97a');ashBrokenSword(player.x-15,player.y-17,.7);ashCineCaption('SÉLÉNOR · LAME BRISÉE','Le présent revient. Une faible pulsation subsiste.');
 }
-function ashScore(){const r=rbScore();if(r!==null)return r;if(mode==='ashCine')return ashStory==='blade'?(ashStoryT>=9.3?'':'selenorLegend'):'vaelornFall';if(room===65)return world.enemies.some(e=>e.hp&&e.state!=='patrol'&&e.alert>0)?'occupationFight':'vaelornFall';if(room===64&&world.enemies.some(e=>e.hp))return 'oathFight';return room===62?'ashArchives':world.dimension?'oathEcho':'oathField';}
+function ashScore(){const f=finScore();if(f!==null)return f;const r=rbScore();if(r!==null)return r;if(mode==='ashCine')return ashStory==='blade'?(ashStoryT>=9.3?'':'selenorLegend'):'vaelornFall';if(room===65)return world.enemies.some(e=>e.hp&&e.state!=='patrol'&&e.alert>0)?'occupationFight':'vaelornFall';if(room===64&&world.enemies.some(e=>e.hp))return 'oathFight';return room===62?'ashArchives':world.dimension?'oathEcho':'oathField';}
 const ashMusic=[
  ['ashArchives',65,[[43,50,58],[42,49,57],[39,46,54],[41,48,57]],[67,0,0,0,70,0,65,0,67,0,0,0,62,0,0,0]],
  ['oathEcho',54,[[45,52,60],[41,48,57],[43,50,59],[40,47,56]],[69,0,72,0,76,0,0,0,74,0,72,0,69,0,0,0]],
@@ -2664,15 +2664,15 @@ const ashMusic=[
  ['occupationFight',104,[[38,45,53],[41,48,56],[39,46,54],[40,47,55]],[62,0,69,65,0,62,0,69,65,0,68,64,0,66,0,0]]
 ];for(const [name,bpm,chords,m] of ashMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8)]};const fight=name.includes('Fight');soundPalettes[name]={lead:fight?'triangle':'sine',pad:'triangle',cut:fight?1300:640,attack:fight?.04:.2,echo:.12,bell:true,drums:fight,brass:false};}
 
-// V2.7 — La Renaissance de Sélénor.
+// V3.0 — La Renaissance de Sélénor.
 let rebFlags=0,echoPending=null,echoReady=0,echoVisual=0;
 const RB={medicine:1,healed:2,cageA:4,cageB:8,commander:16,kael:32,heat:64,hammer:128,quench:256,memory:512,sword:1024};
 const rbHas=f=>(rebFlags&f)===f,rbSet=f=>{rebFlags|=f;saveCheckpoint();sfx('good');updateHUD(true);};
-const restored=()=>rbHas(RB.sword);
+const restored=()=>rbHas(RB.sword)&&!finSealed();
 const rbFreed=()=>rbHas(RB.commander);
 const rbPrisoners=()=>rbHas(RB.cageA|RB.cageB);
 function rbObjective(){
- if(restored())return 'Sélénor éveillée · Le dernier serment — À suivre';
+ if(restored()||finSealed())return finObjective();
  if(rbHas(RB.kael)){if(room!==69)return 'Rejoins la Forge de Cendralis';return 'Restaure Sélénor au cœur de la Forge';}
  if(rbFreed())return 'Retrouve Kael dans le refuge';
  if(!rbHas(RB.medicine))return 'Retrouve Lyss dans le refuge souterrain';
@@ -2720,7 +2720,7 @@ function rbTalk(o){
  if(o.id==='smith'){showTalk('smith',rbHas(RB.kael)?'La Forge t’attend. Le serment doit résonner dans la lame.':!rbFreed()?'Merci de nous avoir libérés. Tant que Draeven commande les rues, nous ne pouvons pas retourner à l’atelier.':'Tu m’as sauvé. Le métal de Sélénor ne ressemble à aucun autre. J’ai retrouvé les autres fragments dans les archives saisies par Draeven. Va au cœur de Cendralis : seul le feu ancien pourra réunir la lame.',rbFreed()&&!rbHas(RB.kael)?[['Je restaurerai Sélénor.',()=>{rbSet(RB.kael);closeTalk();}]]:[['À bientôt.',closeTalk]]);return;}
  showTalk('elder',rbFreed()?'Les patrouilles se sont retirées. Les habitants reviennent peu à peu. Il faut encore soigner notre ville.':'Les habitants se cachent ici. Kael est retenu au nord-est. Nous comptons sur toi.',[['Je vais faire de mon mieux.',closeTalk]]);
 }
-function rbBenjos(){
+function rbBenjos(){if(restored()){finFarewell();return;}
  if(!rbHas(RB.medicine)){showTalk('benjos','Lyss s’est réfugiée dans les souterrains. Cherche l’entrée près de l’ancienne maison au sud-ouest.',[['Je vais la trouver.',closeTalk]]);return;}
  if(!rbHas(RB.healed)){showTalk('benjos','Tu as retrouvé Lyss… Merci. Je vais pouvoir reprendre des forces. Kael et les autres sont retenus dans les geôles. Libère-les.',[['Lui donner le remède',()=>{rbSet(RB.healed);closeTalk();say('Benjos est hors de danger.',4);}]]);return;}
  showTalk('benjos',restored()?'Sélénor… Elle est entière ! Tu as rendu son espoir au royaume. Il reste à retrouver Aethron.':rbFreed()?'On a repris la ville. Kael est au refuge : parle-lui de la lame.':'Je me sens mieux. Retrouve Kael et les habitants : nous avons encore une chance.',[['Je continue.',closeTalk]]);
@@ -2839,11 +2839,11 @@ function rbBladeCine(){
  if(t>=6&&t<7.2)circle(240,128,(t-6)*150,'#d4f8e9',true);
  ashCineCaption('SÉLÉNOR · RENAISSANCE',t<3?'Le feu rassemble les fragments.':t<6?'Le métal se souvient du serment.':t<9?'La fracture disparaît. La lumière revient.':'La lame est entière. Son écho répond au tien.');
 }
-function rbCineFinish(){rebFlags|=RB.sword;echoPending=null;echoReady=0;saveCheckpoint();sfx('good');resume();updateHUD(true);outsideDialog('SÉLÉNOR · ÉVEILLÉE','La lame est entière. Sa portée est accrue et chaque attaque peut faire naître un écho spectral. Toutes les quatre secondes, ton prochain coup déclenche un deuxième élan. Aethron reste en liberté. La dernière quête commencera au prochain chapitre.','✧');$('overlay').classList.add('treasure-reveal');}
+function rbCineFinish(){rebFlags|=RB.sword;echoPending=null;echoReady=0;saveCheckpoint();sfx('good');resume();updateHUD(true);outsideDialog('SÉLÉNOR · ÉVEILLÉE','La lame est entière. Sa portée est accrue et chaque attaque peut faire naître un écho spectral. Toutes les quatre secondes, ton prochain coup déclenche un deuxième élan. Aethron reste en liberté. Retrouve Benjos à Vaelorn pour le dernier départ.','✧');$('overlay').classList.add('treasure-reveal');}
 function rbEchoPrepare(){if(!restored()||echoPending||gameTime<echoReady)return;echoReady=gameTime+4;echoPending={world,player,room,fx:player.fx,fy:player.fy,t:.36};sfx('ring');}
 function rbEchoTick(dt){
  echoVisual=Math.max(0,echoVisual-dt);if(!echoPending)return;const e=echoPending;if(e.world!==world||e.player!==player||e.room!==room){echoPending=null;return;}
- if((e.t-=dt)>0)return;echoPending=null;const oldCd=player.cd,fx=player.fx,fy=player.fy;player.cd=0;player.fx=e.fx;player.fy=e.fy;attack();if(mode==='playing'&&player===e.player){player.cd=Math.max(oldCd,player.cd);player.fx=fx;player.fy=fy;echoVisual=.32;burst(player.x,player.y,'#b2f6f3',17);sfx('ring');}
+ if((e.t-=dt)>0)return;echoPending=null;const oldCd=player.cd,fx=player.fx,fy=player.fy;player.cd=0;player.fx=e.fx;player.fy=e.fy;finEchoing=true;try{attack();}finally{finEchoing=false;}if(mode==='playing'&&player===e.player){player.cd=Math.max(oldCd,player.cd);player.fx=fx;player.fy=fy;echoVisual=.32;burst(player.x,player.y,'#b2f6f3',17);sfx('ring');}
 }
 function rbScore(){
  if(mode==='ashCine'&&ashStory==='rebirth')return 'rebirth';
@@ -2863,6 +2863,337 @@ const rbMusic=[
  ['forgeRite',78,[[45,52,60],[41,48,57],[43,50,59],[40,47,56]],[69,0,76,0,72,0,69,0,65,0,72,0,69,0,0,0]],
  ['rebirth',84,[[45,52,60],[41,48,57],[43,50,59],[48,55,64]],[69,72,76,81,79,76,74,72,65,69,72,77,76,74,72,69]]
 ];for(const [name,bpm,chords,m] of rbMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8)]};const fight=name.startsWith('draeven');soundPalettes[name]={lead:fight?'triangle':'sine',pad:fight?'sawtooth':'triangle',cut:fight?1300:940,attack:fight?.035:.14,echo:.12,bell:true,drums:fight||name==='rebirth',brass:fight||name==='rebirth'};}
+
+// V3.0 — La Chute d'Aethron. Permanent milestones, room/phase checkpoints.
+let finFlags=0,finPhase=1,finPillars=0,finEchoing=false,finCreditsT=0;
+const FF={farewell:1,bridge:2,gate:4,guard:8,prison:16,sealed:32};
+const finHas=f=>(finFlags&f)===f,finSealed=()=>finHas(FF.sealed);
+const finSet=f=>{finFlags|=f;saveCheckpoint();sfx('good');updateHUD(true);};
+const finPhaseNames=['Le serment trahi','La couronne des sceaux','Le cœur du chaos','Les deux visages','La dernière lumière'];
+const finColors=['#cfb5a2','#f6a17c','#9ce5f7','#c5a5f8','#f4e3b2'];
+const finHP=[52,56,60,56,68];
+const finDecks=[['duel','arc','lance'],['fall','sealbeam','barrage'],['thermal','wave','shatter'],['mirrors','rift','phantoms'],['collapse','spiral','rend','nova']];
+const finSealPoints=[[240,53],[97,94],[383,94],[126,213],[354,213]];
+const finPillarPoints=[[240,52],[87,105],[393,105],[113,221],[367,221]];
+function finObjective(){
+ if(finSealed())return 'Le royaume est libre · Vaelorn renaît';
+ if(room<70)return finHas(FF.farewell)?'Rejoins la route de la Citadelle':'Retourne à Vaelorn auprès de Benjos';
+ if(room===70)return 'Traverse les terres de l’Éclipse';
+ if(room===71)return 'Ouvre le passage de la citadelle';
+ if(room===72)return finHas(FF.guard)?'Entre dans le sanctuaire du trône':'Franchis la garde du trône';
+ if(room===73)return finPhase>5?'Poursuis Aethron dans les profondeurs':'Aethron · Phase '+finPhase+'/5';
+ if(room===74)return finPillars===31?'Referme le Puits de l’Éternité':'Réveille les piliers du Puits · '+finCount(finPillars)+'/5';
+ return 'Le royaume est libre';
+}
+function finCount(n){let c=0;while(n){c+=n&1;n>>=1;}return c;}
+function finCityObjects(){
+ if(rbHas(RB.sword)&&!finSealed())world.objects.push({kind:'finDeparture',x:440,y:55,name:'Citadelle'});
+}
+function finFarewell(){
+ if(finHas(FF.farewell)){showTalk('benjos','Les habitants comptent sur toi, mais tu n’es pas seul. La route de la citadelle est au nord-est. Reviens-nous.',[['À bientôt.',closeTalk]]);return;}
+ showTalk('benjos','Tu as rendu son éclat à Sélénor… Depuis la colline, on aperçoit la citadelle sous l’éclipse. C’est là qu’Aethron rassemble les cinq sceaux. Les anciens avaient bâti une prison sous sa forteresse : il faut reprendre leur serment. Je t’attendrai ici, quoi qu’il arrive.',[['Je reviendrai, Benjos.',()=>{finSet(FF.farewell);closeTalk();hp=5;potions=Math.max(potions,4);saveCheckpoint();ashCineStart('farewell');}]]); 
+}
+function finEnter(n,restoring=false,from=0){
+ if(finSealed()&&n!==75)n=75;
+ room=n;world=makeRoom(0);Object.assign(world,{stage:n-62,walls:[],enemies:[],objects:[],items:[],torches:[],cracked:[],blocks:[],plates:[],statues:[],bullets:[],hazards:[],boss:null,cleared:true,solved:true,opened:true,banner:0,houses:[],dimension:0,ashSequence:0,phaseFX:0,prismReady:0,commander:null,finalBoss:null,finalTrial:null,finPulse:0});
+ const add=(kind,x,y,extra={})=>world.objects.push({kind,x,y,...extra}),wall=(x,y,w,h)=>world.walls.push({x,y,w,h}),exit=(x,y,to,name,req=0)=>add('finExit',x,y,{to,name,req});
+ let pos={x:240,y:224};
+ if(n===70){
+  exit(240,247,65,'Vaelorn');exit(240,40,71,'Citadelle',FF.bridge);
+  wall(24,105,182,32);wall(274,105,182,32);
+  add('finBridge',240,154);add('ashStone',75,201,{title:'Le pont des veilleurs',body:'« Le vent arrache les pierres. Seules les chaînes retiennent encore le passage des gardiens. »'});
+  wall(90,52,38,27);wall(352,180,38,28);
+  world.enemies.push(finEnemy('veil',120,180),finEnemy('shard',340,70));
+  if(from===71)pos={x:240,y:53};
+ }else if(n===71){
+  exit(240,247,70,'Route');exit(240,40,72,'Grande porte',FF.gate);
+  add('finGate',240,87);add('finNode',105,120,{id:0});add('finNode',375,120,{id:1});
+  add('finNode',240,183,{id:2});add('finNode',105,210,{id:3,dim:1});
+  add('ashStone',373,210,{title:'La porte des quatre veilles',body:'« La cendre ranime ce que nul feu n’éclaire. Le givre retient ce qui se déverse. Le ciel tire ce que la pierre retient. Enfin, seul le souvenir voit le quatrième gardien. »'});
+  add('ashRest',58,242);world.finNodes=finHas(FF.gate)?15:0;
+  if(from===72)pos={x:240,y:53};
+ }else if(n===72){
+  exit(240,247,71,'Parvis');exit(240,40,73,'Trône',FF.guard);
+  for(const [x,y] of [[83,82],[374,82],[83,188],[374,188]])wall(x,y,24,31);
+  if(!finHas(FF.guard)){world.enemies.push(finEnemy('veil',123,82),finEnemy('shard',345,82),finEnemy('veil',240,133));}
+  add('ashStone',58,153,{title:'La dernière archive',body:'« Le Puits sous le trône n’est pas un tombeau. Le pouvoir volé par Aethron peut être repris, mais le serment exige une lame pour le maintenir éternellement. »'});
+  add('ashRest',420,232);
+ }else if(n===73){
+  if(finPhase>5){exit(240,40,74,'Profondeurs');add('finTrace',240,90);}
+  else{world.finalBoss=finMakeBoss(finPhase);hp=5;potions=Math.max(potions,finPhase===1?4:2);}
+ }else if(n===74){
+  finFlags|=FF.prison;
+  // The hero seals the five wards personally. Cleared wards survive retries.
+  for(let i=0;i<5;i++)add('finPillar',finPillarPoints[i][0],finPillarPoints[i][1],{id:i});
+  add('finLock',240,132);world.finalTrial={timer:2,stage:'rest',t:0,marks:[],lines:[],kind:''};
+  hp=5;potions=Math.max(potions,3);
+ }else{
+  world.houses=[{x:46,y:42,w:92,h:62,c:'#a37655'},{x:330,y:42,w:92,h:62,c:'#9b7551'},{x:46,y:176,w:80,h:55,c:'#997c57'}];
+  world.houses.forEach(h=>wall(h.x,h.y,h.w,h.h));wall(214,100,52,42);
+  add('finNpc',315,187,{id:'benjos',name:'Benjos',color:'#58a7a5'});
+  add('finNpc',151,145,{id:'elder',name:'Elyra',color:'#9586c1'});
+  add('finNpc',335,125,{id:'smith',name:'Kael',color:'#b5a26f'});
+  add('finNpc',150,220,{id:'healer',name:'Lyss',color:'#c97b72'});
+  add('finMemorial',240,77);add('finCredits',240,247);hp=5;
+ }
+ player={...pos,r:7,fx:0,fy:-1,attack:0,cd:0,inv:1.6,walk:0,vx:0,vy:0};
+ particles=[];shake=flash=0;msgTime=0;grappleLine=null;forgeCooldown=hookReady=0;echoPending=null;echoReady=echoVisual=0;mode='playing';ashStory='';keysHeld.clear();$('overlay').classList.add('hidden');$('pause').disabled=false;$('pause').textContent='Pause';saveCheckpoint();updateHUD(true);C.focus();
+ if(n===70&&!restoring&&from===65)outsideDialog('LES TERRES DE L’ÉCLIPSE','Une lumière rouge flotte au-dessus des falaises. La citadelle d’Aethron se dresse derrière les brumes. Un dernier chemin reste à ouvrir.','☾');
+ if(n===73&&!restoring&&finPhase===1)outsideDialog('AETHRON · Le roi sans serment','« Tu as recollé un morceau de métal et tu l’appelles espoir ? Regarde : les cinq sceaux obéissent à ma volonté. Je vais te montrer ce qu’est le pouvoir. »','◈');
+ if(n===74&&!restoring)outsideDialog('LE PUITS DE L’ÉTERNITÉ','Les cinq sceaux se détachent d’Aethron. Les piliers attendent de les recevoir. Le sol résonne : il faut achever le serment avant qu’il ne retrouve ses forces.','◇');
+}
+function finSolids(){return room===70&&!finHas(FF.bridge)?[{x:206,y:105,w:68,h:32}]:[];}
+function finEnemy(type,x,y){return {type,x,y,r:12,hp:type==='veil'?8:6,max:type==='veil'?8:6,state:'seek',timer:1.1,t:0,hit:0,stun:0,a:0,mark:null,alert:0};}
+function finEnemyTick(e,dt){
+ if(!e.hp)return;e.hit=Math.max(0,e.hit-dt);e.stun=Math.max(0,e.stun-dt);if(e.stun)return;e.timer-=dt;
+ if(e.state==='seek'){const d=dist(e,player),a=Math.atan2(player.y-e.y,player.x-e.x);if(d>(e.type==='veil'?33:80))move(e,Math.cos(a)*37*dt,Math.sin(a)*37*dt);if(e.timer<=0){e.state='warn';e.timer=.9;e.a=a;e.mark={x:player.x,y:player.y};}return;}
+ if(e.state==='warn'&&e.timer<=0){e.state='active';e.timer=.36;if(e.type==='shard'){for(let i=-1;i<=1;i++)finBullet(e.x,e.y,e.a+i*.38,115,'#d7b6ff');}else if(dist(e.mark,player)<25)hurt(e);sfx('slam');return;}
+ if(e.state==='active'&&e.timer<=0){e.state='seek';e.timer=1.15;}
+}
+function finEnemyDraw(e){
+ if(!e.hp)return;const {x,y}=e;if(e.state==='warn'){if(e.type==='veil'){circle(e.mark.x,e.mark.y,23,'#ed93994d');circle(e.mark.x,e.mark.y,23,'#ef9d9d',true);}else ecLine({x,y,x2:x+Math.cos(e.a)*115,y2:y+Math.sin(e.a)*115},'#dcc4ff80',3);}
+ ellipse(x,y+8,15,5,'#100d1caa');ctx.save();ctx.translate(x,y);
+ if(e.type==='veil'){artPoly([[-13,11],[-8,-10],[0,-21],[10,-10],[14,11],[5,7],[0,13],[-5,7]],e.hit?'#f8f2f8':'#4c4668');artPoly([[-6,-11],[0,-17],[6,-11],[4,-4],[-4,-4]],'#191929');rect(-3,-8,2,2,'#efb1d6');rect(2,-8,2,2,'#efb1d6');artPoly([[10,4],[19,-11],[21,-8],[13,9]],'#acbdd7');}
+ else{artPoly([[0,-21],[11,-8],[15,5],[0,14],[-15,5],[-11,-8]],e.hit?'#fff':'#7961a5');artPoly([[0,-17],[8,-6],[0,7],[-8,-6]],'#cfb4f1');rect(-2,-5,4,4,'#413258');}
+ ctx.restore();rect(x-12,y-26,24*e.hp/e.max,2,'#e1a6c4');
+}
+function finInteract(o){
+ if(o.kind==='finDeparture'){if(!finHas(FF.farewell)){say('Benjos attend de te parler.',3);return true;}finEnter(70,false,65);return true;}
+ if(o.kind==='finExit'){if(o.req&&!finHas(o.req)){say('Le passage est scellé.',2);return true;}if(o.to===65)enterAsh(65,false,room);else finEnter(o.to,false,room);return true;}
+ if(o.kind==='finBridge'){say(finHas(FF.bridge)?'Les chaînes tiennent bon.':'Le pont est suspendu au-dessus du gouffre.',2);return true;}
+ if(o.kind==='finGate'){if(world.finNodes===15){finSet(FF.gate);say('La grande porte s’ouvre.',3);burst(o.x,o.y,'#e2cbff',28);}else say('Les quatre veilles ne sont pas toutes réveillées.',2);return true;}
+ if(o.kind==='finNode'){if(o.id===3&&world.dimension&&((world.finNodes&7)===7)){finNodeSet(3);}else say('Le mécanisme reste silencieux.',2);return true;}
+ if(o.kind==='finPillar'){const bit=1<<o.id;if(!(finPillars&bit)){finPillars|=bit;saveCheckpoint();sfx('good');burst(o.x,o.y,'#e8d28e',28);say('Sceau lié · '+finCount(finPillars)+'/5',2);if(finPillars===31){world.finalTrial=null;world.bullets=[];sfx('transform');}}return true;}
+ if(o.kind==='finLock'){if(finPillars!==31){say('Les piliers n’ont pas encore convergé.',2);return true;}if(!rbHas(RB.sword))return true;world.finConfirm=true;mode='reading';keysHeld.clear();$('pause').disabled=true;modal('LE DERNIER SERMENT','Sélénor vibre dans ta main. Tu comprends enfin : la lame ne doit pas revenir avec toi. Elle doit rester ici pour que les sceaux ne puissent plus jamais être réunis.',[['Planter Sélénor dans le verrou',finConfirmSeal,true],['Attendre',resume,false]],'E / Entrée pour confirmer · Échap pour annuler','✧');$('overlay').classList.add('tablet-reading');return true;}
+ if(o.kind==='finTrace'){say('Une trace de lumière descend sous le trône.',2);return true;}
+ if(o.kind==='finNpc'){const words={benjos:'Tu es revenu ! Je savais que tu trouverais le chemin. Elle te manque, n’est-ce pas ? Sélénor a donné au monde un nouvel avenir. Nous allons faire en sorte que son serment ne soit pas oublié.',elder:'Nous avons déjà commencé à rebâtir. Les noms des gardiens resteront gravés sur cette place.',smith:'Je ne pourrai jamais forger une autre Sélénor. Mais je peux réparer les toits, les outils, et construire quelque chose de meilleur.',healer:'Les enfants courent de nouveau dans les rues. C’est le plus beau des remèdes.'};showTalk(o.id,words[o.id],[['À bientôt.',closeTalk]]);return true;}
+ if(o.kind==='finMemorial'){outsideDialog('Le mémorial de Vaelorn','À tous ceux qui ont protégé le royaume. À Sélénor, dernière gardienne du Puits.\n\nLe serment demeure.','✧');return true;}
+ if(o.kind==='finCredits'){ashCineStart('credits');return true;}
+ return false;
+}
+function finConfirmSeal(){if(room===74&&mode==='reading'&&world.finConfirm&&finPillars===31&&!finSealed()){world.finConfirm=false;ashCineStart('seal');}}
+function finNodeSet(i){if(!(world.finNodes&(1<<i))){world.finNodes|=1<<i;sfx('good');const o=world.objects.find(p=>p.kind==='finNode'&&p.id===i);burst(o.x,o.y,'#dec9ff',20);say('Une veille s’éveille.',2);}}
+function finHook(){
+ if(room===70){if(!finHas(FF.bridge)&&dist(player,{x:240,y:154})<=72){grappleLine={x:240,y:120,t:.7};finSet(FF.bridge);burst(240,120,'#d9bfa5',24);say('Le passage se déploie.',2);}else say('La chaîne est hors de portée ou déjà tendue.',2);return true;}
+ if(room===71){if(dist(player,{x:240,y:183})<72)finNodeSet(2);else say('Aucun anneau à portée.',2);return true;}
+ if(room!==73)return false;const b=world.finalBoss;if(!b?.hp||b.phase!==1)return true;
+ if(gameTime<hookReady||b.state==='shift')return true;hookReady=gameTime+.65;
+ if(b.open<=0&&dist(player,b)<110&&b.state==='warn'&&(b.kind==='duel'||b.kind==='lance')){grappleLine={x:b.x,y:b.y,t:.55};b.open=3.4;b.mechanic=Math.min(3,b.mechanic+1);b.state='rest';b.timer=.8;b.lines=[];b.marks=[];sfx('slam');burst(b.x,b.y,'#e8d2ac',24);say('La garde cède !',2);}
+ else {sfx('bad');say('La chaîne glisse sur l’armure.',1.4);}return true;
+}
+function finEmber(){
+ if(room===71){if(dist(player,{x:105,y:120})<65)finNodeSet(0);return true;}
+ if(room!==73)return false;const b=world.finalBoss;if(!b?.hp||b.phase!==2||b.state==='shift')return true;if(gameTime<forgeCooldown)return true;forgeCooldown=gameTime+.9;sfx('slam');burst(player.x,player.y,'#f9b36f',16);
+ const i=finSealPoints.findIndex(([x,y],i)=>!(b.mechanic&(1<<i))&&Math.hypot(player.x-x,player.y-y)<56);
+ if(i>=0){b.mechanic|=1<<i;b.open=2.8;burst(...finSealPoints[i],'#f4b36e',30);sfx('good');say('Un sceau vacille.',2);}return true;
+}
+function finThermal(){
+ if(room===71){if(solMode==='cold'&&dist(player,{x:375,y:120})<65)finNodeSet(1);return true;}
+ if(room!==73)return false;const b=world.finalBoss;if(!b?.hp||b.phase!==3||b.state==='shift')return true;if(gameTime<(player.solCooldown||0))return true;player.solCooldown=gameTime+1.15;
+ const hot=solMode==='warm';sfx(hot?'thermalHot':'thermalCold');burst(player.x,player.y,hot?'#ffb68c':'#a6efff',19);
+ if(dist(player,b)<91&&hot!==b.hot){if(b.thermalUsed!==b.epoch){b.thermalUsed=b.epoch;b.thermalHits[hot?1:0]=Math.min(2,b.thermalHits[hot?1:0]+1);b.mechanic=(b.thermalHits[0]>=2?1:0)|(b.thermalHits[1]>=2?2:0);}b.open=3.5;burst(b.x,b.y,hot?'#ffb68c':'#a6efff',22);say('Le cœur se fissure.',2);sfx('good');}else say('Le courant se dissipe.',1.4);return true;
+}
+function finToggle(){if(room!==71&&room!==73)return false;if(gameTime<world.prismReady)return true;world.dimension=1-world.dimension;world.prismReady=gameTime+.65;world.phaseFX=.65;sfx('ring');burst(player.x,player.y,'#bca9f0',18);say(world.dimension?'Les échos du passé':'Le monde présent',1.3);updateHUD(true);return true;}
+function finMakeBoss(phase){return {x:240,y:92,r:phase===5?25:20,hp:finHP[phase-1],max:finHP[phase-1],phase,state:'rest',timer:1.7,t:0,hit:0,kind:'',deck:[],last:'',marks:[],lines:[],angle:0,mechanic:0,open:0,hot:true,elementT:0,dim:0,dimT:0,clones:[],echoes:0,epoch:0,thermalUsed:-1,thermalHits:[0,0],dimUsed:-1,dimHits:[0,0]};}
+function finBossHit(){
+ const b=world.finalBoss;if(!b?.hp||b.state==='shift'||!ashSwordHit(b))return;
+ let damage=2;
+ if(b.phase===1)damage=b.open>0?4:1;
+ if(b.phase===2)damage=b.mechanic===31?3:b.open>0?3:1;
+ if(b.phase===3)damage=b.open>0?4:1;
+ if(b.phase===4){if(world.dimension!==b.dim){sfx('bad');burst(b.x,b.y,'#9b80d9',8);return;}if(b.dimUsed!==b.epoch){b.dimUsed=b.epoch;b.dimHits[b.dim]=Math.min(2,b.dimHits[b.dim]+1);b.mechanic=(b.dimHits[0]>=2?1:0)|(b.dimHits[1]>=2?2:0);}damage=3;}
+ if(b.phase===5&&finEchoing){b.echoes=Math.min(5,b.echoes+1);damage=6;b.open=.7;burst(b.x,b.y,'#c6fbff',24);sfx('ring');}
+ const count=b.phase===1?b.mechanic:b.phase===2?finCount(b.mechanic):b.phase===3?b.thermalHits[0]+b.thermalHits[1]:b.phase===4?b.dimHits[0]+b.dimHits[1]:b.echoes;const required=[3,5,4,4,5][b.phase-1];const floor=count>=required?0:Math.ceil(b.max*(required-count)/(required+1));
+ b.hp=Math.max(floor,b.hp-damage);b.hit=.17;sfx('hit');burst(b.x,b.y,finColors[b.phase-1],8);
+ if(!b.hp){if(b.phase<5){finPhase=b.phase+1;b.state='shift';b.timer=3.4;b.marks=[];b.lines=[];b.clones=[];world.bullets=[];hp=Math.min(5,hp+2);potions=Math.max(potions,2);player.inv=4;saveCheckpoint();sfx('transform');shake=6;}else{finPhase=6;world.finalBoss=null;world.bullets=[];stats.kills++;world.objects.push({kind:'finExit',x:240,y:40,to:74,name:'Profondeurs'},{kind:'finTrace',x:240,y:90});saveCheckpoint();ashCineStart('escape');}}
+}
+function finBullet(x,y,a,s,col,dim){if(world.bullets.length>=100)return;world.bullets.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:4,life:3.4,col,dim});}
+function finMark(b,x,y,r,dim){b.marks.push({x:clamp(x,35,445),y:clamp(y,42,246),r,dim});}
+function finLine(b,x,y,a,w=9,dim){b.lines.push({x,y,x2:x+Math.cos(a)*520,y2:y+Math.sin(a)*520,width:w,dim});}
+function finBegin(b,k){
+ b.kind=k;b.state='warn';b.timer=b.phase===1?1.05:b.phase===5?.88:.95;b.t=0;b.marks=[];b.lines=[];b.clones=[];b.angle=Math.atan2(player.y-b.y,player.x-b.x);b.target={x:player.x,y:player.y};
+ switch(k){
+ case 'duel':finLine(b,b.x,b.y,b.angle,12);break;
+ case 'arc':finMark(b,b.x,b.y,56);break;
+ case 'lance':for(let i=-1;i<=1;i++)finLine(b,b.x,b.y,b.angle+i*.27,7);break;
+ case 'fall':for(let i=0;i<4;i++){const a=i*TAU/4+b.angle;finMark(b,player.x+Math.cos(a)*42,player.y+Math.sin(a)*38,22);}finMark(b,player.x,player.y,20);break;
+ case 'sealbeam':for(const [x,y] of finSealPoints)if(Math.hypot(x-b.x,y-b.y)>10)finLine(b,x,y,Math.atan2(b.y-y,b.x-x),6);break;
+ case 'barrage':for(let i=0;i<8;i++)finLine(b,b.x,b.y,b.angle+i*TAU/8,3);break;
+ case 'thermal':finMark(b,player.x,player.y,42);finMark(b,b.x,b.y,38);break;
+ case 'wave':for(let i=0;i<3;i++){const x=clamp(player.x+(i-1)*60,42,438);finLine(b,x,24,Math.PI/2,13);}break;
+ case 'shatter':for(let i=0;i<6;i++)finMark(b,240+Math.cos(i*TAU/6+b.angle)*127,144+Math.sin(i*TAU/6+b.angle)*80,27);break;
+ case 'mirrors':for(let i=0;i<3;i++){const a=i*TAU/3+b.angle;b.clones.push({x:clamp(240+Math.cos(a)*134,40,440),y:clamp(144+Math.sin(a)*82,42,245),dim:i%2});}for(const c of b.clones)finLine(b,c.x,c.y,Math.atan2(player.y-c.y,player.x-c.x),8,c.dim);break;
+ case 'rift':for(let i=0;i<5;i++)finLine(b,24,48+i*46,0,9,i%2);break;
+ case 'phantoms':for(let i=0;i<4;i++)finMark(b,player.x+Math.cos(i*TAU/4+b.angle)*51,player.y+Math.sin(i*TAU/4+b.angle)*51,27,i%2);finMark(b,player.x,player.y,27,world.dimension);break;
+ case 'collapse':{const chosen=[{x:93,y:75},{x:387,y:75},{x:93,y:213},{x:387,y:213},{x:240,y:144}].sort((a,c)=>dist(a,player)-dist(c,player))[0];b.safe=chosen;break;}
+ case 'spiral':for(let i=0;i<4;i++)finLine(b,b.x,b.y,b.angle+i*TAU/4,6);break;
+ case 'rend':for(let i=0;i<3;i++)finLine(b,clamp(player.x+(i-1)*57,36,444),24,Math.PI/2,10);for(let i=0;i<2;i++)finLine(b,24,clamp(player.y+(i?44:-44),35,255),0,9);break;
+ case 'nova':finMark(b,b.x,b.y,40);break;
+ }sfx('warn');
+}
+const finLineMatches=l=>l.dim===undefined||l.dim===world.dimension;
+function finDamageMarks(b){for(const m of b.marks)if(finLineMatches(m)&&dist(m,player)<m.r+player.r)hurt(m);}
+function finDamageLines(b){for(const l of b.lines)if(finLineMatches(l)&&ecLineHit(l))hurt(b);}
+function finBossTick(dt){
+ const b=world.finalBoss;if(!b)return;
+ if(b.state==='shift'){b.timer-=dt;if(b.timer<=0){world.finalBoss=finMakeBoss(finPhase);world.finalBoss.x=240;world.finalBoss.y=92;world.dimension=0;player.x=240;player.y=224;player.inv=1.2;echoPending=null;echoReady=0;saveCheckpoint();}return;}
+ b.hit=Math.max(0,b.hit-dt);b.open=Math.max(0,b.open-dt);b.timer-=dt;
+ if(b.phase===3){b.elementT+=dt;if(b.elementT>=7.5){b.elementT=0;b.hot=!b.hot;b.epoch++;sfx('ring');burst(b.x,b.y,b.hot?'#f7b386':'#a4e7fc',17);}}
+ if(b.phase===4){b.dimT+=dt;if(b.dimT>=7){b.dimT=0;b.dim=1-b.dim;b.epoch++;sfx('ring');burst(b.x,b.y,'#c8a9ff',17);}}
+ if(b.state==='rest'){
+  const d=dist(b,player),a=Math.atan2(player.y-b.y,player.x-b.x);if(d>52)move(b,Math.cos(a)*(b.phase===5?37:30)*dt,Math.sin(a)*(b.phase===5?37:30)*dt);
+  if(b.timer<=0){if(!b.deck.length){b.deck=finDecks[b.phase-1].slice();for(let i=b.deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b.deck[i],b.deck[j]]=[b.deck[j],b.deck[i]];}if(b.deck[0]===b.last)b.deck.push(b.deck.shift());}b.last=b.deck.shift();finBegin(b,b.last);}return;
+ }
+ if(b.state==='warn'&&b.timer<=0){
+  b.state='active';b.t=0;b.timer=({duel:.58,arc:.32,lance:.32,fall:.32,sealbeam:.7,barrage:.5,thermal:.48,wave:1.1,shatter:.4,mirrors:.65,rift:.62,phantoms:.4,collapse:1.25,spiral:1.6,rend:.55,nova:1.3})[b.kind]||.6;sfx('slam');
+  if(['arc','fall','thermal','shatter','phantoms'].includes(b.kind)){finDamageMarks(b);for(const m of b.marks)burst(m.x,m.y,finColors[b.phase-1],13);}
+  if(['lance','sealbeam','mirrors','rift','rend'].includes(b.kind))finDamageLines(b);
+  if(b.kind==='barrage'){for(let i=0;i<12;i++)finBullet(b.x,b.y,b.angle+i*TAU/12,115,'#e5a984');}
+  if(b.kind==='lance')for(let i=-1;i<=1;i++)finBullet(b.x,b.y,b.angle+i*.27,155,'#e2c6af');
+  return;
+ }
+ if(b.state==='active'){
+  b.t+=dt;
+  if(b.kind==='duel'){move(b,Math.cos(b.angle)*190*dt,Math.sin(b.angle)*190*dt);if(dist(b,player)<b.r+player.r+4)hurt(b);}
+  if(b.kind==='wave'){for(let i=0;i<3;i++){const x=clamp(b.target.x+(i-1)*60,42,438);b.lines[i]={x,y:24,x2:x+Math.sin(b.t*3)*38,y2:264,width:10};}finDamageLines(b);}
+  if(b.kind==='spiral'){b.lines=[];for(let i=0;i<4;i++)finLine(b,b.x,b.y,b.angle+i*TAU/4+b.t*1.65,7);finDamageLines(b);}
+  if(b.kind==='collapse'&&dist(b.safe,player)>54)hurt(b);
+  if(b.kind==='nova'&&Math.abs(dist(b,player)-b.t*150)<9)hurt(b);
+  if(['sealbeam','rift'].includes(b.kind))finDamageLines(b);
+  if(b.timer<=0){b.state='rest';b.timer=b.phase===5?.65:.95;b.lines=[];b.marks=[];b.clones=[];}
+ }
+}
+function finTrialTick(dt){
+ const b=world.finalTrial;if(!b||finPillars===31)return;b.timer-=dt;
+ if(b.stage==='rest'&&b.timer<=0){b.stage='warn';b.timer=1.05;b.kind=finCount(finPillars)%2?'lines':'marks';b.marks=[];b.lines=[];if(b.kind==='marks'){finMark(b,player.x,player.y,29);finMark(b,player.x+45,player.y-28,22);}else{finLine(b,player.x,24,Math.PI/2,10);finLine(b,24,player.y,0,10);}sfx('warn');}
+ else if(b.stage==='warn'&&b.timer<=0){b.stage='active';b.timer=.42;sfx('slam');finDamageMarks(b);finDamageLines(b);}
+ else if(b.stage==='active'&&b.timer<=0){b.stage='rest';b.timer=1.6;b.marks=[];b.lines=[];}
+}
+function finTick(dt){if(room===73)finBossTick(dt);if(room===74)finTrialTick(dt);if(room===72&&!finHas(FF.guard)&&world.enemies.every(e=>!e.hp)){finSet(FF.guard);say('La garde tombe. Le trône est accessible.',3);}}
+function finGround(){
+ const t=gameTime,dim=world.dimension,r=artRandom(room*931+7),pal=room===75?['#385c45','#42694e','#4d7252']:room===70?['#353142','#403747','#4c3a49']:room===74?['#202a3e','#273347','#2d3850']:room===73&&world.finalBoss?.phase===3?(world.finalBoss.hot?['#503238','#5c3c42','#623e46']:['#263b4e','#30465c','#365068']):room===73&&world.finalBoss?.phase===5?['#3b3040','#4c3647','#583b49']:dim?['#382e56','#463658','#493d65']:['#332b3e','#3d3044','#413447'];
+ rect(0,0,W,H,'#15141e');rect(24,24,432,240,pal[0]);
+ for(let y=24;y<264;y+=16)for(let x=24;x<456;x+=16){rect(x,y,15,15,pal[Math.floor(r()*3)]);if(r()<.6){rect(x+2,y+2,9,1,room===75?'#8a9a6740':'#b49bb032');rect(x+10,y+9,2,2,'#14132260');}}
+ if(room===75){rect(24,140,432,27,'#b6a27a');rect(226,24,28,240,'#b6a27a');for(const h of world.houses)artHouse(h);ellipse(240,121,26,20,'#a5a18e');ellipse(240,119,19,12,'#638e9b');ellipse(240,117,6,3,'#c0e0df');for(let i=0;i<38;i++){const x=33+r()*414,y=35+r()*218;if(blocked(x,y,4)||Math.abs(y-150)<19||Math.abs(x-240)<22)continue;rect(x,y,2,5,'#a0ae73');rect(x-2,y-2,4,2,i%2?'#f4d68c':'#dc9db3');}}
+ else{
+  for(const b of world.walls){rect(b.x+3,b.y+5,b.w,b.h,'#12111c88');rect(b.x,b.y,b.w,b.h,room===70&&b.y===105?'#14131e':'#56485f');rect(b.x,b.y,b.w,4,'#988396');for(let y=b.y+8;y<b.y+b.h;y+=10)rect(b.x,y,b.w,1,'#302b3e');}
+  for(let x=0;x<W;x+=24){rect(x,0,23,24,'#211d31');rect(x,264,23,24,'#211d31');rect(x,21,23,3,'#64526d');}for(let y=24;y<264;y+=24){rect(0,y,24,23,'#211d31');rect(456,y,24,23,'#211d31');}
+  if(room===70){
+   // Outdoor rock textures and the looming eclipse rather than another tiled room.
+   rect(24,24,432,81,'#3f3446');rect(24,137,432,127,'#51404a');
+   for(let i=0;i<320;i++){const x=24+r()*432,y=24+r()*240;if(y>104&&y<137)continue;rect(x,y,2+r()*13,1+r()*4,['#75606a','#3c333d','#66515a','#95728340'][i%4]);}
+   for(let i=0;i<8;i++){const x=24+i*58;artPoly([[x-12,65],[x+19,30+(i*19)%23],[x+54,69]],i%2?'#383044':'#4b3b4e');}
+   glow(240,45,68,'#ed818a55');circle(240,39,22,'#ac6376');circle(240,35,18,'#21192f');
+   for(let i=0;i<16;i++){const x=31+r()*417,y=151+r()*100;if(blocked(x,y,3))continue;rect(x,y,1,7,'#a18779');rect(x-3,y+3,4,1,'#6c5964');}
+   for(const b of world.walls){rect(b.x,b.y,b.w,b.h,b.y===105?'#14131e':'#56485f');rect(b.x,b.y,b.w,4,'#988396');}
+   rect(206,105,68,32,finHas(FF.bridge)?'#705c6a':'#14131e');if(finHas(FF.bridge))for(let y=107;y<137;y+=6)rect(207,y,66,2,'#b49a8c');glow(240,52,100,'#e67c8c20');for(let i=0;i<24;i++)rect((i*73+t*18)%W,(i*39+t*5)%H,2,1,'#d292ad70');}
+  if(room===71||room===72){
+   if(room===71){rect(148,24,184,64,'#3b304a');for(const x of [151,329]){rect(x-23,24,46,74,'#70627d');rect(x-20,32,40,59,'#4b405e');for(let y=36;y<84;y+=13)rect(x-20,y,40,2,'#8e7c96');rect(x-26,24,52,7,'#b19aa7');for(let k=-22;k<=22;k+=15)rect(x+k,18,8,7,'#82718f');rect(x-7,54,14,24,'#211f35');glow(x,63,33,'#c38ce337');}artPoly([[175,61],[240,26],[305,61],[305,97],[175,97]],'#7b6888');artPoly([[185,66],[240,37],[295,66],[295,97],[185,97]],'#4e3e5b');}
+   for(const x of [70,410]){rect(x-14,32,28,55,'#5e5268');rect(x-10,32,20,50,'#75677c');rect(x-14,33,28,5,'#b2a1ad');}artPoly([[170,50],[240,27],[310,50],[310,62],[170,62]],'#8f738a');rect(174,50,132,10,'#695268');}
+  if(room===73||room===74){const radius=room===74?88:100;circle(240,144,radius,'#9881ad80',true);circle(240,144,radius-13,'#9881ad55',true);for(let i=0;i<12;i++){const a=i*TAU/12;ctx.save();ctx.translate(240+Math.cos(a)*radius,144+Math.sin(a)*radius);ctx.rotate(a);rect(-3,-9,6,18,'#8e7699');rect(-1,-6,2,12,'#d3b3df');ctx.restore();}if(room===73&&finPhase>=5){for(let i=0;i<14;i++){const a=i*TAU/14+r()*.4;ecLine({x:240+Math.cos(a)*70,y:144+Math.sin(a)*60,x2:240+Math.cos(a)*210,y2:144+Math.sin(a)*125},'#130f1f',3);}}}
+  for(const [x,y] of [[42,43],[438,43],[42,246],[438,246]]){rect(x-3,y-3,6,10,'#6e5878');glow(x,y-4,38,'#c08bee36');rect(x-2,y-9,4,7,'#c69aee');rect(x-1,y-10+Math.sin(t*7+x),2,5,'#f4dfff');}
+ }
+}
+function finDrawObj(o){const {x,y}=o;
+ if(o.kind==='finDeparture'||o.kind==='finExit'){rect(x-14,y-11,28,22,'#4e415e');rect(x-12,y-9,24,3,'#b19ac8');label(o.req&&!finHas(o.req)||o.kind==='finDeparture'&&!finHas(FF.farewell)?'×':'↟',x,y+5,'#e7d4fe',14);label(o.name,clamp(x,50,430),y-16,'#e8d7f0',8);return true;}
+ if(o.kind==='finBridge'){circle(x,y,11,'#cbb6ae',true);circle(x,y,6,'#a8898d',true);rect(x-2,y-20,4,14,'#b6a0ad');return true;}
+ if(o.kind==='finGate'){artPoly([[x-35,y+19],[x-35,y-18],[x,y-44],[x+35,y-18],[x+35,y+19]],'#806b8d');artPoly([[x-28,y+15],[x-28,y-16],[x,y-36],[x+28,y-16],[x+28,y+15]],finHas(FF.gate)?'#211b34':'#4a3658');for(let i=0;i<4;i++)circle(x-12+i*8,y-7,3,world.finNodes&(1<<i)?'#e5d1ff':'#8d749f');label('La grande porte',x,y+28,'#ead5f0',9);return true;}
+ if(o.kind==='finNode'){const on=world.finNodes&(1<<o.id),c=['#efb075','#a7ddee','#d9c2a8','#d4afff'][o.id];rect(x-12,y-13,24,26,'#524260');rect(x-9,y-9,18,19,'#776384');if(on)glow(x,y,34,c+'50');const ink=on?'#ffffff':c;
+ if(o.id===0){artPoly([[x-6,y+5],[x-8,y-1],[x-3,y-3],[x,y-9],[x+5,y-3],[x+7,y+4],[x+1,y+8]],ink);artPoly([[x-2,y+5],[x,y-2],[x+3,y+6]],'#fbe5b9');}
+ else if(o.id===1){for(let i=0;i<3;i++){const a=i*Math.PI/3;ecLine({x:x-8*Math.cos(a),y:y-8*Math.sin(a),x2:x+8*Math.cos(a),y2:y+8*Math.sin(a)},ink,2);}}
+ else if(o.id===2){circle(x,y,7,ink,true);circle(x,y,4,ink,true);rect(x-1,y-11,2,5,ink);}
+ else{artPoly([[x,y-8],[x+7,y],[x,y+8],[x-7,y]],ink);artPoly([[x,y-5],[x+4,y],[x,y+5],[x-4,y]],'#57466d');}return true;}
+ if(o.kind==='finPillar'){const on=finPillars&(1<<o.id);ellipse(x,y+9,17,6,'#151322');rect(x-9,y-20,18,29,'#776b8d');rect(x-6,y-17,12,24,'#423a58');artPoly([[x,y-26],[x+9,y-18],[x,y-10],[x-9,y-18]],on?'#ecdca3':'#9774b6');if(on){glow(x,y-15,37,'#e8cf8555');ecLine({x,y:y-18,x2:240,y2:132},'#d8c28c6a',1);}label(String(o.id+1),x,y+20,on?'#f5e1a7':'#b9a2c9',9);return true;}
+ if(o.kind==='finLock'){circle(x,y,32,'#332d4b');circle(x,y,28,finPillars===31?'#ecdca3':'#77658d',true);circle(x,y,17,'#17192a');if(finPillars===31)glow(x,y,55,'#d1e4d940');label('◇',x,y+5,'#f1dfb5',18);return true;}
+ if(o.kind==='finTrace'){glow(x,y,30,'#d3a6e344');for(let i=0;i<6;i++)rect(x-10+(i*7)%20,y-12+i*5,2,2,'#ddc1f0');return true;}
+ if(o.kind==='finNpc'){artNpc(o);return true;}
+ if(o.kind==='finMemorial'){rect(x-16,y-14,32,28,'#748779');rect(x-12,y-12,24,20,'#9fa691');label('✧',x,y+3,'#fff5ce',13);return true;}
+ if(o.kind==='finCredits'){label('Générique',x,y-6,'#fff2c6',10);circle(x,y+6,7,'#c0ae76',true);return true;}
+ return false;
+}
+function finBossSprite(x,y,p,alpha=1,hit=false){
+ const c=finColors[p-1];ctx.save();ctx.translate(x,y);ctx.globalAlpha=alpha;ellipse(0,17,27,8,'#130f1dcc');glow(0,-5,48,c+'40');
+ // Cape, layered armor, crown, different silhouette with every transformation.
+ const s=p===5?1.18:1;ctx.scale(s,s);
+ artPoly([[-27,20],[-22,-9],[-13,-28],[0,-19],[13,-28],[22,-9],[27,20],[9,14],[0,24],[-9,14]],p===5?'#462d50':p===3?'#3e5b72':'#392d49');
+ artPoly([[-15,-14],[0,-23],[15,-14],[20,5],[12,18],[-12,18],[-20,5]],hit?'#fff8e9':p===3?'#58778e':'#67607b');
+ artPoly([[-14,-10],[0,-16],[14,-10],[10,10],[0,15],[-10,10]],'#30273e');rect(-3,-6,6,13,c);rect(-13,-25,26,13,'#221b2c');rect(-9,-20,18,5,p===4?'#d6b7ff':'#e9c5ad');
+ for(let i=-1;i<=1;i++)artPoly([[i*9-4,-28],[i*9,-37-p],[i*9+4,-28]],c);
+ if(p===1){ellipse(-21,0,13,16,'#938479');ellipse(-21,0,9,12,'#50485a');circle(-21,0,5,'#dfcba2',true);rect(21,-22,4,36,'#d8c9cd');rect(17,8,12,3,'#d8aa7b');}
+ if(p===2)for(let i=0;i<5;i++){const a=i*TAU/5+gameTime*.5;const xx=Math.cos(a)*31,yy=Math.sin(a)*19;artPoly([[xx,yy-5],[xx+5,yy],[xx,yy+5],[xx-5,yy]],c);}
+ if(p===3){artPoly([[-22,-10],[-34,-31],[-38,-15],[-20,2]],'#93d5ea');artPoly([[22,-10],[34,-31],[38,-15],[20,2]],'#f6a47d');}
+ if(p===4){for(let i=0;i<3;i++)circle(0,0,24+i*7,'#c2a0ff55',true);}
+ if(p===5){artPoly([[-14,-10],[-51,-35],[-41,-9],[-47,6],[-20,17]],'#76526e');artPoly([[14,-10],[51,-35],[41,-9],[47,6],[20,17]],'#76526e');for(const k of [-1,1]){artPoly([[k*17,-7],[k*43,-29],[k*35,-3],[k*25,11]],'#a981a0');artPoly([[k*7,-26],[k*17,-46],[k*21,-40],[k*16,-24]],'#dcc4ab');}artPoly([[-10,-23],[0,-30],[10,-23],[9,-11],[0,-4],[-9,-11]],'#382c42');rect(-7,-19,5,3,'#f7d8ac');rect(2,-19,5,3,'#f7d8ac');rect(-4,-4,8,20,'#f6d9a1');rect(-2,-3,4,15,'#fff2c4');}
+ ctx.restore();
+}
+function finDrawHazards(b){if(!b)return;const active=b.state==='active'||b.stage==='active';
+ for(const l of b.lines){const same=finLineMatches(l);ecLine(l,!same?'#ae85d444':active?'#ffca91c7':'#eb9ca45a',active&&same?l.width*1.6:2);}
+ for(const m of b.marks){const same=finLineMatches(m);if(b.kind==='nova'&&active){circle(m.x,m.y,b.t*150,'#e9b3b0',true);continue;}circle(m.x,m.y,m.r,same?(active?'#f2a28f55':'#ed9caa33'):'#b69bdd22');circle(m.x,m.y,m.r,same?'#edb0a5':'#9175bf',true);}
+ if(b.kind==='collapse'&&(b.state==='warn'||active)&&b.safe){rect(24,24,432,240,active?'#db768c55':'#ab657b24');circle(b.safe.x,b.safe.y,54,'#94d4c345');circle(b.safe.x,b.safe.y,54,'#c8f5d6',true);}
+}
+function finDrawBoss(){
+ const b=world.finalBoss;if(!b)return;
+ finDrawHazards(b);for(const c of b.clones)finBossSprite(c.x,c.y,4,c.dim===world.dimension?.48:.2);
+ if(b.phase===2)for(let i=0;i<5;i++){const [x,y]=finSealPoints[i],on=b.mechanic&(1<<i);glow(x,y,25,on?'#d1a18324':'#f3a47860');artPoly([[x,y-10],[x+9,y],[x,y+10],[x-9,y]],on?'#726075':'#edb17b');label('·',x,y+3,'#fff0c8',11);}
+ const visible=b.phase!==4||b.dim===world.dimension;
+ finBossSprite(b.x,b.y,b.phase,visible?1:.23,b.hit>0);
+ if(b.phase===3){circle(b.x,b.y,33,b.hot?'#ffad826e':'#adf0ff8e',true);if(b.hot){circle(b.x,b.y-42,6,'#ffb184');for(let i=0;i<8;i++){const a=i*TAU/8;rect(b.x+Math.cos(a)*11,b.y-42+Math.sin(a)*11,2,2,'#ffcf9c');}}else for(let i=0;i<3;i++){const a=i*Math.PI/3;ecLine({x:b.x-8*Math.cos(a),y:b.y-42-8*Math.sin(a),x2:b.x+8*Math.cos(a),y2:b.y-42+8*Math.sin(a)},'#a7efff',2);}}
+ if(b.open>0)circle(b.x,b.y,26,'#f6e5bb',true);
+ if(b.state==='shift'){const f=3.4-b.timer;rect(0,0,W,H,'#21172d45');for(let i=0;i<6;i++)circle(b.x,b.y,15+i*19+f*35,finColors[finPhase-1]+'85',true);label(finPhaseNames[finPhase-1].toUpperCase(),240,119,'#f5e8d5',13);label('PHASE '+finPhase+'/5',240,137,'#d6bde9',10);}
+ rect(62,23,356,9,'#171522');rect(64,25,352*b.hp/b.max,5,finColors[b.phase-1]);for(let i=0;i<5;i++)rect(218+i*10,35,7,3,i<b.phase?'#ddc8a8':'#514659');label('AETHRON · '+b.phase+'/5',240,18,'#f0d7e5',10);
+ const bars=b.phase===1?3:b.phase===3||b.phase===4?4:b.phase===5?5:0;const done=b.phase===1?b.mechanic:b.phase===3?b.thermalHits[0]+b.thermalHits[1]:b.phase===4?b.dimHits[0]+b.dimHits[1]:b.echoes;for(let i=0;i<bars;i++)circle(240-(bars-1)*7+i*14,43,3,i<done?finColors[b.phase-1]:'#514c6a');
+}
+function finRender(){
+ ctx.clearRect(0,0,W,H);ctx.save();if(shake)ctx.translate(rnd(-shake,shake),rnd(-shake,shake));finGround();for(const o of world.objects)if(o.dim===undefined||o.dim===world.dimension){if(!finDrawObj(o))ashDrawObject(o);}for(const e of world.enemies)finEnemyDraw(e);
+ if(room===73)finDrawBoss();if(room===74){finDrawHazards(world.finalTrial);if(finPillars!==31)finBossSprite(240,132,5,.45);else finBossSprite(240,132,5,.18);}
+ for(const b of world.bullets){if(b.dim!==undefined&&b.dim!==world.dimension)continue;glow(b.x,b.y,8,(b.col||'#dec4fa')+'60');circle(b.x,b.y,3,b.col||'#dec4fa');}
+ for(const it of world.items)drawItem(it);drawPlayer();if(grappleLine)ecLine({x:player.x,y:player.y,x2:grappleLine.x,y2:grappleLine.y},'#dbb780',2);
+ for(const p of particles){ctx.globalAlpha=clamp(p.life*2,0,1);rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
+ if(world.phaseFX>0){rect(0,0,W,H,'#c3a1ff25');circle(player.x,player.y,130*(1-world.phaseFX/.65),'#d9c6eb',true);}
+ if(!world.finalBoss){rect(24,25,Math.max(145,ashNames[room-62].length*5.2),15,'#231d30ed');label(ashNames[room-62].toUpperCase(),24+Math.max(145,ashNames[room-62].length*5.2)/2,36,'#e4cab8',9);}
+ const o=ashNearby();if(o&&mode==='playing'){const x=clamp(o.x,60,420),y=clamp(o.y+24,50,254);rect(x-48,y-9,96,13,'#231d30ed');label('E · '+({finExit:'Passer',finPillar:'Réveiller',finLock:'Examiner',finNpc:'Parler',finCredits:'Voir',ashStone:'Lire'}[o.kind]||'Examiner'),x,y,'#ffe9c9',9);}
+ if(flash>0)rect(0,0,W,H,'#ed52652a');ctx.restore();if(mode==='ashCine')ashCineRender();
+}
+function finCineLength(){return ({farewell:9,escape:8,seal:17,credits:23})[ashStory]||0;}
+function finCineRender(){
+ const t=ashStoryT,k=ashStory;
+ if(k==='farewell'){rect(0,0,W,H,'#27243bdb');glow(240,98,90,'#dfae8a55');circle(240,98,34,'#e9caa9');rect(0,170,W,118,'#403a46');ashSilhouette(175,168,1,true);ctx.save();ctx.translate(305,165);ctx.scale(1.7,1.7);artNpc({x:0,y:0,id:'benjos',name:'',color:'#58a7a5'});ctx.restore();ashCineCaption('LE DERNIER DÉPART',t<3?'« Tu as rendu son espoir à Vaelorn. »':t<6?'« Mais ne laisse pas Aethron nous reprendre ce que nous avons gagné. »':'« Reviens-nous, mon ami. »');return;}
+ if(k==='escape'){rect(0,0,W,H,'#171124da');const y=85+Math.min(t,5)*14;finBossSprite(240,y,5,Math.max(.15,1-t*.1));for(let i=0;i<38;i++)rect(240+Math.cos(i*3+t)*(30+t*7),y+Math.sin(i*2+t)*(20+t*4),2,2,'#d7a9e7');ashCineCaption('LE POUVOIR SE BRISE',t<3?'Les sceaux s’arrachent à sa couronne.':t<6?'Aethron s’enfonce dans les profondeurs.':'Le dernier serment t’attend sous le trône.');return;}
+ if(k==='seal'){
+  rect(0,0,W,H,'#211c31e8');const q=clamp(t/8,0,1);for(let i=0;i<5;i++){const a=i*TAU/5-t*.12,x=240+Math.cos(a)*(104-q*35),y=124+Math.sin(a)*(63-q*20);glow(x,y,26,'#d8c89666');artPoly([[x,y-9],[x+8,y],[x,y+9],[x-8,y]],'#f3d9a1');ecLine({x,y,x2:240,y2:124},'#e1c98d88',2);}
+  finBossSprite(240,124,5,t<11?Math.max(.2,1-t*.065):.12);for(let i=0;i<5;i++){const x=190+i*25;rect(x,73,3,99,'#d8c8ed88');}
+  if(t>5){const yy=t<9?60+(t-5)*20:140;rbSword(240,yy,1.15);glow(240,140,55,'#c0eeee55');}
+  if(t>10){const r=(t-10)*38;circle(240,124,r,'#fae9c4',true);rect(0,0,W,H,'#f8e6c6'+Math.round(clamp((t-13)/4,0,1)*200).toString(16).padStart(2,'0'));}
+  ashCineCaption('LE PUITS DE L’ÉTERNITÉ',t<4?'« Tu crois avoir gagné ? Les royaumes s’oublient. »':t<7?'« Mais moi, je serai toujours là. »':t<11?'Sélénor scelle le dernier serment.':t<14?'Le Puits se ferme pour l’éternité.':'La lumière revient sur Vaelorn.');return;
+ }
+ if(k==='credits'){
+  rect(0,0,W,H,'#182a34');glow(240,75,105,'#f1d4a84a');circle(240,75,26,'#f4d7a2');for(let i=0;i<10;i++)artPoly([[i*63-30,180],[i*63+10,100+(i*19)%45],[i*63+65,180]],i%2?'#364c50':'#405957');rect(0,180,W,108,'#385948');
+  for(let i=0;i<45;i++)rect((i*79+t*6)%W,40+(i*37)%175,2,1,'#e7d8ab80');
+  const pages=[['LE DONJON OUBLIÉ','Les Cinq Sceaux'],['UN ROYAUME LIBÉRÉ','Les gardiens n’ont pas été oubliés.'],['LE DERNIER SERMENT','Sélénor repose désormais dans le Puits.'],['FIN','Merci d’avoir joué.']];const page=pages[Math.min(3,Math.floor(t/5.75))];label(page[0],240,112,'#fff0cf',19);label(page[1],240,137,'#e6dcc0',11);label('Temps : '+fmt(elapsed),240,184,'#f0e2c8',10);label('Créatures vaincues : '+stats.kills,240,200,'#f0e2c8',10);ashCineCaption('GÉNÉRIQUE','Un jeu d’aventure · Le Donjon oublié');return;
+ }
+}
+function finCineFinish(k){
+ if(k==='farewell'){resume();say('La citadelle t’attend au nord-est.',4);return;}
+ if(k==='escape'){resume();say('Rejoins les profondeurs au nord.',4);return;}
+ if(k==='seal'){finFlags|=FF.sealed;finPillars=31;echoPending=null;echoVisual=0;analyticsSend('victoire-finale','Aethron emprisonné');finEnter(75,true);ashCineStart('credits');return;}
+ if(k==='credits'){mode='won';$('pause').disabled=true;modal('LE DONJON OUBLIÉ · FIN','Aethron est emprisonné. Vaelorn a retrouvé le soleil. Sélénor gardera le Puits pour l’éternité.',[['Retrouver les habitants',resume,true],['Retour au menu',menu,false]],'Temps : '+fmt(elapsed)+' · Créatures vaincues : '+stats.kills,'✧');return;}
+}
+function finScore(){if(mode==='ashCine'&&finCineLength())return ashStory==='seal'?'finSeal':ashStory==='credits'?'finCredits':ashStory==='farewell'?'finFarewell':'finEscape';if(room===75)return 'finCredits';if(room===70)return 'finRoad';if(room===71)return 'finGate';if(room===72)return world.enemies.some(e=>e.hp)?'finGuard':'finGate';if(room===73)return world.finalBoss?(world.finalBoss.state==='shift'?'':'aethron'+world.finalBoss.phase):'finEscape';if(room===74)return finPillars===31?'finSeal':'finPrison';return null;}
+const finMusic=[
+ ['finFarewell',62,[[45,52,60],[41,48,57],[43,50,59],[48,55,64]],[69,0,72,76,0,74,72,0,65,69,72,0,67,0,69,0]],
+ ['finRoad',67,[[40,47,55],[39,46,54],[41,48,57],[38,45,53]],[64,0,67,0,63,0,0,0,65,0,69,0,62,0,0,0]],
+ ['finGate',76,[[45,52,60],[42,49,57],[43,50,59],[40,47,56]],[69,0,76,0,66,69,0,0,67,0,74,0,64,0,67,0]],
+ ['finGuard',112,[[43,50,58],[42,49,57],[45,52,60],[40,47,56]],[67,74,70,0,66,73,69,0,69,76,72,0,64,71,68,0]],
+ ['aethron1',115,[[45,52,60],[43,50,59],[41,48,57],[40,47,56]],[69,76,72,69,67,74,71,0,65,72,69,0,64,71,68,0]],
+ ['aethron2',132,[[45,52,60],[46,53,61],[42,49,57],[40,47,56]],[81,76,72,69,82,77,73,70,78,73,69,66,76,71,68,64]],
+ ['aethron3',142,[[40,47,55],[43,50,58],[39,46,54],[42,49,57]],[76,79,71,76,67,0,74,0,75,78,70,75,66,0,73,0]],
+ ['aethron4',104,[[45,52,60],[41,48,57],[46,53,60],[40,47,56]],[69,0,81,76,65,0,77,72,70,0,82,77,64,0,76,71]],
+ ['aethron5',150,[[45,52,60],[41,48,57],[43,50,59],[48,55,64]],[69,72,76,81,79,76,74,72,65,69,72,77,76,74,72,69]],
+ ['finEscape',100,[[40,47,55],[39,46,54],[41,48,57],[38,45,53]],[64,0,67,0,63,0,66,0,65,0,69,0,62,0,65,0]],
+ ['finPrison',92,[[45,52,60],[42,49,57],[41,48,57],[40,47,56]],[69,0,76,72,66,0,73,69,65,0,72,69,64,0,71,68]],
+ ['finSeal',60,[[45,52,60],[41,48,57],[43,50,59],[48,55,64]],[69,72,76,0,74,72,69,0,65,69,72,0,76,74,72,0]],
+ ['finCredits',70,[[48,55,64],[43,50,59],[45,52,60],[41,48,57]],[72,76,79,0,74,71,67,0,69,72,76,0,77,72,69,0]]
+];for(const [name,bpm,chords,m] of finMusic){scores[name]={bpm,chords,melody:[...m,...m.slice(8),...m.slice(0,8)]};const fight=name.startsWith('aethron')||name==='finGuard';soundPalettes[name]={lead:fight?'triangle':'sine',pad:fight?'sawtooth':'triangle',cut:fight?1300:940,attack:fight?.035:.14,echo:.12,bell:true,drums:fight||name==='finPrison',brass:fight||name==='finCredits'};}
 
 if(analyticsAccount&&analyticsChoice()==='oui')analyticsEnable();
 menu();requestAnimationFrame(loop);

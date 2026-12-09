@@ -1,5 +1,14 @@
 # Le Donjon oublié — Historique
 
+## V3.0 — La Chute d’Aethron
+- Dernier départ avec Benjos, terres de l’Éclipse, citadelle et énigme des quatre veilles.
+- Deux nouveaux types de créatures et une garde du trône.
+- Aethron : cinq phases, seize attaques distinctes, cinq transformations, cinq thèmes musicaux.
+- Grappin, Braise, Solarys, Prisme et Sélénor indispensables ; sauvegarde au début de chaque phase.
+- Poursuite jusque dans le Puits de l’Éternité, cinq piliers à réactiver et sacrifice manuel de Sélénor.
+- Cinématiques, véritable fin, générique original, Vaelorn reconstruite et épilogue jouable.
+- Sauvegardes compatibles sur téléphone et ordinateur. Avatar original conservé dans la version publique.
+
 ## V2.7 — La Renaissance de Sélénor
 - Refuge, soin de Benjos, libération des habitants et de Kael.
 - Draeven : deux phases, cinq types d’attaques, changement de phase animé.
